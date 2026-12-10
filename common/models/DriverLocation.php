@@ -36,7 +36,10 @@ class DriverLocation extends ActiveRecord
             ['longitude', 'number'],
             ['accuracy', 'number'],
             ['speed_kmh', 'number'],
+            ['heading', 'integer'],
+            ['battery_level', 'integer'],
             ['recorded_at', 'safe'],
+            ['received_at', 'safe'],
             ['created_at', 'safe']
         ];
     }
@@ -55,6 +58,7 @@ class DriverLocation extends ActiveRecord
             'heading' => 'Heading',
             'battery_level' => 'Battery Level',
             'recorded_at' => 'Recorded At',
+            'received_at' => 'Received At',
             'created_at' => 'Created At'
         ];
     }

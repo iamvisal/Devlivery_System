@@ -281,9 +281,109 @@ All driver endpoints require the token's user to hold an active driver
 profile; state changes return the delivery after the transition and 409
 Conflict with the reason on an illegal transition.
 
-## Future Improvements
+## Step 5 — Live GPS Tracking + Public Customer Tracking
 
-Possible improvements for the system include:
+Step 5 adds live driver position feeds, a dispatcher live map, and an
+unauthenticated public tracking page for customers — all on top of the same
+`DeliveryService` state machine.
+
+### GPS ingestion — `common/services/TrackingService.php`
+
+`TrackingService::reportLocation(Driver $driver, array $payload)` stores one
+driver fix into `driver_locations` (latitude, longitude, accuracy, speed_kmh,
+heading, battery_level, device `recorded_at`, and server `received_at` in
+UTC) and pushes a `driver-location` event to the WebSocket server.
+`latestLocation(int $driverId)` returns the newest fix. `broadcastDelivery()`
+pushes `delivery-status` events after transitions.
+
+Pushes use `pushEvent()` — fire-and-forget `curl` POST to `POST /ingest` on
+the WebSocket server (~1s timeout, all failures swallowed) so a downed WS
+server can never break an API or web request.
+
+All GPS fields validate (lat −90..90 / lng −180..180, numeric optionals,
+integer heading/battery clamped to range). A driver's open
+`driver_location_sessions` row (`ended_at IS NULL`, `device_id` 'web') is
+lazily opened and each fix attaches to it.
+
+### WebSocket broadcast server — `websocket/server/`
+
+One small Node process (`npm install ws`) on port 8090 (env-overridable via
+`WS_PORT`):
+
+- `ws://host:8090` — clients subscribe with
+  `{"type":"subscribe","rooms":["dispatch","delivery:<code>"]}`. Dispatcher
+  maps subscribe to `dispatch` (see everything); public tracking pages
+  subscribe to their own `delivery:<code>` (a driver's fix is only routed
+  there when the driver is on that active delivery).
+- `POST /ingest` — Yii pushes `{"event":{...}}` (requires `X-WS-Secret`
+  when `WS_SECRET` is set).
+- `GET /health` — health + client count.
+
+### Driver browser GPS — `frontend/views/driver/_gps.php`
+
+Embedded in `/driver/dashboard` and `/driver/job` via `watchPosition`
+(enableHighAccuracy, 8s active / 60s idle when a delivery is active).
+Fixes POST to `driver/gps` (CSRF via `X-CSRF-Token` header). Failed sends
+queue in localStorage (last 100) with exponential backoff 1.5s → 60s cap. A
+status pill shows live/offline/denied/unsupported mode.
+
+Status events are broadcast after every successful `accept`/`status`/
+`attempt`/`proof`/`return` through `TrackingService::broadcastDelivery()`.
+
+### API v1 tracking — `api/controllers/v1/TrackingController.php`
+
+- `POST /api/v1/tracking/location` (Bearer driver token only) — store one fix
+- `GET /api/v1/tracking/latest` — the driver's most recent fix
+
+Routes added to the `rest\UrlRule` controller map (`tracking` → `v1/tracking`),
+`POST location` → `location`, `GET latest` → `latest`.
+
+### Dispatcher live map — `backend/controllers/TrackingController.php`
+
+`GET /admin/tracking` (auth required) renders a Leaflet + OpenStreetMap board
+with per-driver last-known position, online/offline status (online = fix
+within `tracking.onlineWindowSeconds`, default 120s), active deliveries,
+and trails of the last ~30 fixes for on-delivery drivers. Markers move in
+real time over the WS `dispatch` room; terminal statuses drop trails.
+
+### Public customer tracking — `frontend/controllers/TrackController.php`
+
+`GET /track` (and `/`) is unauthenticated:
+
+- Lookup by `orders.tracking_number` (fallback `deliveries.delivery_code`)
+- Rate-limited per client IP on the FileCache (~20 lookups / 300s → 429)
+- Status timeline from `delivery_status_history` (labels + timestamps,
+  **internal notes dropped**)
+- Scheduled / completed / cancelled timestamps; item names × qty
+- Live driver pin + WS `delivery:<code>` room while the driver is on the
+  delivery
+
+**Privacy:** phone numbers, addresses, and internal notes are never part of
+this view.
+
+### New config
+
+`common/config/params.php` `tracking` section:
+`wsIngestUrl` (`http://127.0.0.1:8090/ingest`), `wsClientUrl`
+(`ws://localhost:8090`), `wsSecret`, `onlineWindowSeconds` (120).
+
+### Migration
+
+`m261210_000009_driver_locations_received_at` adds
+`received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP` to
+`driver_locations`. Apply with `yii migrate/up`.
+
+### Verification
+
+`probe_step5.php` runs end-to-end: driver web GPS (session + CSRF),
+API Bearer GPS (+ 401/400 paths), WS ingest + a real WS client observing
+delivery-status + driver-location events, public `/track` (200, privacy
+absence, 429 rate limit), and dispatcher `/admin/tracking`. Run with
+`php -S localhost:8080 router.php` and MySQL up; the probe spawns the WS
+server itself if `:8090` isn't answering.
+
+
+## Future Improvements
 
 - User Authentication and Authorization
 - Role-Based Access Control (RBAC)

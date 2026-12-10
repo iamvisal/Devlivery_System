@@ -28,6 +28,7 @@ AppAsset::register($this);
     <?php
     $items = [
         ['label' => 'Home', 'url' => ['/site/index']],
+        ['label' => 'Track', 'url' => ['/track']],
         ['label' => 'My Jobs', 'url' => ['/driver/dashboard'], 'visible' => !Yii::$app->user->isGuest],
     ];
     if (Yii::$app->user->isGuest) {

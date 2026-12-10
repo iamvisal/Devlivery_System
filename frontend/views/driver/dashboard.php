@@ -46,6 +46,10 @@ $statusColor = static function (int $status): string {
     </div>
 <?php endif; ?>
 
+<?php $gpsActive = $active !== []; ?>
+<?php $gpsTitle = 'Live GPS'; ?>
+<?php require __DIR__ . '/_gps.php'; ?>
+
 <div class="driver-wrap">
     <h1 class="h4 fw-bold mb-1">Driver — <?= Html::encode($driver->driver_code) ?></h1>
     <p class="text-muted mb-4 small"><?= Html::encode($driver->license_number ?? '') ?></p>

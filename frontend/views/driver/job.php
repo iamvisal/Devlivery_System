@@ -44,6 +44,10 @@ $dropoff = OrderAddress::find()->where(['order_id' => $delivery->order_id, 'addr
     </div>
 <?php endif; ?>
 
+<?php $gpsActive = in_array($status, [Delivery::STATUS_ASSIGNED, Delivery::STATUS_ACCEPTED, Delivery::STATUS_GOING_TO_PICKUP, Delivery::STATUS_PICKED_UP, Delivery::STATUS_IN_TRANSIT, Delivery::STATUS_ARRIVED], true); ?>
+<?php $gpsTitle = 'Live GPS (' . $delivery->delivery_code . ')'; ?>
+<?php require __DIR__ . '/_gps.php'; ?>
+
 <div class="driver-wrap">
     <a class="small text-decoration-none" href="<?= Url::toRoute('driver/dashboard') ?>">&larr; My jobs</a>
     <div class="d-flex align-items-center gap-2 mt-1 mb-3">

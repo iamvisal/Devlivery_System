@@ -1,0 +1,13 @@
+{
+  "name": "delivery-system-ws-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight live-tracking WebSocket broadcast server (Step 5). Yii pushes driver-location and delivery-status events via HTTP POST /ingest; this process relays them to connected dispatcher maps and public tracking views.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

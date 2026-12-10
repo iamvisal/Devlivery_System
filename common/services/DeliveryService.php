@@ -118,6 +118,8 @@ class DeliveryService extends Component
     public function confirmDelivery(int $deliveryId, int $byUserId, ?string $note = null): Delivery
     {
         $delivery = $this->lockedTransition($deliveryId, Delivery::STATUS_CONFIRMED, $byUserId, $note);
+        $this->emitStatusEvent($delivery);
+
         return $delivery;
     }
 
@@ -127,6 +129,8 @@ class DeliveryService extends Component
     public function markReadyForDispatch(int $deliveryId, int $byUserId, ?string $note = null): Delivery
     {
         $delivery = $this->lockedTransition($deliveryId, Delivery::STATUS_READY_FOR_DISPATCH, $byUserId, $note);
+        $this->emitStatusEvent($delivery);
+
         return $delivery;
     }
 
@@ -155,6 +159,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $delivery;
     }
@@ -194,6 +200,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $delivery;
     }
@@ -303,6 +311,8 @@ class DeliveryService extends Component
             throw $e;
         }
 
+        $this->emitStatusEvent($delivery);
+
         return $delivery;
     }
 
@@ -327,6 +337,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $delivery;
     }
@@ -362,6 +374,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $delivery;
     }
@@ -411,6 +425,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $attempt;
     }
@@ -467,6 +483,8 @@ class DeliveryService extends Component
             $tx->rollBack();
             throw $e;
         }
+
+        $this->emitStatusEvent($delivery);
 
         return $proof;
     }
@@ -632,6 +650,29 @@ class DeliveryService extends Component
         if (!$row->save(false)) {
             throw new InvalidCallException('Status history save failed: ' . json_encode($row->getErrors()));
         }
+    }
+
+    /**
+     * Push a `delivery-status` event to the live-tracking WebSocket server
+     * after a successful transition. Best-effort: a downed WebSocket
+     * server must never fail the delivery transition itself.
+     */
+    private function emitStatusEvent(Delivery $delivery): void
+    {
+        try {
+            $this->tracking()->broadcastDelivery($delivery);
+        } catch (\Throwable $e) {
+            // Live tracking is fire-and-forget; swallow and move on.
+        }
+    }
+
+    /**
+     * A shared TrackingService instance (lazy so the web app context is
+     * available for params / DB).
+     */
+    private function tracking(): TrackingService
+    {
+        return new TrackingService();
     }
 
     /**

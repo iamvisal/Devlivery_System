@@ -50,6 +50,7 @@ $config = [
                         'dispatch' => 'v1/dispatch',
                         'delivery' => 'v1/delivery',
                         'driver' => 'v1/driver',
+                        'tracking' => 'v1/tracking',
                     ],
                     'extraPatterns' => [
                         // auth
@@ -74,6 +75,9 @@ $config = [
                         'POST jobs/{id}/status' => 'status',
                         'POST jobs/{id}/attempt' => 'attempt',
                         'POST jobs/{id}/proof' => 'proof',
+                        // tracking (GPS ingestion, driver bearer token only)
+                        'POST location' => 'location',
+                        'GET latest' => 'latest',
                     ],
                 ],
             ],

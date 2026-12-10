@@ -13,6 +13,7 @@ use common\models\DeliveryStatusHistory;
 use common\models\Driver;
 use common\models\OrderItem;
 use common\services\DeliveryService;
+use common\services\TrackingService;
 use Yii;
 use yii\base\InvalidCallException;
 use yii\base\NotSupportedException;
@@ -20,14 +21,19 @@ use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
+use yii\web\Response;
 
 /**
- * Driver mobile web (Step 4).
+ * Driver mobile web (Step 4) + browser GPS ingestion (Step 5).
  *
  * Mobile-first job flow for the driver's own deliveries: view assigned
  * jobs, accept, confirm pickup, update transit/arrival, record failed
  * attempts, and capture Proof of Delivery. All state changes run
  * through the shared [[DeliveryService]] state machine.
+ *
+ * `gps` accepts JSON fixes from the browser geolocation watcher embedded
+ * in the driver views and stores them through [[TrackingService]]
+ * (driver-scoped: a driver can only report its own location).
  */
 class DriverController extends Controller
 {
@@ -51,6 +57,7 @@ class DriverController extends Controller
                     'attempt' => ['post'],
                     'proof' => ['post'],
                     'return' => ['post'],
+                    'gps' => ['post'],
                 ],
             ],
         ];
@@ -63,23 +70,24 @@ class DriverController extends Controller
     {
         $driver = $this->requireDriver();
 
+        $activeStatuses = [
+            Delivery::STATUS_ASSIGNED,
+            Delivery::STATUS_ACCEPTED,
+            Delivery::STATUS_GOING_TO_PICKUP,
+            Delivery::STATUS_PICKED_UP,
+            Delivery::STATUS_IN_TRANSIT,
+            Delivery::STATUS_ARRIVED,
+        ];
+
         $active = Delivery::find()
             ->alias('d')
-            ->where(['in', 'd.status', [
-                Delivery::STATUS_ASSIGNED,
-                Delivery::STATUS_ACCEPTED,
-                Delivery::STATUS_GOING_TO_PICKUP,
-                Delivery::STATUS_PICKED_UP,
-                Delivery::STATUS_IN_TRANSIT,
-                Delivery::STATUS_ARRIVED,
-            ]])
-            ->andWhere(function ($q) use ($driver) {
-                $q->joinWith([
-                    'activeAssignment' => function ($aq) use ($driver) {
-                        $aq->andWhere(['driver_id' => $driver->id]);
-                    },
-                ]);
-            })
+            ->where(['in', 'd.status', $activeStatuses])
+            ->leftJoin(
+                'delivery_assignments da',
+                'da.delivery_id = d.id AND da.status = :assignmentStatus',
+                [':assignmentStatus' => DeliveryAssignment::STATUS_ACTIVE]
+            )
+            ->andWhere(['da.driver_id' => $driver->id])
             ->orderBy(['d.id' => SORT_ASC])
             ->all();
 
@@ -289,6 +297,42 @@ class DriverController extends Controller
         Yii::$app->response->content = file_get_contents($absolute);
 
         return Yii::$app->response;
+    }
+
+    /**
+     * Browser GPS ingestion (Step 5). The driver web tier posts JSON fixes
+     * (from the geolocation watcher embedded in the dashboard/job views).
+     * Session-scoped: only the logged-in driver's own location is stored.
+     *
+     * Returns a small JSON envelope so the embedded watcher can tell
+     * "sent" from "re-queued".
+     */
+    public function actionGps(): Response
+    {
+        $driver = $this->requireDriver();
+
+        $raw = file_get_contents('php://input');
+        $data = json_decode($raw === false ? '' : $raw, true);
+        if (!is_array($data)) {
+            $data = (array) Yii::$app->request->postParams;
+        }
+
+        $response = Yii::$app->response;
+        $response->format = Response::FORMAT_JSON;
+
+        try {
+            $location = Yii::createObject(TrackingService::class)->reportLocation($driver, $data);
+            $response->data = [
+                'ok' => true,
+                'location_id' => (int) $location->id,
+                'received_at' => (string) $location->received_at,
+            ];
+        } catch (InvalidCallException $e) {
+            $response->statusCode = 400;
+            $response->data = ['ok' => false, 'error' => $e->getMessage()];
+        }
+
+        return $response;
     }
 
     // ------------------------------------------------------------------
