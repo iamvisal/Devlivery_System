@@ -97,7 +97,7 @@ class PayWayGatewayService extends Component
             'client_id' => $clientId,
             'device_id' => $deviceId,
             'payment_link' => self::PAYWAY_PAYMENT_LINK,
-            'description' => 'Satya Delivery — ' . $orderReference,
+            'description' => 'visal Delivery — ' . $orderReference,
         ];
 
         $response = $this->postJson($baseUrl . '/create-tran', $payload, $apiKey);

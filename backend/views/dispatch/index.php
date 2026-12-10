@@ -70,7 +70,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
     <?= Yii::t('app', 'Dispatch Center') ?>
 </h1>
 <div class="small text-muted" id="adminPageSubtitle">
-    <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &middot; <?= Yii::t('app', 'Live Yii2 MVC Queue') ?>
+    <?= Html::encode(Yii::$app->params['company']['name'] ?? 'visal Delivery') ?> &middot; <?= Yii::t('app', 'Live Yii2 MVC Queue') ?>
 </div>
 
 <?php if (Yii::$app->session->hasFlash('success')): ?>

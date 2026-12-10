@@ -10,7 +10,7 @@ use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = Yii::t('app', 'Satya Delivery') . ' | ' . Yii::t('app', 'Track your delivery');
+$this->title = Yii::t('app', 'visal Delivery') . ' | ' . Yii::t('app', 'Track your delivery');
 
 $zones = DeliveryZone::find()->where(['status' => DeliveryZone::STATUS_ACTIVE])->orderBy(['zone_code' => SORT_ASC])->all();
 $zoneOptions = [];

@@ -40,7 +40,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
         <div class="d-flex align-items-center gap-2">
             <a href="<?= Url::to(['/site/index']) ?>" class="kd-brand-mark" onclick="return false;">
                 <span class="kd-brand-badge"><i class="bi bi-box-seam-fill"></i></span>
-                <span><?= Yii::t('app', 'Satya Delivery') ?></span>
+                <span><?= Yii::t('app', 'visal Delivery') ?></span>
             </a>
         </div>
 
@@ -114,7 +114,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
 
 <footer class="border-top py-3 mt-auto">
     <div class="container text-center text-muted small">
-        &copy; <?= date('Y') ?> <?= Yii::$app->params['company']['name'] ?? 'Satya Delivery' ?>
+        &copy; <?= date('Y') ?> <?= Yii::$app->params['company']['name'] ?? 'visal Delivery' ?>
     </div>
 </footer>
 

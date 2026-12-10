@@ -60,7 +60,7 @@ class PayWayQrService extends Component
     /** @var string Bakong merchant code (from system_settings). */
     public $merchantCode;
     /** @var string Merchant name printed on the receipt. */
-    public $merchantName = 'Satya Delivery';
+    public $merchantName = 'visal Delivery';
     /** @var string Merchant city (Phnom Penh). */
     public $merchantCity = 'PHNOM PENH';
     /** @var string Country code. */

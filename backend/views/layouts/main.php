@@ -178,7 +178,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
                 </button>
                 <div>
                     <h1 class="h5 fw-bold mb-0" id="adminPageTitle"><?= Yii::t('app', 'Dashboard') ?></h1>
-                    <div class="small text-muted" id="adminPageSubtitle"><?= Yii::$app->params['company']['name'] ?? 'Satya Delivery' ?> &middot; Admin</div>
+                    <div class="small text-muted" id="adminPageSubtitle"><?= Yii::$app->params['company']['name'] ?? 'visal Delivery' ?> &middot; Admin</div>
                 </div>
             </div>
             <?php if (!Yii::$app->user->isGuest && Yii::$app->user->can('manageOrders')): ?>
@@ -241,7 +241,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
 <footer class="border-top mt-auto">
     <div class="p-3">
         <div class="text-center text-muted small">
-            &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
+            &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'visal Delivery') ?> &mdash; Admin
         </div>
     </div>
 </footer>
