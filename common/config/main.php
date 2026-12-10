@@ -13,6 +13,9 @@ return [
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
+        // Uploads (delivery proofs, signatures, documents) live outside every
+        // web root; tiers reference files by their relative path.
+        '@storage' => dirname(dirname(__DIR__)) . '/storage',
     ],
     // Primary language; Khmer (km-KH) is switched per user at runtime (i18n below).
     'language' => 'en-US',

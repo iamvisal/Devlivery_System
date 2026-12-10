@@ -16,9 +16,13 @@ $config = [
             'baseUrl' => '/api',
             'cookieValidationKey' => 'a4-api-c0kie-v41d-7d2e-9b3f4c5d6e7f',
             'enableCsrfValidation' => false, // stateless Bearer-token API
+            // The vendored Yii2 is trimmed: only yii\web\JsonParser ships, and
+            // yii\web\Request has no getFiles(). JSON bodies are parsed by the
+            // parser; URL-encoded and multipart POSTs fall through to native
+            // $_POST, and uploads are read via UploadedFile::getInstanceByName()
+            // (which wraps $_FILES), so no multipart parser is required.
             'parsers' => [
-                'application/json' => \yii\rest\JsonParser::class,
-                'application/x-www-form-urlencoded' => \yii\web\UrlEncodedParser::class,
+                'application/json' => \yii\web\JsonParser::class,
             ],
         ],
         'response' => [
@@ -33,7 +37,46 @@ $config = [
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
-            'rules' => [],
+            'rules' => [
+                // REST resource routing for the v1 controllers. Plain Yii URL
+                // parsing treats the last segment as the action, so sub-resource
+                // paths (driver/jobs/1/accept, delivery/1) need explicit rules.
+                [
+                    'class' => \yii\rest\UrlRule::class,
+                    'prefix' => 'v1',
+                    'pluralize' => false,
+                    'controller' => [
+                        'auth' => 'v1/auth',
+                        'dispatch' => 'v1/dispatch',
+                        'delivery' => 'v1/delivery',
+                        'driver' => 'v1/driver',
+                    ],
+                    'extraPatterns' => [
+                        // auth
+                        'POST login' => 'login',
+                        'POST logout' => 'logout',
+                        'GET me' => 'me',
+                        // dispatch
+                        'GET queue' => 'queue',
+                        'POST assign' => 'assign',
+                        'POST confirm' => 'confirm',
+                        'POST ready' => 'ready',
+                        'POST cancel' => 'cancel',
+                        'GET drivers' => 'drivers',
+                        // delivery
+                        'GET' => 'index',
+                        'GET {id}' => 'view',
+                        'GET {id}/history' => 'history',
+                        'POST {id}/return' => 'return',
+                        // driver
+                        'GET jobs' => 'jobs',
+                        'POST jobs/{id}/accept' => 'accept',
+                        'POST jobs/{id}/status' => 'status',
+                        'POST jobs/{id}/attempt' => 'attempt',
+                        'POST jobs/{id}/proof' => 'proof',
+                    ],
+                ],
+            ],
         ],
         'user' => [
             'class' => \yii\web\User::class,

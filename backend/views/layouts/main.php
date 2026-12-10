@@ -47,6 +47,9 @@ AppAsset::register($this);
         <li class="nav-item">
             <a class="nav-link text-white" href="<?= Url::toRoute('order/index') ?>">Orders</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="<?= Url::toRoute('dispatch/index') ?>">Dispatch</a>
+        </li>
     </ul>
     <?php if (!Yii::$app->user->isGuest): ?>
         <?php yii\bootstrap5\ActiveForm::begin([

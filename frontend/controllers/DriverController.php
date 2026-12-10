@@ -1,0 +1,345 @@
+<?php
+
+declare(strict_types=1);
+
+namespace frontend\controllers;
+
+use common\models\Delivery;
+use common\models\DeliveryAssignment;
+use common\models\DeliveryAttempt;
+use common\models\DeliveryProof;
+use common\models\DeliveryReturn;
+use common\models\DeliveryStatusHistory;
+use common\models\Driver;
+use common\models\OrderItem;
+use common\services\DeliveryService;
+use Yii;
+use yii\base\InvalidCallException;
+use yii\base\NotSupportedException;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
+use yii\web\Controller;
+use yii\web\NotFoundHttpException;
+
+/**
+ * Driver mobile web (Step 4).
+ *
+ * Mobile-first job flow for the driver's own deliveries: view assigned
+ * jobs, accept, confirm pickup, update transit/arrival, record failed
+ * attempts, and capture Proof of Delivery. All state changes run
+ * through the shared [[DeliveryService]] state machine.
+ */
+class DriverController extends Controller
+{
+    public function behaviors(): array
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                    ],
+                ],
+            ],
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'accept' => ['post'],
+                    'status' => ['post'],
+                    'attempt' => ['post'],
+                    'proof' => ['post'],
+                    'return' => ['post'],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * The driver's job board: active jobs + recently finished ones.
+     */
+    public function actionDashboard()
+    {
+        $driver = $this->requireDriver();
+
+        $active = Delivery::find()
+            ->alias('d')
+            ->where(['in', 'd.status', [
+                Delivery::STATUS_ASSIGNED,
+                Delivery::STATUS_ACCEPTED,
+                Delivery::STATUS_GOING_TO_PICKUP,
+                Delivery::STATUS_PICKED_UP,
+                Delivery::STATUS_IN_TRANSIT,
+                Delivery::STATUS_ARRIVED,
+            ]])
+            ->andWhere(function ($q) use ($driver) {
+                $q->joinWith([
+                    'activeAssignment' => function ($aq) use ($driver) {
+                        $aq->andWhere(['driver_id' => $driver->id]);
+                    },
+                ]);
+            })
+            ->orderBy(['d.id' => SORT_ASC])
+            ->all();
+
+        $recent = Delivery::find()
+            ->alias('d')
+            ->where(['in', 'd.status', Delivery::TERMINAL_STATUSES])
+            ->orderBy(['d.id' => SORT_DESC])
+            ->limit(5)
+            ->all();
+
+        return $this->render('dashboard', [
+            'driver' => $driver,
+            'active' => $active,
+            'recent' => $recent,
+        ]);
+    }
+
+    /**
+     * A single job: details, next actions, attempts and proofs.
+     */
+    public function actionJob(int $id)
+    {
+        $driver = $this->requireDriver();
+        $delivery = $this->findOwnedJob($id, $driver);
+
+        $attempts = DeliveryAttempt::find()->where(['delivery_id' => $id])->orderBy(['id' => SORT_DESC])->all();
+        $proof = DeliveryProof::find()->where(['delivery_id' => $id])->orderBy(['id' => SORT_DESC])->one();
+        $history = DeliveryStatusHistory::find()->where(['delivery_id' => $id])->orderBy(['id' => SORT_DESC])->all();
+        $items = OrderItem::find()->where(['order_id' => $delivery->order_id])->orderBy(['position' => SORT_ASC])->all();
+
+        return $this->render('job', [
+            'driver' => $driver,
+            'delivery' => $delivery,
+            'attempts' => $attempts,
+            'proof' => $proof,
+            'history' => $history,
+            'items' => $items,
+        ]);
+    }
+
+    /**
+     * Accept the job: assigned -> accepted.
+     */
+    public function actionAccept(int $id)
+    {
+        $driver = $this->requireDriver();
+        $this->runService(fn (DeliveryService $svc) => $svc->acceptJob($id, $driver->id), 'Job accepted.');
+
+        return $this->redirect(['job', 'id' => $id]);
+    }
+
+    /**
+     * Post a driver in-field transition (going_to_pickup / picked_up /
+     * in_transit / arrived).
+     */
+    public function actionStatus(int $id, int $to)
+    {
+        $driver = $this->requireDriver();
+        $note = match ($to) {
+            Delivery::STATUS_GOING_TO_PICKUP => 'Heading to pickup',
+            Delivery::STATUS_PICKED_UP => 'Picked up the order',
+            Delivery::STATUS_IN_TRANSIT => 'In transit to customer',
+            Delivery::STATUS_ARRIVED => 'Arrived at customer',
+            default => null,
+        };
+        $this->runService(fn (DeliveryService $svc) => $svc->driverTransition($id, $driver->id, $to, $note), 'Status updated.');
+
+        return $this->redirect(['job', 'id' => $id]);
+    }
+
+    /**
+     * Record an attempt (success delivers; a failed attempt flips to
+     * failed). Handles form render + submit.
+     */
+    public function actionAttempt(int $id)
+    {
+        $driver = $this->requireDriver();
+        $delivery = $this->findOwnedJob($id, $driver);
+
+        if (Yii::$app->request->isPost) {
+            $post = Yii::$app->request->post('DeliveryAttempt', []);
+            $this->runService(
+                fn (DeliveryService $svc) => $svc->recordAttempt(
+                    $id,
+                    $driver->id,
+                    (int) ($post['outcome'] ?? 0),
+                    $post['note'] ?: null,
+                    isset($post['latitude']) && $post['latitude'] !== '' ? (float) $post['latitude'] : null,
+                    isset($post['longitude']) && $post['longitude'] !== '' ? (float) $post['longitude'] : null
+                ),
+                'Attempt recorded.'
+            );
+
+            return $this->redirect(['job', 'id' => $id]);
+        }
+
+        return $this->render('attempt', [
+            'driver' => $driver,
+            'delivery' => $delivery,
+            'attempt' => new DeliveryAttempt(),
+        ]);
+    }
+
+    /**
+     * Capture Proof of Delivery: photo (+ signature) with MIME/size
+     * validation, stored under @storage outside the web root.
+     */
+    public function actionProof(int $id)
+    {
+        $driver = $this->requireDriver();
+        $delivery = $this->findOwnedJob($id, $driver);
+
+        if (Yii::$app->request->isPost) {
+            $photo = \yii\web\UploadedFile::getInstanceByName('photo');
+            $signature = \yii\web\UploadedFile::getInstanceByName('signature');
+            $post = Yii::$app->request->post('proof', []);
+
+            $photoFile = $photo instanceof \yii\web\UploadedFile ? $photo : null;
+            if ($photoFile === null) {
+                Yii::$app->session->setFlash('error', 'A delivery photo is required.');
+                return $this->redirect(['proof', 'id' => $id]);
+            }
+
+            $this->runService(
+                fn (DeliveryService $svc) => $svc->captureProof(
+                    $id,
+                    $driver->id,
+                    $photoFile,
+                    $signature instanceof \yii\web\UploadedFile ? $signature : null,
+                    isset($post['latitude']) && $post['latitude'] !== '' ? (float) $post['latitude'] : null,
+                    isset($post['longitude']) && $post['longitude'] !== '' ? (float) $post['longitude'] : null
+                ),
+                'Delivery completed — thank you!'
+            );
+
+            return $this->redirect(['job', 'id' => $id]);
+        }
+
+        return $this->render('proof', [
+            'driver' => $driver,
+            'delivery' => $delivery,
+        ]);
+    }
+
+    /**
+     * Mark the job returned to sender (from failed / arrived).
+     */
+    public function actionReturn(int $id)
+    {
+        $driver = $this->requireDriver();
+        $post = Yii::$app->request->post('return', []);
+        $this->runService(
+            fn (DeliveryService $svc) => $svc->markReturned(
+                $id,
+                (int) $driver->user_id,
+                (int) ($post['reason'] ?? 10),
+                $post['reason_note'] ?: null,
+                $post['returned_to'] ?: null
+            ),
+            'Delivery marked returned.'
+        );
+
+        return $this->redirect(['job', 'id' => $id]);
+    }
+
+    /**
+     * Stream a stored proof photo / signature (kept outside the web
+     * root under @storage). Only the delivery's assigned driver can
+     * fetch them.
+     */
+    public function actionProofFile(int $id, string $type = 'photo')
+    {
+        $driver = $this->requireDriver();
+        $proof = DeliveryProof::find()->where(['id' => $id])->one();
+        if ($proof === null) {
+            throw new NotFoundHttpException('Proof not found.');
+        }
+
+        $relPath = $type === 'signature' ? $proof->signature_path : $proof->photo_path;
+        if ($relPath === null) {
+            throw new NotFoundHttpException('No ' . $type . ' was captured for this proof.');
+        }
+
+        // The proof must belong to a delivery this driver worked.
+        $owns = DeliveryAssignment::find()
+            ->where(['delivery_id' => $proof->delivery_id, 'driver_id' => $driver->id])
+            ->one();
+        if ($owns === null) {
+            throw new NotFoundHttpException('Proof not found.');
+        }
+
+        // Serve only a file whose name matches the stored relative path.
+        $safeName = basename($relPath);
+        $absolute = Yii::getAlias('@storage') . '/' . str_replace('/', DIRECTORY_SEPARATOR, dirname($relPath)) . DIRECTORY_SEPARATOR . $safeName;
+        if (!is_file($absolute) || !hash_equals(basename($absolute), $safeName)) {
+            throw new NotFoundHttpException('Proof file missing.');
+        }
+
+        $mime = match (strtolower(pathinfo($safeName, PATHINFO_EXTENSION))) {
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            default => 'image/jpeg',
+        };
+
+        Yii::$app->response->contentType = $mime;
+        Yii::$app->response->headers->set('Cache-Control', 'no-store');
+        Yii::$app->response->content = file_get_contents($absolute);
+
+        return Yii::$app->response;
+    }
+
+    // ------------------------------------------------------------------
+
+    /**
+     * The logged-in user's active driver profile, or a 404.
+     */
+    private function requireDriver(): Driver
+    {
+        $driver = Driver::find()->where([
+            'user_id' => Yii::$app->user->id,
+            'status' => Driver::STATUS_ACTIVE,
+        ])->one();
+
+        if ($driver === null) {
+            throw new NotFoundHttpException('This account has no active driver profile.');
+        }
+
+        return $driver;
+    }
+
+    /**
+     * Find a delivery the driver is (or was) on; 404 otherwise.
+     */
+    private function findOwnedJob(int $id, Driver $driver): Delivery
+    {
+        $delivery = Delivery::find()->where(['id' => $id])->one();
+        if ($delivery === null) {
+            throw new NotFoundHttpException('The requested delivery does not exist.');
+        }
+
+        $isOn = DeliveryAssignment::find()
+            ->where(['delivery_id' => $id, 'driver_id' => $driver->id])
+            ->one();
+        if ($isOn === null) {
+            throw new NotFoundHttpException('You are not assigned to this delivery.');
+        }
+
+        return $delivery;
+    }
+
+    /**
+     * Run a service call with driver-facing flash handling.
+     */
+    private function runService(callable $fn, string $successFlash): void
+    {
+        try {
+            $fn(\Yii::createObject(DeliveryService::class));
+            Yii::$app->session->setFlash('success', $successFlash);
+        } catch (InvalidCallException | NotSupportedException $e) {
+            Yii::$app->session->setFlash('error', $e->getMessage());
+        }
+    }
+}

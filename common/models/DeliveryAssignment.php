@@ -17,7 +17,8 @@ class DeliveryAssignment extends ActiveRecord
     const STATUS_REVOKED = 0;
     const STATUS_ACTIVE = 10;
     const STATUS_COMPLETED = 20;
-    const STATUS_MAP = [0 => "Revoked", 10 => "Active", 20 => "Completed"];
+    const STATUS_REASSIGNED = 30;
+    const STATUS_MAP = [0 => "Revoked", 10 => "Active", 20 => "Completed", 30 => "Reassigned"];
 
     /** @inheritdoc */
     public static function tableName(): string

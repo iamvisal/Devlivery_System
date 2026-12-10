@@ -95,7 +95,7 @@ class SiteController extends Controller
             'error',
             [
                 'name' => Yii::$app->name,
-                'statusCode' => Yii::$app->statusCode,
+                'statusCode' => Yii::$app->response->getStatusCode(),
                 'exception' => Yii::$app->getErrorHandler()->exception,
             ]
         );

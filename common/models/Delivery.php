@@ -14,15 +14,38 @@ use yii\behaviors\TimestampBehavior;
  */
 class Delivery extends ActiveRecord
 {
+    // Step 4: full 13-status dispatch/delivery execution machine.
     const STATUS_PENDING = 10;
-    const STATUS_ASSIGNED = 20;
-    const STATUS_PICKED_UP = 30;
-    const STATUS_OUT_FOR_DELIVERY = 40;
-    const STATUS_DELIVERED = 50;
-    const STATUS_FAILED = 60;
-    const STATUS_CANCELLED = 70;
-    const STATUS_RETURNED = 80;
-    const STATUS_MAP = [10 => "Pending", 20 => "Assigned", 30 => "Picked up", 40 => "Out for delivery", 50 => "Delivered", 60 => "Failed", 70 => "Cancelled", 80 => "Returned"];
+    const STATUS_CONFIRMED = 20;
+    const STATUS_READY_FOR_DISPATCH = 30;
+    const STATUS_ASSIGNED = 40;
+    const STATUS_ACCEPTED = 50;
+    const STATUS_GOING_TO_PICKUP = 60;
+    const STATUS_PICKED_UP = 70;
+    const STATUS_IN_TRANSIT = 80;
+    const STATUS_ARRIVED = 90;
+    const STATUS_DELIVERED = 100;
+    const STATUS_FAILED = 110;
+    const STATUS_RETURNED = 120;
+    const STATUS_CANCELLED = 130;
+    const STATUS_MAP = [
+        10 => "Pending",
+        20 => "Confirmed",
+        30 => "Ready for dispatch",
+        40 => "Assigned",
+        50 => "Accepted",
+        60 => "Going to pickup",
+        70 => "Picked up",
+        80 => "In transit",
+        90 => "Arrived",
+        100 => "Delivered",
+        110 => "Failed",
+        120 => "Returned",
+        130 => "Cancelled",
+    ];
+    // Deliveries still moving through the dispatch pipeline.
+    const ACTIVE_STATUSES = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+    const TERMINAL_STATUSES = [100, 110, 120, 130];
 
     /** @inheritdoc */
     public static function tableName(): string
@@ -41,7 +64,7 @@ class Delivery extends ActiveRecord
             ['delivery_code', 'required'],
             ['delivery_code', 'string', 'max' => 30],
             ['delivery_code', 'unique'],
-            ['status', 'in', 'range' => [10,20,30,40,50,60,70,80]],
+            ['status', 'in', 'range' => [10,20,30,40,50,60,70,80,90,100,110,120,130]],
             ['fee', 'number'],
             ['currency', 'trim'],
             ['currency', 'string', 'max' => 3],

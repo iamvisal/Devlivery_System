@@ -190,6 +190,97 @@ Run the test suite with:
 vendor/bin/codecept run
 ```
 
+## Step 4 — Dispatch & Delivery Execution
+
+Step 4 wires the delivery execution layer across all tiers on the same
+state machine, so the admin web UI, the driver mobile web, and the REST
+API can never disagree about a delivery's status.
+
+### Delivery status machine (13 statuses)
+
+`deliveries.status` (SMALLINT) and `common/services/DeliveryService.php`:
+
+| # | Status | Value | Entered from |
+|---|---|---|---|
+| 1 | `pending` | 10 | created on order confirm |
+| 2 | `confirmed` | 20 | pending |
+| 3 | `ready_for_dispatch` | 30 | confirmed |
+| 4 | `assigned` | 40 | ready_for_dispatch (re-assignment re-enters 40) |
+| 5 | `accepted` | 50 | assigned |
+| 6 | `going_to_pickup` | 60 | accepted |
+| 7 | `picked_up` | 70 | going_to_pickup |
+| 8 | `in_transit` | 80 | picked_up |
+| 9 | `arrived` | 90 | in_transit |
+| 10 | `delivered` | 100 | arrived (PoD capture or successful attempt) |
+| 11 | `failed` | 110 | in_transit / arrived (failed attempt) |
+| 12 | `returned` | 120 | failed / arrived (return-to-sender record) |
+| 13 | `cancelled` | 130 | any active status |
+
+Rules:
+
+- Every mutation is transactional with a `SELECT ... FOR UPDATE` row lock
+  on the delivery, and every transition is appended to
+  `delivery_status_history` (old/new status, acting driver, note, timestamp).
+- Re-assigning a driver **closes** the previous `delivery_assignments` row
+  (`status = reassigned`, `unassigned_at` set) and inserts a new ACTIVE row
+  — assignment history is never overwritten.
+- A driver can only hold one active delivery; terminals (`delivered`,
+  `failed`, `returned`, `cancelled`) close the active assignment
+  (`completed` / `revoked`) and release the driver to AVAILABLE.
+- Invalid transitions throw `InvalidCallException` (HTTP 409 via the API).
+
+### Admin dispatch center — `backend/controllers/DispatchController.php`
+
+Three-panel operations view (`/admin/dispatch`):
+
+1. **Delivery queue** — all active deliveries with order, customer, fee,
+   current driver; click to select.
+2. **Live map placeholder + driver list** — driver availability, current
+   delivery; GPS live tracking lands in Step 5 (`driver_locations` +
+   websocket feed).
+3. **Selected delivery** — addresses, fee, status history, and status-
+   dependent actions: confirm, ready-for-dispatch, assign/reassign driver
+   (+ optional vehicle), return-to-sender, cancel.
+
+### Driver mobile web — `frontend/controllers/DriverController.php`
+
+Mobile-first Bootstrap 5 (large 56px+ touch targets, 540px column) under
+`/driver/...`:
+
+- `GET /driver/dashboard` — active jobs + recently finished
+- `GET /driver/job?id=` — addresses, order, attempts, proofs, history and
+  the next action button for the current status
+- `POST /driver/accept`, `POST /driver/status?id=&to=`, 
+  `POST /driver/attempt` (failed attempt w/ outcome + note + GPS)
+- `POST /driver/proof` — photo (`capture="environment"`) + canvas-drawn
+  signature; server-side MIME/size validation
+  (photo: jpeg/png/webp ≤ 8 MB; signature: png/jpeg ≤ 1 MB). Files land
+  **outside every web root** at `@storage/delivery-proofs/{id}/…` and
+  `@storage/signatures/{id}/…` (relative path stored in
+  `delivery_proofs`), and are streamed back through the guarded
+  `GET /driver/proof-file?id=&type=` action.
+
+### REST API v1 (Bearer tokens, same `DeliveryService`)
+
+- `POST /api/v1/auth/login` `{username, password}` → `{token, expires_at, user, driver}`
+  (7-day token, sha256 hash stored in `user_sessions`)
+- `POST /api/v1/auth/logout` (revoke) · `GET /api/v1/auth/me`
+- `GET /api/v1/dispatch/queue?status=` · `POST /api/v1/dispatch/assign`
+  `{delivery_id, driver_id, vehicle_id?}` · `POST /api/v1/dispatch/confirm` ·
+  `POST /api/v1/dispatch/ready` · `POST /api/v1/dispatch/cancel`
+  `{delivery_id, note?}` · `GET /api/v1/dispatch/drivers`
+- `GET /api/v1/delivery?status=&driver_id=` · `GET /api/v1/delivery/{id}`
+  (full detail incl. history/proofs/attempts) ·
+  `GET /api/v1/delivery/{id}/history` · `POST /api/v1/delivery/{id}/return`
+- `GET /api/v1/driver/jobs?active=1` · `POST /api/v1/driver/jobs/{id}/accept`
+  · `POST /api/v1/driver/jobs/{id}/status` `{to}` ·
+  `POST /api/v1/driver/jobs/{id}/attempt` `{outcome,…}` ·
+  `POST /api/v1/driver/jobs/{id}/proof` (multipart `photo` + `signature`)
+
+All driver endpoints require the token's user to hold an active driver
+profile; state changes return the delivery after the transition and 409
+Conflict with the reason on an illegal transition.
+
 ## Future Improvements
 
 Possible improvements for the system include:

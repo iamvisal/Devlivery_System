@@ -28,14 +28,14 @@ AppAsset::register($this);
     <?php
     $items = [
         ['label' => 'Home', 'url' => ['/site/index']],
-        ['label' => 'Driver Dashboard', 'url' => ['/site/dashboard'], 'visible' => !Yii::$app->user->isGuest],
+        ['label' => 'My Jobs', 'url' => ['/driver/dashboard'], 'visible' => !Yii::$app->user->isGuest],
     ];
     if (Yii::$app->user->isGuest) {
         $items[] = ['label' => 'Login', 'url' => ['/site/login']];
     } else {
         $items[] = [
             'label' => 'Dashboard',
-            'url' => ['/site/dashboard'],
+            'url' => ['/driver/dashboard'],
         ];
     }
     NavBar::begin([
