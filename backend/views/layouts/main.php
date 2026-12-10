@@ -53,6 +53,18 @@ AppAsset::register($this);
         <li class="nav-item">
             <a class="nav-link text-white" href="<?= Url::toRoute('tracking/index') ?>">Live Tracking</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="<?= Url::toRoute('payment/index') ?>">Payments</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="<?= Url::toRoute('driver-cash-collection/index') ?>">Cash Collections</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="<?= Url::toRoute('payway-setting/index') ?>">PayWay Settings</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="<?= Url::toRoute('report/index') ?>">Reports</a>
+        </li>
     </ul>
     <?php if (!Yii::$app->user->isGuest): ?>
         <?php yii\bootstrap5\ActiveForm::begin([

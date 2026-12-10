@@ -50,6 +50,7 @@ $config = [
                         'dispatch' => 'v1/dispatch',
                         'delivery' => 'v1/delivery',
                         'driver' => 'v1/driver',
+                        'payway' => 'v1/payway',
                         'tracking' => 'v1/tracking',
                     ],
                     'extraPatterns' => [
@@ -78,6 +79,12 @@ $config = [
                         // tracking (GPS ingestion, driver bearer token only)
                         'POST location' => 'location',
                         'GET latest' => 'latest',
+                        // payway (ABA PayWay checkout + verification)
+                        'POST prepare-checkout' => 'prepare-checkout',
+                        'POST callback' => 'callback',
+                        'GET callback' => 'callback',
+                        'POST verify' => 'verify',
+                        'POST refund' => 'refund',
                     ],
                 ],
             ],
