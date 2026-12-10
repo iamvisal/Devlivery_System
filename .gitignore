@@ -34,3 +34,21 @@ tests/_support/_generated
 
 #vagrant folder
 /.vagrant
+
+# tier asset + runtime output
+/frontend/web/assets/*
+/backend/web/assets/*
+/api/web/assets/*
+/frontend/runtime/*
+/backend/runtime/*
+/api/runtime/*
+/common/runtime/*
+/console/runtime/*
+!*/assets/.gitkeep
+!*/runtime/.gitkeep
+
+# private file storage (delivery proofs, signatures, documents)
+/storage/delivery-proofs/*
+/storage/signatures/*
+/storage/documents/*
+!/storage/*/.gitkeep

@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace backend\assets;
+
+use yii\bootstrap5\BootstrapAsset;
+use yii\bootstrap5\BootstrapPluginAsset;
+use yii\web\AssetBundle;
+
+class AppAsset extends AssetBundle
+{
+    public $basePath = '@webroot';
+    // Single-port: the backend web root is served under /admin.
+    public $baseUrl = '/admin';
+    public $css = [
+        'css/site.css',
+    ];
+    public $js = [];
+    public $depends = [
+        BootstrapAsset::class,
+        BootstrapPluginAsset::class,
+    ];
+}

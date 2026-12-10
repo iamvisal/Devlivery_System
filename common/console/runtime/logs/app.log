@@ -1,0 +1,2182 @@
+2026-12-10 10:14:51 [-][-][-][error][TypeError] TypeError: call_user_func(): Argument #1 ($callback) must be a valid callback, array callback must have exactly two members in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php:648
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(648): call_user_func(Array, Object(yii\base\Event))
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(750): yii\base\Component->trigger('afterOpen')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(637): yii\db\Connection->initConnection()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#6 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(915): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#14 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(190): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#15 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#16 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#17 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#18 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#19 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#20 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#21 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#22 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#23 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#24 {main}
+2026-12-10 10:14:50 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796872490.5255
+    'REQUEST_TIME' => 1796872490
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--migrationPath=@yii/rbac/migrations'
+        3 => '--interactive=0'
+    ]
+    'argc' => 4
+]
+2026-12-10 10:14:52 [-][-][-][error][TypeError] TypeError: call_user_func(): Argument #1 ($callback) must be a valid callback, array callback must have exactly two members in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php:648
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(648): call_user_func(Array, Object(yii\base\Event))
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(750): yii\base\Component->trigger('afterOpen')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(637): yii\db\Connection->initConnection()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#6 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('{{%migration}}', 'schema', true)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('{{%migration}}', true)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(915): yii\console\controllers\MigrateController->getMigrationHistory(NULL)
+#14 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(190): yii\console\controllers\BaseMigrateController->getNewMigrations()
+#15 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#16 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#17 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#18 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#19 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#20 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#21 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#22 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#23 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#24 {main}
+2026-12-10 10:14:52 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796872492.1246
+    'REQUEST_TIME' => 1796872492
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--migrationNamespaces=yii\\queue\\db\\migrations'
+        3 => '--interactive=0'
+    ]
+    'argc' => 4
+]
+2026-12-10 10:28:32 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000]: General error: 3780 Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible. in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(478): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000001_create_user_tables.php(36): yii\db\Migration->addForeignKey('fk-user-profile...', '{{%user_profile...', 'user_id', '{{%users}}', 'id', 'CASCADE')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000001_create_user_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000001_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000]: General error: 3780 Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible.
+The SQL being executed was: ALTER TABLE `user_profiles` ADD CONSTRAINT `fk-user-profiles-user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'ALTER TABLE `us...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(478): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000001_create_user_tables.php(36): yii\db\Migration->addForeignKey('fk-user-profile...', '{{%user_profile...', 'user_id', '{{%users}}', 'id', 'CASCADE')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000001_create_user_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000001_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 3780
+    [2] => Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible.
+)
+
+2026-12-10 10:28:32 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873312.3514
+    'REQUEST_TIME' => 1796873312
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 10:28:44 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000]: General error: 3780 Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible. in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(478): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000001_create_user_tables.php(36): yii\db\Migration->addForeignKey('fk-user-profile...', '{{%user_profile...', 'user_id', '{{%users}}', 'id', 'CASCADE')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000001_create_user_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000001_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000]: General error: 3780 Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible.
+The SQL being executed was: ALTER TABLE `user_profiles` ADD CONSTRAINT `fk-user-profiles-user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'ALTER TABLE `us...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(478): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000001_create_user_tables.php(36): yii\db\Migration->addForeignKey('fk-user-profile...', '{{%user_profile...', 'user_id', '{{%users}}', 'id', 'CASCADE')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000001_create_user_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000001_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 3780
+    [2] => Referencing column 'user_id' and referenced column 'id' in foreign key constraint 'fk-user-profiles-user' are incompatible.
+)
+
+2026-12-10 10:28:44 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873324.8402
+    'REQUEST_TIME' => 1796873324
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 10:29:13 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000]: General error: 1364 Field 'created_at' doesn't have a default value in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `sy...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(232): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000007_create_system_and_queue_tables.php(75): yii\db\Migration->insert('{{%system_setti...', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000007_create_system_and_queue_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000007_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000]: General error: 1364 Field 'created_at' doesn't have a default value
+The SQL being executed was: INSERT INTO `system_settings` (`setting_key`, `setting_value`, `group_name`, `is_secret`, `description`) VALUES ('delivery_tracking_prefix', 'TRK-', 'delivery', 0, 'Prefix used when auto-generating tracking numbers') in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'INSERT INTO `sy...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `sy...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(232): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000007_create_system_and_queue_tables.php(75): yii\db\Migration->insert('{{%system_setti...', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000007_create_system_and_queue_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000007_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 1364
+    [2] => Field 'created_at' doesn't have a default value
+)
+
+2026-12-10 10:29:09 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873349.4996
+    'REQUEST_TIME' => 1796873349
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 10:29:18 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'notifications' already exists in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('CREATE TABLE `n...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(334): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000007_create_system_and_queue_tables.php(15): yii\db\Migration->createTable('{{%notification...', Array, 'CHARACTER SET u...')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000007_create_system_and_queue_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000007_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'notifications' already exists
+The SQL being executed was: CREATE TABLE `notifications` (
+	`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`user_id` bigint(20) UNSIGNED NOT NULL,
+	`channel` varchar(20) NOT NULL DEFAULT 'inapp',
+	`title` varchar(255) NOT NULL,
+	`body` text,
+	`data` json,
+	`status` smallint(6) NOT NULL DEFAULT 10,
+	`sent_at` datetime(0),
+	`read_at` datetime(0),
+	`created_at` datetime(0) NOT NULL,
+	`updated_at` datetime(0)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE=InnoDB in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'CREATE TABLE `n...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('CREATE TABLE `n...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Migration.php(334): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\console\migrations\m261210_000007_create_system_and_queue_tables.php(15): yii\db\Migration->createTable('{{%notification...', Array, 'CHARACTER SET u...')
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000007_create_system_and_queue_tables->up()
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000007_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => 42S01
+    [1] => 1050
+    [2] => Table 'notifications' already exists
+)
+
+2026-12-10 10:29:18 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873358.4645
+    'REQUEST_TIME' => 1796873358
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 10:30:12 [-][-][-][error][yii\console\Exception] yii\console\Exception: Unknown option: --check. Options available: --color, --interactive, --help, --silentExitOnException, --migrationPath, --migrationNamespaces, --compact, --migrationTable, --db in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Controller.php:178
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#4 D:\satya project\delivery system with yii\Devlivery_System\yii(25): yii\base\Application->run()
+#5 {main}
+2026-12-10 10:30:12 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873412.9188
+    'REQUEST_TIME' => 1796873412
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--check'
+    ]
+    'argc' => 3
+]
+2026-12-10 10:34:05 [-][-][-][error][Error] Error: Interface "common\models\IdentityInterface" not found in D:\satya project\delivery system with yii\Devlivery_System\common\models\User.php:16
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\composer\ClassLoader.php(576): include()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\satya projec...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(35): Composer\Autoload\ClassLoader->loadClass('common\\models\\U...')
+#3 {main}
+2026-12-10 10:34:05 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873645.5064
+    'REQUEST_TIME' => 1796873645
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:34:28 [-][-][-][error][yii\di\NotInstantiableException] ReflectionException: Class "yii\base\Behavior\TimestampBehavior" does not exist in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php:517
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php(517): ReflectionClass->__construct('yii\\base\\Behavi...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php(392): yii\di\Container->getDependencies('yii\\base\\Behavi...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\base\\Behavi...', Array, Array)
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\BaseYii.php(370): yii\di\Container->get('yii\\base\\Behavi...', Array, Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(786): yii\BaseYii::createObject(Array)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(770): yii\base\Component->attachBehaviorInternal('timestamp', Array)
+#6 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(624): yii\base\Component->ensureBehaviors()
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(951): yii\base\Component->trigger('init')
+#8 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\BaseActiveRecord->init()
+#9 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(35): yii\base\BaseObject->__construct()
+#10 {main}
+
+Next yii\di\NotInstantiableException: Failed to instantiate component or class "yii\base\Behavior\TimestampBehavior". in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php:519
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php(392): yii\di\Container->getDependencies('yii\\base\\Behavi...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\base\\Behavi...', Array, Array)
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\BaseYii.php(370): yii\di\Container->get('yii\\base\\Behavi...', Array, Array)
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(786): yii\BaseYii::createObject(Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(770): yii\base\Component->attachBehaviorInternal('timestamp', Array)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php(624): yii\base\Component->ensureBehaviors()
+#6 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(951): yii\base\Component->trigger('init')
+#7 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\BaseActiveRecord->init()
+#8 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(35): yii\base\BaseObject->__construct()
+#9 {main}
+2026-12-10 10:34:28 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873668.4016
+    'REQUEST_TIME' => 1796873668
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:34:53 [-][-][-][error][yii\base\UnknownMethodException] yii\base\UnknownMethodException: Calling unknown method: yii\db\Connection::getColumnOrder() in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php:315
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(39): yii\base\Component->__call('getColumnOrder', Array)
+#1 {main}
+2026-12-10 10:34:53 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873693.4129
+    'REQUEST_TIME' => 1796873693
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:34:59 [-][-][-][error][yii\base\UnknownMethodException] yii\base\UnknownMethodException: Calling unknown method: yii\db\TableSchema::getColumnOrder() in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\BaseObject.php:222
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(39): yii\base\BaseObject->__call('getColumnOrder', Array)
+#1 {main}
+2026-12-10 10:34:59 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873699.7547
+    'REQUEST_TIME' => 1796873699
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:35:08 [-][-][-][error][ArgumentCountError] ArgumentCountError: Too few arguments to function common\models\SystemSetting::get(), 0 passed in D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php on line 58 and exactly 1 expected in D:\satya project\delivery system with yii\Devlivery_System\common\models\SystemSetting.php:90
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(58): common\models\SystemSetting::get()
+#1 {main}
+2026-12-10 10:35:08 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873708.1604
+    'REQUEST_TIME' => 1796873708
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:35:42 [-][-][-][error][ArgumentCountError] ArgumentCountError: Too few arguments to function common\models\SystemSetting::getValue(), 0 passed in D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php on line 61 and exactly 1 expected in D:\satya project\delivery system with yii\Devlivery_System\common\models\SystemSetting.php:91
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(61): common\models\SystemSetting::getValue()
+#1 {main}
+2026-12-10 10:35:42 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873742.4571
+    'REQUEST_TIME' => 1796873742
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:35:58 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect datetime value: '1796873758' for column 'created_at' at row 1 in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(432): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(627): yii\db\Schema->insert('{{%users}}', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(565): yii\db\ActiveRecord->insertInternal(NULL)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(695): yii\db\ActiveRecord->insert(false, NULL)
+#6 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(76): yii\db\BaseActiveRecord->save(false)
+#7 {main}
+
+Next yii\db\Exception: SQLSTATE[22007]: Invalid datetime format: 1292 Incorrect datetime value: '1796873758' for column 'created_at' at row 1
+The SQL being executed was: INSERT INTO `users` (`username`, `email`, `password_hash`, `auth_key`, `created_at`, `updated_at`) VALUES ('verify_2868', 'v@v.test', '$2y$10$dNn9v/4.S3aCD4LXVLJFhOAY5Qwq0fgui/zxbkwsqD5.UIeJGNLxm', 'k', '1796873758', '1796873758') in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'INSERT INTO `us...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(432): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(627): yii\db\Schema->insert('{{%users}}', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(565): yii\db\ActiveRecord->insertInternal(NULL)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(695): yii\db\ActiveRecord->insert(false, NULL)
+#6 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(76): yii\db\BaseActiveRecord->save(false)
+#7 {main}
+Additional Information:
+Array
+(
+    [0] => 22007
+    [1] => 1292
+    [2] => Incorrect datetime value: '1796873758' for column 'created_at' at row 1
+)
+
+2026-12-10 10:35:58 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873758.283
+    'REQUEST_TIME' => 1796873758
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:36:19 [-][-][-][error][yii\base\UnknownMethodException] yii\base\UnknownMethodException: Calling unknown method: yii\db\ActiveQuery::and() in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\base\Component.php:315
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\common\models\User.php(130): yii\base\Component->__call('and', Array)
+#1 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(77): common\models\User::findByUsername('verify_11188')
+#2 {main}
+2026-12-10 10:36:19 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873779.5203
+    'REQUEST_TIME' => 1796873779
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:36:42 [-][-][-][error][Error] Error: Call to undefined method yii\db\Query::find() in D:\satya project\delivery system with yii\Devlivery_System\tools\probe_and.php:7
+Stack trace:
+#0 {main}
+2026-12-10 10:36:42 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\probe_and.php'
+    'SCRIPT_NAME' => 'tools\\probe_and.php'
+    'SCRIPT_FILENAME' => 'tools\\probe_and.php'
+    'PATH_TRANSLATED' => 'tools\\probe_and.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873802.4933
+    'REQUEST_TIME' => 1796873802
+    'argv' => [
+        0 => 'tools\\probe_and.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:36:56 [-][-][-][error][yii\db\IntegrityException] PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'v@v.test' for key 'users.email' in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(432): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(627): yii\db\Schema->insert('{{%users}}', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(565): yii\db\ActiveRecord->insertInternal(NULL)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(695): yii\db\ActiveRecord->insert(false, NULL)
+#6 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(76): yii\db\BaseActiveRecord->save(false)
+#7 {main}
+
+Next yii\db\IntegrityException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'v@v.test' for key 'users.email'
+The SQL being executed was: INSERT INTO `users` (`username`, `email`, `password_hash`, `auth_key`, `created_at`, `updated_at`) VALUES ('verify_30124', 'v@v.test', '$2y$10$ixsLl0evWKOiHdXPFftDw.lEDByrfIspSIxwx.eFnvNV.WuAKSTcm', 'k', '2026-12-10 03:36:56', '2026-12-10 03:36:56') in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'INSERT INTO `us...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php(432): yii\db\Command->execute()
+#3 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(627): yii\db\Schema->insert('{{%users}}', Array)
+#4 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\ActiveRecord.php(565): yii\db\ActiveRecord->insertInternal(NULL)
+#5 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\BaseActiveRecord.php(695): yii\db\ActiveRecord->insert(false, NULL)
+#6 D:\satya project\delivery system with yii\Devlivery_System\tools\verify_models.php(76): yii\db\BaseActiveRecord->save(false)
+#7 {main}
+Additional Information:
+Array
+(
+    [0] => 23000
+    [1] => 1062
+    [2] => Duplicate entry 'v@v.test' for key 'users.email'
+)
+
+2026-12-10 10:36:56 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'tools\\verify_models.php'
+    'SCRIPT_NAME' => 'tools\\verify_models.php'
+    'SCRIPT_FILENAME' => 'tools\\verify_models.php'
+    'PATH_TRANSLATED' => 'tools\\verify_models.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796873816.3479
+    'REQUEST_TIME' => 1796873816
+    'argv' => [
+        0 => 'tools\\verify_models.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:49:32 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'min_per_kg' in 'field list' in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `de...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\seed_step3.php(86): yii\db\Command->execute()
+#3 {main}
+
+Next yii\db\Exception: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'min_per_kg' in 'field list'
+The SQL being executed was: INSERT INTO `delivery_zones` (`zone_code`, `name`, `description`, `base_fee`, `currency`, `min_per_kg`, `status`, `created_by`, `created_at`) VALUES ('PHN-CENTRAL', 'Phnom Penh Central', 'Central district zone', '3', 'USD', 0.5, 10, 4, '2026-12-10 03:49:32') in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'INSERT INTO `de...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `de...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\seed_step3.php(86): yii\db\Command->execute()
+#3 {main}
+Additional Information:
+Array
+(
+    [0] => 42S22
+    [1] => 1054
+    [2] => Unknown column 'min_per_kg' in 'field list'
+)
+
+2026-12-10 10:49:31 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'seed_step3.php'
+    'SCRIPT_NAME' => 'seed_step3.php'
+    'SCRIPT_FILENAME' => 'seed_step3.php'
+    'PATH_TRANSLATED' => 'seed_step3.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874571.9333
+    'REQUEST_TIME' => 1796874571
+    'argv' => [
+        0 => 'seed_step3.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 10:49:49 [-][-][-][error][yii\db\IntegrityException] PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'admin' for key 'users.username' in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\seed_step3.php(27): yii\db\Command->execute()
+#3 {main}
+
+Next yii\db\IntegrityException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'admin' for key 'users.username'
+The SQL being executed was: INSERT INTO `users` (`username`, `email`, `password_hash`, `auth_key`, `status`, `created_at`) VALUES ('admin', 'admin@satya.test', '$2y$10$4/jbeP4tDaOWzm8Sibx/pu93OchKd2a3EdyrFkCuWC2XFvL9wGFp6', 'wuGrFFx308iYjmiMHP3xBzyvP4SG5CXU', 10, '2026-12-10 03:49:49') in D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'INSERT INTO `us...')
+#1 D:\satya project\delivery system with yii\Devlivery_System\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('INSERT INTO `us...')
+#2 D:\satya project\delivery system with yii\Devlivery_System\seed_step3.php(27): yii\db\Command->execute()
+#3 {main}
+Additional Information:
+Array
+(
+    [0] => 23000
+    [1] => 1062
+    [2] => Duplicate entry 'admin' for key 'users.username'
+)
+
+2026-12-10 10:49:49 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACSetupSvcPort' => '23210'
+    'ACSvcPort' => '17532'
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANDROID_HOME' => 'C:\\tools\\android-sdk'
+    'APPDATA' => 'C:\\Users\\satua\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134349753165586250'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_11212_VSUVLEKUDQXNNIEI'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'LAPTOP-23SN2S5O'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_13364_1262719628' => '1'
+    'EFC_13364_1592913036' => '1'
+    'EFC_13364_2283032206' => '1'
+    'EFC_13364_2775293581' => '1'
+    'EFC_13364_2946480783' => '1'
+    'EFC_13364_3789132940' => '1'
+    'EFC_13364_4126798990' => '1'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GHIDRA_INSTALL_DIR' => 'C:\\tools\\ghidra_12.2_PUBLIC'
+    'HOME' => 'C:\\Users\\satua'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\satua'
+    'JAVA_HOME' => 'C:\\tools\\jdk17'
+    'LEVEL_ZERO_V1_SDK_PATH' => 'C:\\Program Files\\LevelZeroSDK\\1.24.0\\'
+    'LOCALAPPDATA' => 'C:\\Users\\satua\\AppData\\Local'
+    'LOGONSERVER' => '\\\\LAPTOP-23SN2S5O'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OMNIROUTE_API_KEY' => 'sk-dd792bda65aa2b94-1df10c-4fe99c34'
+    'OneDrive' => 'C:\\Users\\satua\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\satua\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_CLIENT' => 'desktop'
+    'OPENCODE_DISABLE_EMBEDDED_WEB_UI' => 'true'
+    'OPENCODE_EXPERIMENTAL_FILEWATCHER' => 'true'
+    'OPENCODE_EXPERIMENTAL_ICON_DISCOVERY' => 'true'
+    'OPENCODE_SESSION_ID' => 'ses_da266496affeA9Zjk9OjWOeutP'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files (x86)\\cloudflared\\;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;C:\\Users\\satua\\.cargo\\bin;C:\\Users\\satua\\.local\\bin;C:\\Users\\satua\\AppData\\Local\\agy\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\satua\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\satua\\.dotnet\\tools;C:\\Users\\satua\\AppData\\Local\\Unity\\bin;C:\\Users\\satua\\.bun\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\satua\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\satua\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BtbN.FFmpeg.GPL.Shared.7.1_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-n7.1.5-12-g1fdbca85aa-win64-gpl-shared-7.1\\bin;C:\\Users\\satua\\Tools\\scrcpy;C:\\Users\\satua\\AppData\\Roaming\\npm;C:\\Users\\satua\\.dotnet\\tools;C:\\tools\\jdk-25.0.5.1+2\\bin;C:\\Users\\satua\\AppData\\Roaming\\Python\\Python314\\Scripts;C:\\Users\\satua\\.cache\\opencode\\bin\\ripgrep\\16.0.0-479b03122081295d'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\satua\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'RlsSvcPort' => '22112'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TMP' => 'C:\\Users\\satua\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'LAPTOP-23SN2S5O'
+    'USERDOMAIN_ROAMINGPROFILE' => 'LAPTOP-23SN2S5O'
+    'USERNAME' => 'satua'
+    'USERPROFILE' => 'C:\\Users\\satua'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'seed_step3.php'
+    'SCRIPT_NAME' => 'seed_step3.php'
+    'SCRIPT_FILENAME' => 'seed_step3.php'
+    'PATH_TRANSLATED' => 'seed_step3.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874589.2504
+    'REQUEST_TIME' => 1796874589
+    'argv' => [
+        0 => 'seed_step3.php'
+    ]
+    'argc' => 1
+]

@@ -4,7 +4,7 @@
  * Yii console bootstrap file.
  *
  * @link https://www.yiiframework.com/
- * @copyright Copyright (c) 2008 Yii Software LLC
+ * @copyright Copyright (c) 2008-2026 Yii Software LLC
  * @license https://www.yiiframework.com/license/
  */
 
@@ -13,8 +13,13 @@ defined('YII_ENV') or define('YII_ENV', 'dev');
 
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/vendor/yiisoft/yii2/Yii.php';
+require __DIR__ . '/common/config/bootstrap.php';
 
-$config = require __DIR__ . '/config/console.php';
+$config = yii\helpers\ArrayHelper::merge(
+    require __DIR__ . '/console/config/main.php',
+    require __DIR__ . '/console/config/main-local.php',
+    require __DIR__ . '/console/config/params.php'
+);
 
 $application = new yii\console\Application($config);
 $exitCode = $application->run();
