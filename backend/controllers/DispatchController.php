@@ -36,7 +36,7 @@ class DispatchController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['dispatchDeliveries'],
                     ],
                 ],
             ],
@@ -79,6 +79,7 @@ class DispatchController extends Controller
                 ->leftJoin('delivery_assignments da', "da.delivery_id = d.id AND da.status = " . DeliveryAssignment::STATUS_ACTIVE)
                 ->leftJoin('drivers dr', 'dr.id = da.driver_id')
                 ->where(['d.id' => $row['id']])
+                ->asArray()
                 ->one();
             $row['order'] = $delivery;
         }

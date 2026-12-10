@@ -155,7 +155,8 @@ $this->title = Yii::t('app', 'Dispatch Center');
                         $inTransitStatuses = [Delivery::STATUS_ACCEPTED, Delivery::STATUS_GOING_TO_PICKUP, Delivery::STATUS_PICKED_UP, Delivery::STATUS_IN_TRANSIT, Delivery::STATUS_ARRIVED];
                         foreach ($queue as $row):
                             $o = $row['order'] ?? [];
-                            $driver = $row['driver_id'] !== null ? ($driverById[$row['driver_id']] ?? null) : null;
+                            $driverId = $o['driver_id'] ?? null;
+                            $driver = $driverId !== null ? ($driverById[$driverId] ?? null) : null;
                             $status = (int) $row['status'];
                             $inTransit = in_array($status, $inTransitStatuses, true);
                         ?>

@@ -9,7 +9,7 @@ $commonParamsLocal = require dirname(__DIR__, 2) . '/common/config/params-local.
 $config = [
     'id' => 'advanced-frontend',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', 'languageSelector'],
     'controllerNamespace' => 'frontend\controllers',
     'components' => [
         'request' => [
@@ -17,6 +17,9 @@ $config = [
             'cookieValidationKey' => 'f8-frontend-c0kie-v41d-8k3y-b2c6d9e0a1b2',
             'csrfParam' => '_csrf-frontend',
             'enableCsrfValidation' => true,
+        ],
+        'languageSelector' => [
+            'class' => \common\components\LanguageSelector::class,
         ],
         'urlManager' => [
             'enablePrettyUrl' => true,
@@ -36,7 +39,7 @@ $config = [
             'class' => \yii\web\User::class,
             'identityClass' => \common\models\User::class,
             'enableAutoLogin' => true,
-            'loginUrl' => 'site/login',
+            'loginUrl' => '/site/login',
         ],
     ],
     'params' => array_merge($commonParams, $commonParamsLocal, $params),
