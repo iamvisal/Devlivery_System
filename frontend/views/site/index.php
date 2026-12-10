@@ -125,7 +125,6 @@ $perKm = 0.35;
                     <label class="form-label small fw-medium mb-1"><?= Yii::t('app', 'Payment method') ?></label>
                     <select class="form-select form-select-sm" id="bookPaymentMethod">
                         <option value="bakong_khqr"><?= Yii::t('app', 'Bakong KHQR (Instant USD)') ?></option>
-                        <option value="aba_payway_modal"><?= Yii::t('app', 'ABA PayWay Checkout 2.0') ?></option>
                         <option value="cod"><?= Yii::t('app', 'Cash on Delivery (COD)') ?></option>
                     </select>
                 </div>
@@ -156,7 +155,7 @@ $perKm = 0.35;
             <div class="kd-khqr-card border-0">
                 <div class="kd-khqr-header">
                     <span class="fw-bold">KHQR</span>
-                    <span class="small font-mono-tabular">ABA PayWay · USD</span>
+                    <span class="small font-mono-tabular">Bakong · USD</span>
                 </div>
                 <div class="p-3 text-center">
                     <div class="small text-muted mb-1"><?= Yii::t('app', 'KampuDispatch Logistics Co.') ?></div>
@@ -219,7 +218,7 @@ $perKm = 0.35;
         const usd = parseFloat(document.getElementById('estimateUsd').textContent.replace('$', '')) || 0;
         const ref = 'TRK-' + Math.floor(10000 + Math.random() * 90000);
 
-        if (method === 'bakong_khqr' || method === 'aba_payway_modal') {
+        if (method === 'bakong_khqr') {
             kampu.openKhqrModal('khqrModal', usd, ref);
             return false;
         }

@@ -52,8 +52,6 @@ class PaywayWorkerController extends Controller
             ->andWhere(['p.status' => Payment::STATUS_PENDING])
             ->andWhere(['p.payment_method' => [
                 Payment::METHOD_BAKONG_KHQR,
-                Payment::METHOD_ABA_PAYWAY_MODAL,
-                Payment::METHOD_ABA_PAYWAY_LINK,
             ]])
             ->andWhere(['in', 'd.status', \common\models\Delivery::ACTIVE_STATUSES]);
 

@@ -5,9 +5,8 @@ declare(strict_types=1);
 /**
  * Customer checkout / payment page (Step 6).
  *
- * Renders the payment choice for an assigned delivery: Cash, COD, Bakong
- * KHQR (QRCode canvas + 15-minute countdown + ABA Mobile deeplink) or ABA
- * PayWay (Checkout 2.0 modal driven by a server-side HMAC purchase hash).
+ * Renders the payment choice for an assigned delivery: Cash on Delivery (COD),
+ * Bakong KHQR (QRCode canvas + 15-minute countdown + ABA Mobile deeplink).
  *
  * @var yii\web\View $this
  * @var common\models\Delivery $delivery
@@ -20,9 +19,7 @@ declare(strict_types=1);
  * @var string|null $khqrPayload
  * @var string|null $khqrMd5
  * @var string|null $abaDeeplink
- * @var string|null $payWayLink
  * @var string|null $qrExpiresAt
- * @var string|null $payWayApiBase
  */
 
 use common\models\Payment;
@@ -38,7 +35,7 @@ $this->params['breadcrumbs'][] = ['label' => 'My jobs', 'url' => ['/driver/job']
 $this->params['breadcrumbs'][] = $this->title;
 
 $isKhqr = $payment !== null && $payment->payment_method === PaymentService::METHOD_BAKONG_KHQR;
-$isPayWay = $payment !== null && in_array($payment->payment_method, [PaymentService::METHOD_ABA_PAYWAY_MODAL, PaymentService::METHOD_ABA_PAYWAY_LINK], true);
+$isPayWay = false;
 $canPay = $payment === null || $payment->status === Payment::STATUS_PENDING;
 
 $amountUsd = $defaultAmount;
@@ -93,10 +90,10 @@ $amountKhqr = $amountUsd; // KHQR tag 54 is always USD (840)
                                        name="method" id="method-<?= Html::encode($method) ?>"
                                        value="<?= Html::encode($method) ?>"
                                        <?php if ($payment !== null && $payment->payment_method === $method) echo 'checked'; ?>
-                                       data-usa="<?= in_array($method, [PaymentService::METHOD_BAKONG_KHQR, PaymentService::METHOD_ABA_PAYWAY_MODAL, PaymentService::METHOD_ABA_PAYWAY_LINK], true) ? 'true' : 'false' ?>">
+                                       data-usa="<?= $method === PaymentService::METHOD_BAKONG_KHQR ? 'true' : 'false' ?>">
                                 <label class="form-check-label" for="method-<?= Html::encode($method) ?>">
                                     <strong><?= Html::encode($label) ?></strong>
-                                    <?php if (in_array($method, [PaymentService::METHOD_BAKONG_KHQR, PaymentService::METHOD_ABA_PAYWAY_MODAL, PaymentService::METHOD_ABA_PAYWAY_LINK], true)): ?>
+                                    <?php if ($method === PaymentService::METHOD_BAKONG_KHQR): ?>
                                         <span class="badge bg-info text-dark ms-1">USD only</span>
                                     <?php else: ?>
                                         <span class="badge bg-secondary ms-1">USD / KHR</span>
@@ -186,42 +183,6 @@ $amountKhqr = $amountUsd; // KHQR tag 54 is always USD (840)
             </div>
         <?php endif; ?>
 
-        <?php if ($isPayWay): ?>
-            <div class="card bg-light">
-                <div class="card-header">
-                    <h6 class="mb-0">ABA PayWay — Checkout 2.0</h6>
-                </div>
-                <div class="card-body">
-                    <p class="text-muted small">
-                        Pay by card / ABA app through the PayWay Checkout 2.0 modal. The purchase hash is
-                        computed server-side; your API key never reaches the browser.
-                    </p>
-                    <?php if ($payWayLink !== null): ?>
-                        <div class="d-grid mb-3">
-                            <a href="<?= Html::encode($payWayLink) ?>" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-                                Open PayWay payment link
-                            </a>
-                        </div>
-                    <?php endif; ?>
-                    <button class="btn btn-outline-primary" id="open-payway-modal">
-                        Open PayWay Checkout modal
-                    </button>
-                    <span id="payway-status" class="ms-2 small"></span>
-
-                    <!-- PayWay Checkout 2.0 modal (checkout2-0.js loads from ABA CDN) -->
-                    <div class="modal fade" id="payway-modal" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content border-0">
-                                <div class="modal-body p-0">
-                                    <div id="payway-checkout-container"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        <?php endif; ?>
-
         <?php if ($payment === null && $canPay): ?>
             <div class="alert alert-info">
                 <strong>How it works:</strong> choose a payment method and amount, then “Create payment”.
@@ -233,18 +194,9 @@ $amountKhqr = $amountUsd; // KHQR tag 54 is always USD (840)
 </div>
 
 <?php
-// ---- Assets: QRCode library + PayWay checkout2-0.js ----
+// ---- Assets: QRCode library ----
 $qrJsUrl = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
 $this->registerJsFile($qrJsUrl, ['position' => \yii\web\View::POS_HEAD]);
-
-// PayWay checkout2-0.js (ABA CDN). Loaded only when PayWay is selected.
-$payWayJsUrl = (string) (\common\models\SystemSetting::find()
-    ->where(['setting_key' => 'aba_payway_checkout_js_url'])
-    ->scalar());
-if ($payWayJsUrl === '') {
-    $payWayJsUrl = 'https://cdn.payway.com.kh/checkout2-0.js';
-}
-$this->registerJsFile($payWayJsUrl, ['position' => \yii\web\View::POS_END]);
 
 // Inline configuration for the page.
 $config = [
@@ -252,8 +204,6 @@ $config = [
     'khqrMd5' => $khqrMd5,
     'abaDeeplink' => $abaDeeplink,
     'qrExpiresAt' => $qrExpiresAt ?? null,
-    'payWayApiBase' => $payWayApiBase,
-    'payWayLink' => $payWayLink,
     'deliveryCode' => $delivery->delivery_code,
     'deliveryId' => (int) $delivery->id,
     'amountUsd' => $amountUsd,

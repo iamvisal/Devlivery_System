@@ -289,7 +289,6 @@ return [
     'Van (bulk)' => 'វាន់ (ប្រើដោយច្រាំមាស)',
     'Payment method' => 'វិធីឃ្លាំទឹក',
     'Bakong KHQR (Instant USD)' => 'Bakong KHQR (អាចប្រើប្រាស់ប្រាក់ USD)',
-    'ABA PayWay Checkout 2.0' => 'ABA PayWay Checkout 2.0',
     'Cash on Delivery (COD)' => 'ឃ្លាំទឹកក្នុងរៀបរាល់ផលិតផល',
     'Estimated delivery fee' => 'ថ្លៃដឹកប្រាក់ដោយបញ្ជាក់',
     'KampuDispatch Logistics Co.' => 'KampuDispatch Logistics Co.',

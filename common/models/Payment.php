@@ -17,8 +17,6 @@ class Payment extends ActiveRecord
     const METHOD_CASH = "cash";
     const METHOD_COD = "cod";
     const METHOD_BAKONG_KHQR = "bakong_khqr";
-    const METHOD_ABA_PAYWAY_MODAL = "aba_payway_modal";
-    const METHOD_ABA_PAYWAY_LINK = "aba_payway_link";
     const STATUS_PENDING = 10;
     const STATUS_PAID = 20;
     const STATUS_FAILED = 30;
@@ -52,7 +50,7 @@ class Payment extends ActiveRecord
             ['payment_method', 'trim'],
             ['payment_method', 'required'],
             ['payment_method', 'string', 'max' => 30],
-            ['payment_method', 'in', 'range' => ['cash','cod','bakong_khqr','aba_payway_modal','aba_payway_link']],
+            ['payment_method', 'in', 'range' => ['cod','bakong_khqr']],
             ['status', 'in', 'range' => [10,20,30,40,50]],
             ['payway_tran_id', 'trim'],
             ['payway_tran_id', 'string', 'max' => 100],

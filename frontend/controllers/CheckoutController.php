@@ -9,8 +9,6 @@ use common\models\Driver;
 use common\models\Order;
 use common\models\Payment;
 use common\services\PaymentService;
-use common\services\PayWayGatewayService;
-use common\services\PayWayQrService;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -86,11 +84,8 @@ class CheckoutController extends Controller
         // Currency offered: USD default; KHR allowed only for cash/COD.
         $currencies = [PaymentService::CURRENCY_USD];
         $methods = [
-            PaymentService::METHOD_CASH => 'Cash',
             PaymentService::METHOD_COD => 'Cash on Delivery',
             PaymentService::METHOD_BAKONG_KHQR => 'Bakong KHQR',
-            PaymentService::METHOD_ABA_PAYWAY_MODAL => 'ABA PayWay (Checkout)',
-            PaymentService::METHOD_ABA_PAYWAY_LINK => 'ABA PayWay (Link)',
         ];
 
         $defaultAmount = (float) ($order ? $order->total_amount : $delivery->fee);
@@ -101,7 +96,6 @@ class CheckoutController extends Controller
         $khqrPayload = null;
         $khqrMd5 = null;
         $abaDeeplink = null;
-        $payWayLink = null;
         $qrExpiresAt = null;
 
         if ($payment !== null && $payment->status === Payment::STATUS_PENDING) {
@@ -110,15 +104,10 @@ class CheckoutController extends Controller
                 $khqrMd5 = $payment->khqr_md5;
                 $abaDeeplink = $payment->aba_deeplink;
                 $qrExpiresAt = $payment->qr_expires_at;
-            } elseif (in_array($payment->payment_method, [PaymentService::METHOD_ABA_PAYWAY_MODAL, PaymentService::METHOD_ABA_PAYWAY_LINK], true)) {
-                $payWayLink = $payment->payway_tran_id !== null
-                    ? PayWayGatewayService::PAYWAY_PAYMENT_LINK
-                    : null;
             }
         }
 
         return $this->render('pay', [
-            'delivery' => $delivery,
             'order' => $order,
             'driver' => $driver,
             'payment' => $payment,
@@ -128,11 +117,7 @@ class CheckoutController extends Controller
             'khqrPayload' => $khqrPayload,
             'khqrMd5' => $khqrMd5,
             'abaDeeplink' => $abaDeeplink,
-            'payWayLink' => $payWayLink,
             'qrExpiresAt' => $qrExpiresAt,
-            'payWayApiBase' => (string) \common\models\SystemSetting::find()
-                ->where(['setting_key' => 'aba_payway_checkout_base_url'])
-                ->scalar(),
         ]);
     }
 
@@ -172,9 +157,6 @@ class CheckoutController extends Controller
                 $result['khqr_md5'] = $payment->khqr_md5;
                 $result['aba_deeplink'] = $payment->aba_deeplink;
                 $result['qr_expires_at'] = $payment->qr_expires_at;
-            } elseif (in_array($payment->payment_method, [PaymentService::METHOD_ABA_PAYWAY_MODAL, PaymentService::METHOD_ABA_PAYWAY_LINK], true)) {
-                $result['payway_tran_id'] = $payment->payway_tran_id;
-                $result['payway_link'] = PayWayGatewayService::PAYWAY_PAYMENT_LINK;
             }
 
             return $result;

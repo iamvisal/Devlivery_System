@@ -35,8 +35,6 @@ class PaymentService extends Component
     const METHOD_CASH = 'cash';
     const METHOD_COD = 'cod';
     const METHOD_BAKONG_KHQR = 'bakong_khqr';
-    const METHOD_ABA_PAYWAY_MODAL = 'aba_payway_modal';
-    const METHOD_ABA_PAYWAY_LINK = 'aba_payway_link';
 
     // ---- Payment statuses ---------------------------------------------------
     const STATUS_PENDING = 10;
@@ -92,7 +90,7 @@ class PaymentService extends Component
             throw new InvalidCallException('Unsupported currency ' . $currency . '.');
         }
 
-        if (in_array($method, [self::METHOD_BAKONG_KHQR, self::METHOD_ABA_PAYWAY_MODAL, self::METHOD_ABA_PAYWAY_LINK], true)) {
+        if ($method === self::METHOD_BAKONG_KHQR) {
             if ($currency !== self::CURRENCY_USD) {
                 throw new InvalidCallException($method . ' requires USD (ISO 840); ' . $currency . ' is not allowed.');
             }
@@ -164,8 +162,6 @@ class PaymentService extends Component
         // Channel-specific setup.
         if ($method === self::METHOD_BAKONG_KHQR) {
             $this->setupKhqr($payment, $delivery);
-        } elseif ($method === self::METHOD_ABA_PAYWAY_LINK || $method === self::METHOD_ABA_PAYWAY_MODAL) {
-            $this->setupPayWay($payment, $delivery, $amount);
         }
 
         $this->recordTransaction($payment, 'create', $delivery->delivery_code, self::STATUS_PENDING, $amount, $currency, []);
@@ -237,22 +233,6 @@ class PaymentService extends Component
             if ($l4['status'] === PayWayGatewayService::STATUS_PAID) {
                 $verified = true;
             }
-        } elseif (in_array($method, [self::METHOD_ABA_PAYWAY_MODAL, self::METHOD_ABA_PAYWAY_LINK], true)) {
-            $sessionToken = (string) ($payment->payway_session_token ?? '');
-            if ($sessionToken !== '') {
-                $l1 = $this->gateway->verifySessionLayer1($sessionToken);
-                $layers['layer1_session'] = $l1;
-                $verified = $verified || $l1['verified'];
-            }
-            $tranId = (string) ($payment->payway_tran_id ?? '');
-            if ($tranId !== '') {
-                $l2 = $this->gateway->verifyTransactionLayer2($tranId);
-                $layers['layer2_hmac'] = $l2;
-                $verified = $verified || $l2['verified'];
-            }
-            $l4 = $this->gateway->verifyGatewayLayer4($payment);
-            $layers['layer4_gateway'] = $l4;
-            $verified = $verified || ($l4['status'] === PayWayGatewayService::STATUS_PAID);
         } else {
             // Cash / COD: verified locally only when an admin marks it paid.
             $layers['local_cash'] = ['verified' => $payment->status === self::STATUS_PAID, 'raw' => []];
@@ -357,7 +337,7 @@ class PaymentService extends Component
             ->alias('p')
             ->joinWith('delivery d')
             ->andWhere(['p.status' => self::STATUS_PENDING])
-            ->andWhere(['p.payment_method' => [self::METHOD_BAKONG_KHQR, self::METHOD_ABA_PAYWAY_MODAL, self::METHOD_ABA_PAYWAY_LINK]])
+            ->andWhere(['p.payment_method' => [self::METHOD_BAKONG_KHQR]])
             ->andWhere(['<', 'p.qr_expires_at', $now])
             ->andWhere(['not in', 'd.status', Delivery::ACTIVE_STATUSES])
             ->all();

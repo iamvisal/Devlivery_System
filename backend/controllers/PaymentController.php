@@ -46,7 +46,7 @@ class PaymentController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['managePayments'],
                     ],
                 ],
             ],
@@ -91,11 +91,8 @@ class PaymentController extends Controller
         return $this->render('index', [
             'provider' => $provider,
             'methods' => [
-                Payment::METHOD_CASH => 'Cash',
                 Payment::METHOD_COD => 'COD',
                 Payment::METHOD_BAKONG_KHQR => 'Bakong KHQR',
-                Payment::METHOD_ABA_PAYWAY_MODAL => 'ABA PayWay (modal)',
-                Payment::METHOD_ABA_PAYWAY_LINK => 'ABA PayWay (link)',
             ],
             'statuses' => Payment::STATUS_MAP,
             'methodFilter' => $method,

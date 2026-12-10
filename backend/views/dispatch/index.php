@@ -463,8 +463,6 @@ function kampuFormatMoneyAdmin(float $usd): string
                 let paymentBadge = '<span class="kd-pay-badge">COD</span>';
                 if (o.payment_method === 'bakong_khqr') {
                     paymentBadge = '<span class="kd-pay-badge kd-pay-khqr">Bakong KHQR</span>';
-                } else if (o.payment_method === 'aba_payway_modal' || o.payment_method === 'aba_payway_link') {
-                    paymentBadge = '<span class="kd-pay-badge kd-pay-aba">ABA PayWay</span>';
                 }
                 return `
                     <tr>

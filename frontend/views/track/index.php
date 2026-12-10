@@ -89,7 +89,6 @@ $badgeColor = static function (?int $status): string {
                     <?php
                     $payBadge = 'kd-pay-badge';
                     if ($paymentMethod === 'bakong_khqr') $payBadge .= ' kd-pay-khqr';
-                    elseif ($paymentMethod === 'aba_payway_modal' || $paymentMethod === 'aba_payway_link') $payBadge .= ' kd-pay-aba';
                     else $payBadge .= ' kd-pay-cod';
                     ?>
                     <span class="<?= $payBadge ?>"><?= Html::encode(ucfirst($paymentMethod)) ?></span>

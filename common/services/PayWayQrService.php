@@ -40,7 +40,6 @@ use yii\base\InvalidCallException;
 class PayWayQrService extends Component
 {
     const PAYMENT_METHOD_KHQR = 'bakong_khqr';
-    const PAYMENT_METHOD_PAYWAY_LINK = 'aba_payway_link';
 
     const CURRENCY_USD = 'USD';
     const CURRENCY_KHR = 'KHR';

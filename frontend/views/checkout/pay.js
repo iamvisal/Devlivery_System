@@ -1,11 +1,9 @@
 /**
  * Checkout page behavior (Step 6).
  *
- * - Method toggle: PayWay / KHQR show a "USD only" badge; amount input stays USD.
+ * - Method toggle: Bakong KHQR shows a "USD only" badge; amount input stays USD.
  * - Bakong KHQR: QRCode canvas, ABA Mobile deeplink button, 15-minute countdown,
  *   verify button calling /checkout/verify.
- * - ABA PayWay: server-side purchase hash from /api/v1/payway/prepare-checkout,
- *   then checkout2-0.js modal.
  * - Create payment POST to /checkout/create-payment (JSON).
  */
 
@@ -22,7 +20,7 @@
     var form = document.getElementById('checkout-form');
 
     function isUsdOnly(method) {
-        return method === 'bakong_khqr' || method === 'aba_payway_modal' || method === 'aba_payway_link';
+        return method === 'bakong_khqr';
     }
 
     function refreshAmounts() {
@@ -35,11 +33,11 @@
 
         if (usdOnly) {
             if (amountKhrRow) amountKhrRow.classList.add('d-none');
-            if (currencyHint) currencyHint.textContent = 'PayWay and Bakong KHQR are USD-only (ISO 840).';
+            if (currencyHint) currencyHint.textContent = 'Bakong KHQR is USD-only (ISO 840).';
             if (amountUsd) amountUsd.required = true;
         } else {
             if (amountKhrRow) amountKhrRow.classList.remove('d-none');
-            if (currencyHint) currencyHint.textContent = 'Cash / COD accept USD or KHR.';
+            if (currencyHint) currencyHint.textContent = 'Cash on Delivery accepts USD or KHR.';
             if (amountUsd) amountUsd.required = true;
         }
     }
@@ -138,78 +136,6 @@
         });
     }
 
-    // ---- ABA PayWay: prepare-checkout (server HMAC) + checkout2-0 modal ----
-    var openPayWay = document.getElementById('open-payway-modal');
-    var paywayStatus = document.getElementById('payway-status');
-    var payWayApiBase = cfg.payWayApiBase || 'https://merchant.aba-dkh.kh/api';
-
-    if (openPayWay && cfg.isPayWay) {
-        openPayWay.addEventListener('click', function () {
-            openPayWay.disabled = true;
-            openPayWay.textContent = 'Preparing checkout…';
-            paywayStatus.textContent = '';
-
-            var amount = amountUsd ? amountUsd.value : cfg.amountUsd;
-            var orderRef = cfg.deliveryCode;
-
-            fetch(payWayApiBase.replace(/\/api$/, '') + '/api/v1/payway/prepare-checkout', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-Token': cfg.csrf,
-                },
-                body: JSON.stringify({
-                    delivery_id: cfg.deliveryId,
-                    amount: amount,
-                    currency: 'USD',
-                    order_reference: orderRef,
-                }),
-            }).then(function (res) { return res.json(); }).then(function (data) {
-                openPayWay.disabled = false;
-                openPayWay.textContent = 'Open PayWay Checkout modal';
-                if (!data.purchaseHash) {
-                    paywayStatus.className = 'text-danger';
-                    paywayStatus.textContent = 'Checkout preparation failed.';
-                    return;
-                }
-
-                paywayStatus.className = 'text-success';
-                paywayStatus.textContent = 'Checkout ready.';
-
-                // Render the PayWay Checkout 2.0 modal via checkout2-0.js.
-                var container = document.getElementById('payway-checkout-container');
-                if (typeof PayWayCheckout !== 'undefined' && container) {
-                    container.innerHTML = '';
-                    PayWayCheckout.render(container, {
-                        purchaseHash: data.purchaseHash,
-                        timestamp: data.timestamp,
-                        amount: data.amount,
-                        currency: data.currency,
-                        orderReference: data.orderReference,
-                        paymentLink: data.paymentLink,
-                        onSuccess: function () {
-                            paywayStatus.className = 'text-success';
-                            paywayStatus.textContent = 'Payment completed ✓';
-                            setTimeout(location.reload.bind(location), 1500);
-                        },
-                        onCancel: function () {
-                            paywayStatus.className = 'text-warning';
-                            paywayStatus.textContent = 'Checkout cancelled.';
-                        },
-                    });
-                } else {
-                    // Fallback: open the exclusive payment link.
-                    window.open(data.paymentLink, '_blank');
-                }
-            }).catch(function () {
-                openPayWay.disabled = false;
-                openPayWay.textContent = 'Open PayWay Checkout modal';
-                paywayStatus.className = 'text-danger';
-                paywayStatus.textContent = 'Checkout preparation failed.';
-            });
-        });
-    }
-
     // ---- Create payment (AJAX) ----
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -247,7 +173,7 @@
             createBtn.disabled = false;
             createBtn.textContent = 'Create payment';
             if (data.ok) {
-                // Reload to show QR / PayWay sections.
+                // Reload to show QR section.
                 location.reload();
             } else {
                 var errEl = document.getElementById('method-error');
