@@ -6,10 +6,20 @@ declare(strict_types=1);
 /** @var string $content */
 
 use backend\assets\AppAsset;
+use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 use yii\helpers\Url;
 
 AppAsset::register($this);
+
+// Register Google Fonts (Plus Jakarta Sans, Kantumruy Pro, JetBrains Mono)
+$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
+$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous']);
+$this->registerLinkTag([
+    'rel' => 'stylesheet',
+    'href' => 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+]);
+$this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css']);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -18,76 +28,208 @@ AppAsset::register($this);
     <?php $this->head() ?>
     <title><?= Html::encode($this->title) ?></title>
 </head>
-<body class="d-flex flex-row h-100">
+<body class="kd-admin-body">
 <?php $this->beginBody() ?>
 
-<nav class="d-flex flex-column text-bg-dark w-25 w-lg-20 flex-shrink-0" style="min-width: 240px">
-    <div class="p-3 text-white fw-bold border-bottom border-secondary">
-        <span style="color: var(--bs-primary)">Admin</span> &mdash; <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?>
+<!-- Top Sticky Switcher Bar -->
+<header class="kd-topbar px-3 py-2">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <!-- Left: Brand + Active Route -->
+        <div class="d-flex align-items-center gap-2">
+            <a href="<?= Url::to(['/site/index']) ?>" class="kd-brand-mark" onclick="return false;">
+                <span class="kd-brand-badge"><i class="bi bi-box-seam-fill"></i></span>
+                <span><?= Yii::t('app', 'Admin') ?></span>
+                <span class="fw-normal text-secondary d-none d-xl-inline" style="font-size: 0.8rem;">Logistics Suite</span>
+            </a>
+            <span id="activeRouteBadge" class="kd-route-pill font-mono-tabular d-none d-md-inline-block">
+                <?= Yii::$app->request->getUrl() ?>
+            </span>
+        </div>
+
+        <!-- Right: Language & Currency Toggles -->
+        <div class="d-flex align-items-center gap-2">
+            <div class="kd-toggle-group" role="group" aria-label="<?= Yii::t('app', 'Language toggle') ?>">
+                <button type="button" class="kd-toggle-btn active font-mono-tabular" id="langBtnEn"
+                        onclick="kampuAdmin.setLanguage('en')">EN</button>
+                <button type="button" class="kd-toggle-btn font-mono-tabular" id="langBtnKm"
+                        onclick="kampuAdmin.setLanguage('km')">ខ្មែរ</button>
+            </div>
+            <div class="kd-toggle-group" role="group" aria-label="<?= Yii::t('app', 'Currency toggle') ?>">
+                <button type="button" class="kd-toggle-btn active font-mono-tabular" id="currBtnUsd"
+                        onclick="kampuAdmin.setCurrency('USD')">USD $</button>
+                <button type="button" class="kd-toggle-btn font-mono-tabular" id="currBtnKhr"
+                        onclick="kampuAdmin.setCurrency('KHR')">KHR ៛</button>
+            </div>
+        </div>
     </div>
-    <ul class="nav nav-pills flex-column p-2 small" role="tablist">
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('site/index') ?>">Dashboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('customer/index') ?>">Customers</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('driver/index') ?>">Drivers</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('vehicle/index') ?>">Vehicles</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('delivery-zone/index') ?>">Zones</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('pricing-rule/index') ?>">Pricing Rules</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('order/index') ?>">Orders</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('dispatch/index') ?>">Dispatch</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('tracking/index') ?>">Live Tracking</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('payment/index') ?>">Payments</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('driver-cash-collection/index') ?>">Cash Collections</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('payway-setting/index') ?>">PayWay Settings</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="<?= Url::toRoute('report/index') ?>">Reports</a>
-        </li>
-    </ul>
-    <?php if (!Yii::$app->user->isGuest): ?>
-        <?php yii\bootstrap5\ActiveForm::begin([
+</header>
+
+<!-- Admin Shell: Sidebar + Workspace -->
+<section class="kd-admin-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="kd-sidebar">
+        <div class="kd-nav-section-label" data-i18n="nav_operations"><?= Yii::t('app', 'Operations') ?></div>
+        <?php if (Yii::$app->user->can('viewLiveTracking')): ?>
+            <a class="kd-sidebar-link" data-admin-view="tracking" href="<?= Url::toRoute('tracking/index') ?>">
+                <span>
+                    <i class="bi bi-map me-2"></i>
+                    <span data-i18n="nav_tracking"><?= Yii::t('app', 'Live Tracking') ?></span>
+                </span>
+            </a>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->can('dispatchDeliveries')): ?>
+            <a class="kd-sidebar-link active" data-admin-view="dispatch" href="<?= Url::toRoute('dispatch/index') ?>">
+                <span>
+                    <i class="bi bi-broadcast me-2"></i>
+                    <span data-i18n="nav_dispatch"><?= Yii::t('app', 'Dispatch Center') ?></span>
+                </span>
+                <span class="badge bg-warning-subtle text-dark font-mono-tabular" id="sidebarPendingBadge">0</span>
+            </a>
+        <?php endif; ?>
+
+        <div class="kd-nav-section-label mt-3" data-i18n="nav_management"><?= Yii::t('app', 'Management') ?></div>
+        <?php if (Yii::$app->user->can('manageCustomers')): ?>
+            <a class="kd-sidebar-link" data-admin-view="customers" href="<?= Url::toRoute('customer/index') ?>">
+                <span><i class="bi bi-people me-2"></i><span data-i18n="nav_customers"><?= Yii::t('app', 'Customers') ?></span></span>
+            </a>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->can('manageOrders')): ?>
+            <a class="kd-sidebar-link" data-admin-view="orders" href="<?= Url::toRoute('order/index') ?>">
+                <span><i class="bi bi-receipt me-2"></i><span data-i18n="nav_orders"><?= Yii::t('app', 'Orders') ?></span></span>
+            </a>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->can('manageUsers')): ?>
+            <a class="kd-sidebar-link" data-admin-view="drivers" href="<?= Url::toRoute('driver/index') ?>">
+                <span><i class="bi bi-bicycle me-2"></i><span data-i18n="nav_drivers"><?= Yii::t('app', 'Drivers') ?></span></span>
+            </a>
+            <a class="kd-sidebar-link" data-admin-view="vehicles" href="<?= Url::toRoute('vehicle/index') ?>">
+                <span><i class="bi bi-truck me-2"></i><span data-i18n="nav_vehicles"><?= Yii::t('app', 'Vehicles') ?></span></span>
+            </a>
+            <a class="kd-sidebar-link" data-admin-view="zones" href="<?= Url::toRoute('delivery-zone/index') ?>">
+                <span><i class="bi bi-geo-alt me-2"></i><span data-i18n="nav_zones"><?= Yii::t('app', 'Zones') ?></span></span>
+            </a>
+            <a class="kd-sidebar-link" data-admin-view="pricing" href="<?= Url::toRoute('pricing-rule/index') ?>">
+                <span><i class="bi bi-calculator me-2"></i><span data-i18n="nav_pricing"><?= Yii::t('app', 'Pricing Rules') ?></span></span>
+            </a>
+        <?php endif; ?>
+
+        <div class="kd-nav-section-label mt-3" data-i18n="nav_finance"><?= Yii::t('app', 'Finance & Config') ?></div>
+        <?php if (Yii::$app->user->can('managePayments')): ?>
+            <a class="kd-sidebar-link" data-admin-view="reconciliation" href="<?= Url::toRoute('payment/index') ?>">
+                <span><i class="bi bi-cash-coin me-2"></i><span data-i18n="nav_reconcile"><?= Yii::t('app', 'Cash & KHQR') ?></span></span>
+            </a>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->can('reconcileDriverCash')): ?>
+            <a class="kd-sidebar-link" data-admin-view="cash-collections" href="<?= Url::toRoute('driver-cash-collection/index') ?>">
+                <span><i class="bi bi-cash me-2"></i><span data-i18n="nav_cash"><?= Yii::t('app', 'Cash Collections') ?></span></span>
+            </a>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->can('managePaywaySettings')): ?>
+            <a class="kd-sidebar-link" data-admin-view="payway" href="<?= Url::toRoute('payway-setting/index') ?>">
+                <span><i class="bi bi-wallet2 me-2"></i><span data-i18n="nav_payway"><?= Yii::t('app', 'PayWay Settings') ?></span></span>
+            </a>
+        <?php endif; ?>
+
+        <div class="kd-nav-section-label mt-3" data-i18n="nav_analytics"><?= Yii::t('app', 'Analytics') ?></div>
+        <?php if (Yii::$app->user->can('viewFinancialReports') || Yii::$app->user->can('viewLiveTracking')): ?>
+            <a class="kd-sidebar-link" data-admin-view="dashboard" href="<?= Url::toRoute('site/index') ?>">
+                <span><i class="bi bi-speedometer2 me-2"></i><span data-i18n="nav_dashboard"><?= Yii::t('app', 'Dashboard') ?></span></span>
+            </a>
+            <a class="kd-sidebar-link" data-admin-view="reports" href="<?= Url::toRoute('report/index') ?>">
+                <span><i class="bi bi-graph-up me-2"></i><span data-i18n="nav_reports"><?= Yii::t('app', 'Reports') ?></span></span>
+            </a>
+        <?php endif; ?>
+
+        <div class="kd-nav-section-label mt-3" data-i18n="nav_system"><?= Yii::t('app', 'System') ?></div>
+        <?php if (Yii::$app->user->can('manageSettings') || Yii::$app->user->can('viewAuditLogs')): ?>
+            <a class="kd-sidebar-link" data-admin-view="system" href="#">
+                <span><i class="bi bi-gear me-2"></i><span data-i18n="nav_system"><?= Yii::t('app', 'System') ?></span></span>
+            </a>
+        <?php endif; ?>
+
+        <div class="mt-4 pt-3 border-top">
+            <div class="small text-muted px-2">
+                <div class="fw-semibold text-dark"><?= Html::encode((string) (Yii::$app->user->identity->username ?? '-')) ?></div>
+                <div class="font-mono-tabular" style="font-size: 0.74rem;">Role: RBAC · Admin</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <main class="kd-admin-main">
+        <!-- Mobile Sidebar Trigger + Page Heading -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-default-waybill d-lg-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#mobileAdminSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                    <h1 class="h5 fw-bold mb-0" id="adminPageTitle"><?= Yii::t('app', 'Dashboard') ?></h1>
+                    <div class="small text-muted" id="adminPageSubtitle"><?= Yii::$app->params['company']['name'] ?? 'Satya Delivery' ?> &middot; Admin</div>
+                </div>
+            </div>
+            <?php if (!Yii::$app->user->isGuest && Yii::$app->user->can('manageOrders')): ?>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm btn-default-waybill" onclick="kampuAdmin.setLanguage(kampuAdmin.lang === 'en' ? 'km' : 'en')">
+                        <i class="bi bi-translate me-1"></i>
+                    </button>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?= $content ?>
+
+    </main>
+</section>
+
+<!-- Mobile Admin Offcanvas Sidebar -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileAdminSidebar" style="width: 260px;">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold"><?= Yii::t('app', 'Admin') ?></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="nav flex-column">
+            <a class="kd-sidebar-link" data-bs-dismiss="offcanvas" href="<?= Url::toRoute('dispatch/index') ?>">
+                <i class="bi bi-broadcast me-2"></i><?= Yii::t('app', 'Dispatch Center') ?>
+            </a>
+            <a class="kd-sidebar-link" data-bs-dismiss="offcanvas" href="<?= Url::toRoute('order/index') ?>">
+                <i class="bi bi-receipt me-2"></i><?= Yii::t('app', 'Orders') ?>
+            </a>
+            <a class="kd-sidebar-link" data-bs-dismiss="offcanvas" href="<?= Url::toRoute('driver/index') ?>">
+                <i class="bi bi-bicycle me-2"></i><?= Yii::t('app', 'Drivers') ?>
+            </a>
+            <a class="kd-sidebar-link" data-bs-dismiss="offcanvas" href="<?= Url::toRoute('customer/index') ?>">
+                <i class="bi bi-people me-2"></i><?= Yii::t('app', 'Customers') ?>
+            </a>
+            <a class="kd-sidebar-link" data-bs-dismiss="offcanvas" href="<?= Url::toRoute('payment/index') ?>">
+                <i class="bi bi-cash-coin me-2"></i><?= Yii::t('app', 'Cash & KHQR') ?>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<?php if (!Yii::$app->user->isGuest): ?>
+    <div class="kd-admin-main p-3 border-top">
+        <?php ActiveForm::begin([
             'action' => Url::toRoute('site/logout'),
             'method' => 'post',
+            'options' => ['class' => 'd-flex align-items-center gap-2'],
         ]); ?>
-        <div class="p-2">
-            <button type="submit" class="btn btn-sm btn-outline-light w-100">
-                Logout (<?= Html::encode((string) Yii::$app->user->identity->username) ?>)
-            </button>
-        </div>
-        <?php yii\bootstrap5\ActiveForm::end(); ?>
-    <?php endif; ?>
-</nav>
+        <span class="small text-muted flex-grow-1">
+            <?= Yii::t('app', 'Signed in as') ?>: <strong><?= Html::encode((string) Yii::$app->user->identity->username) ?></strong>
+        </span>
+        <button type="submit" class="btn btn-sm btn-outline-secondary">
+            <?= Yii::t('app', 'Logout') ?>
+        </button>
+        <?php ActiveForm::end(); ?>
+    </div>
+<?php endif; ?>
 
-<div class="flex-grow-1 overflow-auto">
-    <main class="p-4">
-        <?= $content ?>
-    </main>
-    <footer class="text-center text-muted small py-3 border-top">
-        &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
-    </footer>
-</div>
+<footer class="text-center text-muted small py-3 border-top mt-auto">
+    &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
+</footer>
 
 <?php $this->endBody() ?>
 </body>

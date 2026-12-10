@@ -17,7 +17,7 @@ use common\models\Delivery;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = 'Track your delivery';
+$this->title = Yii::t('app', 'Track your delivery');
 
 $fmt = static function (?string $utc): string {
     if ($utc === null || $utc === '') {
@@ -39,50 +39,42 @@ $badgeColor = static function (?int $status): string {
     };
 };
 ?>
-<style>
-    .track-wrap { max-width: 680px; margin: 0 auto; }
-    .track-timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--bs-border-color); }
-    .track-timeline li { position: relative; padding: 0 0 1rem 1rem; }
-    .track-timeline li::before {
-        content: ""; position: absolute; left: -1.55rem; top: .2rem;
-        width: .8rem; height: .8rem; border-radius: 50%;
-        background: var(--bs-primary); border: 2px solid var(--bs-body-bg);
-        box-shadow: 0 0 0 2px var(--bs-primary);
-    }
-    #track-live-map { height: 320px; border-radius: .75rem; border: 1px solid var(--bs-border-color); }
-</style>
-
-<div class="track-wrap py-4">
-    <div class="text-center mb-4">
-        <h1 class="h3 fw-bold">Track your delivery</h1>
-        <p class="text-muted">Enter the tracking number from your order confirmation.</p>
-        <form action="<?= Url::toRoute('track/index') ?>" method="get" class="row g-2 justify-content-center mt-3">
-            <div class="col-auto">
-                <input type="text" name="t" class="form-control form-control-lg" style="width: 340px; max-width: 100%"
-                       placeholder="TRK… or delivery code" value="<?= Html::encode($term) ?>" required>
+<div class="kd-panel p-4 mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+            <h1 class="h4 fw-bold mb-1" data-i18n="cust_hero_title"><?= Yii::t('app', 'Track your Phnom Penh delivery') ?></h1>
+            <p class="text-muted mb-0 small" data-i18n="cust_hero_sub"><?= Yii::t('app', 'Enter your waybill tracking number for real-time status updates and Proof of Delivery.') ?></p>
+        </div>
+        <div class="col-lg-6">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-upc-scan text-muted"></i></span>
+                <input type="text" id="customerTrackInput" class="form-control font-mono-tabular fw-semibold"
+                       value="<?= Html::encode($term) ?>" placeholder="e.g. TRK-8842K" required />
+                <button class="btn btn-primary px-4" type="button" onclick="kampuTrackParcel()">
+                    <span data-i18n="btn_track"><?= Yii::t('app', 'Track parcel') ?></span>
+                </button>
             </div>
-            <div class="col-auto">
-                <button type="submit" class="btn btn-primary btn-lg">Track</button>
-            </div>
-        </form>
+        </div>
     </div>
+</div>
 
-    <?php if ($rateLimited): ?>
-        <div class="alert alert-warning text-center">
-            Too many lookups from your connection — please wait a moment and try again.
-        </div>
-    <?php elseif ($term !== '' && $notFound): ?>
-        <div class="alert alert-secondary text-center">
-            No delivery found for <strong><?= Html::encode($term) ?></strong>.
-            Double-check the tracking number (or use your delivery code).
-        </div>
-    <?php endif; ?>
+<?php if ($rateLimited): ?>
+    <div class="alert alert-warning text-center">
+        <?= Yii::t('app', 'Too many lookups from your connection — please wait a moment and try again.') ?>
+    </div>
+<?php elseif ($term !== '' && $notFound): ?>
+    <div class="alert alert-secondary text-center">
+        <?= Yii::t('app', 'No delivery found') ?> <strong><?= Html::encode($term) ?></strong>.
+        <?= Yii::t('app', 'Double-check the tracking number (or use your delivery code).') ?>
+    </div>
+<?php endif; ?>
 
-    <?php if ($delivery !== null && !$rateLimited): ?>
-        <div class="border rounded-3 p-3 mb-3">
-            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+<?php if ($delivery !== null && !$rateLimited): ?>
+    <div class="kd-panel mb-4">
+        <div class="kd-panel-header">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <div class="fw-bold"><?= Html::encode($delivery->delivery_code) ?></div>
+                    <div class="font-mono-tabular fw-bold"><?= Html::encode($delivery->delivery_code) ?></div>
                     <div class="text-muted small">
                         <?= $order !== null ? Html::encode($order->order_number) : '' ?>
                         <?php if ($order !== null && $order->tracking_number !== null): ?>
@@ -90,6 +82,25 @@ $badgeColor = static function (?int $status): string {
                         <?php endif; ?>
                     </div>
                 </div>
+                <?php
+                $payment = $delivery !== null ? $delivery->payment : null;
+                $paymentMethod = $payment !== null ? $payment->payment_method : null;
+                if ($paymentMethod !== null): ?>
+                    <?php
+                    $payBadge = 'kd-pay-badge';
+                    if ($paymentMethod === 'bakong_khqr') $payBadge .= ' kd-pay-khqr';
+                    elseif ($paymentMethod === 'aba_payway_modal' || $paymentMethod === 'aba_payway_link') $payBadge .= ' kd-pay-aba';
+                    else $payBadge .= ' kd-pay-cod';
+                    ?>
+                    <span class="<?= $payBadge ?>"><?= Html::encode(ucfirst($paymentMethod)) ?></span>
+                <?php else: ?>
+                    <span class="kd-pay-badge">COD</span>
+                <?php endif; ?>
+            </div>
+        </div>
+        <div class="p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small text-muted"><?= Yii::t('app', 'Status') ?></span>
                 <span class="badge text-bg-<?= $badgeColor((int) $delivery->status) ?> fs-6" id="track-status-badge">
                     <?= Html::encode(Delivery::STATUS_MAP[(int) $delivery->status] ?? '?') ?>
                 </span>
@@ -97,67 +108,74 @@ $badgeColor = static function (?int $status): string {
 
             <div class="row text-center my-3 small">
                 <div class="col-4">
-                    <div class="fw-bold"><?= $fmt($delivery->scheduled_at) ?></div>
-                    <div class="text-muted">Scheduled</div>
+                    <div class="fw-bold font-mono-tabular"><?= $fmt($delivery->scheduled_at) ?></div>
+                    <div class="text-muted"><?= Yii::t('app', 'Scheduled') ?></div>
                 </div>
                 <div class="col-4">
-                    <div class="fw-bold"><?= $fmt($delivery->delivered_at) ?></div>
-                    <div class="text-muted">Completed</div>
+                    <div class="fw-bold font-mono-tabular"><?= $fmt($delivery->delivered_at) ?></div>
+                    <div class="text-muted"><?= Yii::t('app', 'Completed') ?></div>
                 </div>
                 <div class="col-4">
-                    <div class="fw-bold"><?= $fmt($delivery->cancelled_at) ?></div>
-                    <div class="text-muted">Cancelled</div>
+                    <div class="fw-bold font-mono-tabular"><?= $fmt($delivery->cancelled_at) ?></div>
+                    <div class="text-muted"><?= Yii::t('app', 'Cancelled') ?></div>
                 </div>
             </div>
-        </div>
 
-        <?php if ($live !== null): ?>
-            <div class="border rounded-3 p-3 mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h2 class="h6 fw-bold mb-0">Live driver position</h2>
-                    <span class="text-muted small" id="track-live-driver">
-                        <?= $live['driver_code'] !== null ? 'Driver ' . Html::encode($live['driver_code']) : 'Driver assigned' ?>
-                    </span>
+            <div class="mb-3">
+                <div class="fw-semibold small mb-2" data-i18n="col_route"><?= Yii::t('app', 'Pickup → Dropoff') ?></div>
+                <div class="p-2 rounded border" style="background: var(--kd-canvas);">
+                    <div class="small text-muted"><i class="bi bi-record-circle text-primary me-1"></i><?= Yii::t('app', 'Pickup') ?></div>
+                    <div class="fw-semibold small"><?= $order !== null ? Html::encode($order->pickup_address ?? '—') : '—' ?></div>
+                    <div class="small text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i><?= Yii::t('app', 'Dropoff') ?></div>
+                    <div class="fw-semibold small"><?= $order !== null ? Html::encode($order->dropoff_address ?? '—') : '—' ?></div>
                 </div>
-                <div id="track-live-map"></div>
-                <p class="text-muted small mt-2 mb-0" id="track-live-note">
-                    <?php if ($live['last_seen_at'] !== null): ?>
-                        Last seen <?= Html::encode($live['last_seen_at']) ?> · updates live.
-                    <?php else: ?>
-                        Waiting for the driver's first GPS fix…
-                    <?php endif; ?>
-                </p>
             </div>
-        <?php endif; ?>
 
-        <div class="border rounded-3 p-3 mb-3">
-            <h2 class="h6 fw-bold text-muted text-uppercase mb-2">Timeline</h2>
-            <ol class="track-timeline">
-                <?php foreach ($timeline as $row): ?>
-                    <li>
-                        <div class="fw-bold"><?= Html::encode($row['label']) ?></div>
-                        <div class="text-muted small"><?= Html::encode($row['at']) ?></div>
-                    </li>
-                <?php endforeach; ?>
-            </ol>
-        </div>
+            <?php if ($live !== null): ?>
+                <div class="border rounded-3 p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 fw-bold mb-0"><?= Yii::t('app', 'Live driver position') ?></h2>
+                        <span class="text-muted small" id="track-live-driver">
+                            <?= $live['driver_code'] !== null ? 'Driver ' . Html::encode($live['driver_code']) : Yii::t('app', 'Driver assigned') ?>
+                        </span>
+                    </div>
+                    <div id="track-live-map"></div>
+                    <p class="text-muted small mt-2 mb-0" id="track-live-note">
+                        <?php if ($live['last_seen_at'] !== null): ?>
+                            <?= Yii::t('app', 'Last seen') ?> <?= Html::encode($live['last_seen_at']) ?> · <?= Yii::t('app', 'updates live') ?>.
+                        <?php else: ?>
+                            <?= Yii::t('app', 'Waiting for the driver\'s first GPS fix…') ?>
+                        <?php endif; ?>
+                    </p>
+                </div>
+            <?php endif; ?>
 
-        <?php if ($items !== []): ?>
-            <div class="border rounded-3 p-3 mb-3">
-                <h2 class="h6 fw-bold text-muted text-uppercase mb-2">In this delivery</h2>
-                <ul class="mb-0 small">
-                    <?php foreach ($items as $item): ?>
-                        <li><?= Html::encode($item->product_name) ?> &times; <?= (int) $item->quantity ?></li>
+            <div class="mb-3">
+                <div class="fw-semibold small mb-2" data-i18n="col_status"><?= Yii::t('app', 'Status audit trail') ?></div>
+                <div class="kd-timeline mb-3">
+                    <?php foreach ($timeline as $row): ?>
+                        <div class="kd-timeline-item completed">
+                            <span class="kd-timeline-dot"></span>
+                            <div class="small fw-semibold text-capitalize"><?= Html::encode($row['label']) ?></div>
+                            <div class="small text-muted"><?= Html::encode($row['at']) ?></div>
+                        </div>
                     <?php endforeach; ?>
-                </ul>
+                </div>
             </div>
-        <?php endif; ?>
 
-        <p class="text-muted small text-center mb-0">
-            For your privacy we do not display customer or driver phone numbers, addresses or internal notes.
-        </p>
-    <?php endif; ?>
-</div>
+            <?php if ($items !== []): ?>
+                <div class="border rounded-3 p-3">
+                    <div class="fw-semibold small mb-2" data-i18n="col_fee"><?= Yii::t('app', 'In this delivery') ?></div>
+                    <ul class="mb-0 small">
+                        <?php foreach ($items as $item): ?>
+                            <li><?= Html::encode($item->product_name) ?> &times; <?= (int) $item->quantity ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
 
 <?php if ($live !== null): ?>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -253,3 +271,19 @@ $badgeColor = static function (?int $status): string {
     })();
     </script>
 <?php endif; ?>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<script>
+/* Customer track page JS — uses shared kampu helpers. */
+(function () {
+    window.kampuTrackParcel = function () {
+        const code = document.getElementById('customerTrackInput').value.trim();
+        if (!code) return;
+        const url = new URL(window.location.origin + '<?= Url::toRoute(['/track']) ?>');
+        url.searchParams.set('t', code);
+        window.location.href = url.toString();
+    };
+})();
+</script>

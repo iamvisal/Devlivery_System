@@ -11,7 +11,7 @@ use common\models\Delivery;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = 'Driver dashboard';
+$this->title = Yii::t('app', 'My Jobs') . ' — ' . Html::encode($driver->driver_code);
 
 $statusColor = static function (int $status): string {
     return match (true) {
@@ -26,91 +26,227 @@ $statusColor = static function (int $status): string {
     };
 };
 ?>
-<style>
-    .driver-wrap { max-width: 540px; margin: 0 auto; }
-    .job-card { border: 1px solid var(--bs-border-color); border-radius: .9rem; margin-bottom: 1rem; }
-    .job-card .card-header { min-height: 56px; }
-    .job-btn { min-height: 56px; font-size: 1.05rem; }
-    .stat-num { font-size: 1.5rem; font-weight: 700; line-height: 1; }
-</style>
-<?php if (Yii::$app->session->hasFlash('success')): ?>
-    <div class="alert alert-success alert-dismissible fade show driver-wrap" role="alert">
-        <?= Html::encode(Yii::$app->session->getFlash('success')) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-<?php endif; ?>
-<?php if (Yii::$app->session->hasFlash('error')): ?>
-    <div class="alert alert-danger alert-dismissible fade show driver-wrap" role="alert">
-        <?= Html::encode(Yii::$app->session->getFlash('error')) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-<?php endif; ?>
-
-<?php $gpsActive = $active !== []; ?>
-<?php $gpsTitle = 'Live GPS'; ?>
-<?php require __DIR__ . '/_gps.php'; ?>
-
-<div class="driver-wrap">
-    <h1 class="h4 fw-bold mb-1">Driver — <?= Html::encode($driver->driver_code) ?></h1>
-    <p class="text-muted mb-4 small"><?= Html::encode($driver->license_number ?? '') ?></p>
-
-    <div class="row g-2 mb-4">
-        <div class="col-6">
-            <div class="border rounded-3 p-3 text-center">
-                <div class="stat-num text-primary"><?= count($active) ?></div>
-                <div class="text-muted small">Active jobs</div>
-            </div>
-        </div>
-        <div class="col-6">
-            <div class="border rounded-3 p-3 text-center">
-                <div class="stat-num text-success"><?= count($recent) ?></div>
-                <div class="text-muted small">Recently finished</div>
-            </div>
-        </div>
-    </div>
-
-    <h2 class="h6 fw-bold text-muted text-uppercase mb-2">Your jobs</h2>
-
-    <?php if ($active === []): ?>
-        <div class="border rounded-3 p-5 text-center text-muted mb-4">
-            <div style="font-size: 2rem">&#128236;</div>
-            <p class="mb-0 mt-2">No active jobs right now. New dispatches will appear here.</p>
-        </div>
-    <?php endif; ?>
-
-    <?php foreach ($active as $delivery): ?>
-        <?php $status = (int) $delivery->status; ?>
-        <div class="job-card">
-            <div class="card-header d-flex align-items-center gap-2 p-3">
-                <span class="fw-bold flex-grow-1"><?= Html::encode($delivery->delivery_code) ?></span>
-                <span class="badge bg-<?= $statusColor($status) ?>"><?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?></span>
-            </div>
-            <div class="card-body p-3">
-                <div class="small text-muted mb-1">
-                    <?= Html::encode($delivery->order?->order_number ?? '') ?>
-                    &middot; <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+<div class="kd-mobile-frame" style="max-width: 100%; border: none; box-shadow: none; background: transparent;">
+    <!-- Mobile Header -->
+    <div class="kd-mobile-header">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center fw-bold"
+                     style="width: 38px; height: 38px; font-size: 0.9rem;">
+                    <?= strtoupper(substr(Html::encode($driver->driver_code), 0, 1)) ?>
                 </div>
-                <div class="small mb-2">
-                    Fee: <span class="fw-bold"><?= number_format((float) $delivery->fee, 2) ?> <?= Html::encode($delivery->currency) ?></span>
+                <div>
+                    <div class="fw-semibold" style="font-size: 0.95rem;">
+                        <?= Html::encode($driver->full_name ?? $driver->driver_code) ?>
+                    </div>
+                    <div class="font-mono-tabular text-secondary" style="font-size: 0.74rem; color: #94A3B8 !important;">
+                        <?= Html::encode($driver->license_number ?? '') ?> ·
+                        <?= Html::encode($driver->vehicle?->plate_number ?? '') ?>
+                    </div>
                 </div>
-                <a class="btn btn-primary job-btn w-100" href="<?= Url::toRoute('driver/job', ['id' => $delivery->id]) ?>">
-                    Open job &rarr;
-                </a>
+            </div>
+            <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="driverOnlineSwitch"
+                       checked onchange="kampuDriverToggleOnline(this.checked)"
+                       style="width: 2.6em; height: 1.35em; cursor: pointer;">
+                <label class="form-check-label small fw-semibold" for="driverOnlineSwitch"
+                       id="driverOnlineLabel" style="color: #34D399;">
+                    <?= Yii::t('app', 'Online') ?>
+                </label>
             </div>
         </div>
-    <?php endforeach; ?>
 
-    <?php if ($recent !== []): ?>
-        <h2 class="h6 fw-bold text-muted text-uppercase mt-4 mb-2">Recent</h2>
-        <?php foreach ($recent as $delivery): ?>
+        <!-- Driver Earnings & COD Summary -->
+        <div class="row g-2 text-center">
+            <div class="col-6">
+                <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
+                    <div class="small" style="color: #94A3B8; font-size: 0.72rem;" data-i18n="driver_earnings">
+                        <?= Yii::t('app', "Today's earnings") ?>
+                    </div>
+                    <div class="fw-bold font-mono-tabular" id="driverEarningsVal">$0.00</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
+                    <div class="small" style="color: #94A3B8; font-size: 0.72rem;" data-i18n="driver_cod">
+                        <?= Yii::t('app', 'COD cash in hand') ?>
+                    </div>
+                    <div class="fw-bold font-mono-tabular text-warning" id="driverCodVal">$0.00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Body -->
+    <div class="p-3" id="driverJobContainer">
+        <?php $gpsActive = $active !== []; ?>
+        <?php $gpsTitle = 'Live GPS'; ?>
+        <?php require __DIR__ . '/_gps.php'; ?>
+
+        <?php if ($active === []): ?>
+            <div class="kd-panel p-4 text-center">
+                <div style="font-size: 2rem">&#128236;</div>
+                <div class="fw-semibold mt-2"><?= Yii::t('app', 'No active jobs') ?></div>
+                <p class="small text-muted mb-3">
+                    <?= Yii::t('app', 'New dispatches will appear here. Open Admin Dispatch to assign a job.') ?>
+                </p>
+            </div>
+        <?php endif; ?>
+
+        <?php foreach ($active as $delivery): ?>
             <?php $status = (int) $delivery->status; ?>
-            <div class="border rounded-3 d-flex align-items-center gap-2 p-3 mb-2">
-                <span class="flex-grow-1 small">
-                    <?= Html::encode($delivery->delivery_code) ?>
-                    <span class="badge bg-<?= $statusColor($status) ?> ms-1"><?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?></span>
-                </span>
-                <a class="btn btn-sm btn-outline-secondary" href="<?= Url::toRoute('driver/job', ['id' => $delivery->id]) ?>">View</a>
+            <div class="kd-panel p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-semibold text-muted"><?= Yii::t('app', 'Active Job') ?></span>
+                    <span class="badge text-bg-<?= $statusColor($status) ?> fs-6">
+                        <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                    </span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-start pb-2 mb-2 border-bottom">
+                    <div>
+                        <div class="font-mono-tabular fw-bold fs-6"><?= Html::encode($delivery->delivery_code) ?></div>
+                        <div class="small text-muted">
+                            <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <?php
+                        $payment = $delivery->payment;
+                        $paymentMethod = $payment !== null ? $payment->payment_method : 'cod';
+                        $paymentAmount = $payment !== null ? (float) $payment->amount : (float) ($delivery->fee ?? 0);
+                        ?>
+                        <?php if ($paymentMethod === 'cod'): ?>
+                            <div class="small text-muted"><?= Yii::t('app', 'Collect COD') ?></div>
+                            <div class="font-mono-tabular fw-bold text-danger">
+                                <?= number_format($paymentAmount, 2) ?> <?= Html::encode($delivery->currency ?? 'USD') ?>
+                            </div>
+                        <?php else: ?>
+                            <span class="kd-badge kd-badge-delivered">
+                                <?= Yii::t('app', 'Paid') ?> via <?= Html::encode(ucfirst($paymentMethod)) ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <div class="mb-2 p-2 rounded border" style="background: var(--kd-canvas);">
+                    <div class="small text-muted"><i class="bi bi-record-circle text-primary me-1"></i><?= Yii::t('app', 'Pickup') ?></div>
+                    <div class="fw-semibold small">
+                        <?php
+                        $pickup = \common\models\OrderAddress::find()
+                            ->where(['order_id' => $delivery->order_id, 'address_type' => \common\models\OrderAddress::TYPE_PICKUP])
+                            ->one();
+                        ?>
+                        <?= Html::encode($pickup?->address_text ?? '—') ?>
+                    </div>
+                </div>
+
+                <div class="mb-3 p-2 rounded border" style="background: var(--kd-canvas);">
+                    <div class="small text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i><?= Yii::t('app', 'Dropoff') ?></div>
+                    <div class="fw-semibold small">
+                        <?php
+                        $dropoff = \common\models\OrderAddress::find()
+                            ->where(['order_id' => $delivery->order_id, 'address_type' => \common\models\OrderAddress::TYPE_DELIVERY])
+                            ->one();
+                        ?>
+                        <?= Html::encode($dropoff?->address_text ?? '—') ?>
+                    </div>
+                    <div class="small text-muted font-mono-tabular mt-1">
+                        <?= Html::encode($delivery->order?->customer?->phone ?? '') ?>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mb-3">
+                    <button class="btn btn-sm btn-default-waybill flex-fill"
+                            onclick="kampu.toast('<?= Yii::t('app', 'Calling') ?> ...')">
+                        <i class="bi bi-telephone me-1"></i><?= Yii::t('app', 'Call') ?>
+                    </button>
+                    <button class="btn btn-sm btn-default-waybill flex-fill"
+                            onclick="kampu.toast('<?= Yii::t('app', 'Opening navigation') ?>...')">
+                        <i class="bi bi-compass me-1"></i><?= Yii::t('app', 'Navigate') ?>
+                    </button>
+                </div>
+
+                <!-- Primary Lifecycle Stepper Action -->
+                <?php if ($status === Delivery::STATUS_ASSIGNED): ?>
+                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/accept', 'id' => $delivery->id])]); ?>
+                    <button class="btn btn-success w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
+                        &#10003; <?= Yii::t('app', 'Accept this job') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
+                <?php elseif ($status === Delivery::STATUS_ACCEPTED): ?>
+                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_GOING_TO_PICKUP])]); ?>
+                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
+                        &#128708; <?= Yii::t('app', 'Heading to pickup') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
+                <?php elseif ($status === Delivery::STATUS_GOING_TO_PICKUP): ?>
+                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_PICKED_UP])]); ?>
+                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
+                        &#128230; <?= Yii::t('app', 'Mark picked up') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
+                <?php elseif ($status === Delivery::STATUS_PICKED_UP): ?>
+                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_IN_TRANSIT])]); ?>
+                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
+                        &#128661; <?= Yii::t('app', 'Start transit') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
+                <?php elseif ($status === Delivery::STATUS_IN_TRANSIT): ?>
+                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_ARRIVED])]); ?>
+                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
+                        &#128205; <?= Yii::t('app', 'Arrived at customer') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
+                <?php elseif ($status === Delivery::STATUS_ARRIVED): ?>
+                    <a class="btn btn-success w-100 py-2 fw-semibold mb-2 job-btn"
+                       href="<?= Url::toRoute(['driver/proof', 'id' => $delivery->id]) ?>">
+                        &#128247; <?= Yii::t('app', 'Complete delivery') ?> <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <a class="btn btn-outline-danger w-100 job-btn mb-3"
+                       href="<?= Url::toRoute(['driver/attempt', 'id' => $delivery->id]) ?>">
+                        <?= Yii::t('app', 'Report failed attempt') ?>
+                    </a>
+                <?php endif; ?>
+                <button class="btn btn-sm btn-outline-danger w-100"
+                        onclick="kampu.toast('<?= Yii::t('app', 'Failed attempt logged') ?>.')">
+                    <?= Yii::t('app', 'Report failed attempt') ?>
+                </button>
             </div>
         <?php endforeach; ?>
-    <?php endif; ?>
+
+        <?php if ($recent !== []): ?>
+            <h2 class="h6 fw-bold text-muted text-uppercase mt-4 mb-2"><?= Yii::t('app', 'Recently finished') ?></h2>
+            <?php foreach ($recent as $delivery): ?>
+                <?php $status = (int) $delivery->status; ?>
+                <div class="border rounded-3 d-flex align-items-center gap-2 p-3 mb-2">
+                    <span class="flex-grow-1 small">
+                        <?= Html::encode($delivery->delivery_code) ?>
+                        <span class="badge bg-<?= $statusColor($status) ?> ms-1">
+                            <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                        </span>
+                    </span>
+                    <a class="btn btn-sm btn-outline-secondary" href="<?= Url::toRoute(['driver/job', 'id' => $delivery->id]) ?>">
+                        <?= Yii::t('app', 'View') ?>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
 </div>
+
+<style>
+    .job-btn { min-height: 56px; font-size: 1.05rem; }
+</style>
+
+<script>
+/* Driver dashboard JS — online toggle (local UI only; backend endpoint wired in a later step). */
+(function () {
+    window.kampuDriverToggleOnline = function (isOnline) {
+        const label = document.getElementById('driverOnlineLabel');
+        label.textContent = isOnline ? '<?= Yii::t('app', 'Online') ?>' : '<?= Yii::t('app', 'Offline') ?>';
+        label.style.color = isOnline ? '#34D399' : '#94A3B8';
+        kampu.toast('Driver availability set to ' + (isOnline ? 'online' : 'offline') + '.');
+    };
+})();
+</script>

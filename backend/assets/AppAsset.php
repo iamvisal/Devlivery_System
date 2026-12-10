@@ -15,8 +15,11 @@ class AppAsset extends AssetBundle
     public $baseUrl = '/admin';
     public $css = [
         'css/site.css',
+        'css/kampudispatch-admin.css',
     ];
-    public $js = [];
+    public $js = [
+        'js/kampudispatch-admin.js',
+    ];
     public $depends = [
         BootstrapAsset::class,
         BootstrapPluginAsset::class,
