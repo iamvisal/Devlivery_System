@@ -1,236 +1,214 @@
+# Delivery Management System
+
 <p align="center">
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_dark.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
-        <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" height="100">
-    </picture>
-    <h1 align="center">Yii 2 Basic Project Template</h1>
-    <br>
+  <img src="https://www.yiiframework.com/image/design/logo/yii2_full_for_light.svg" alt="Yii Framework" height="100">
+  <h1 align="center">Delivery Management System</h1>
+  <p align="center">
+    A Web-Based Delivery Management System Built with Yii2 PHP Framework
+  </p>
 </p>
 
-Yii 2 Basic Project Template is a skeleton [Yii 2](https://www.yiiframework.com/) application best for
-rapidly creating small projects.
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white">
+  <img src="https://img.shields.io/badge/Yii-2.0-40B3D8?style=for-the-badge&logo=yii&logoColor=white">
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+  <img src="https://img.shields.io/badge/License-Academic%20Project-green?style=for-the-badge">
+</p>
 
-The template contains the basic features including user login/logout and a contact page.
-It includes all commonly used configurations that would allow you to focus on adding new
-features to your application.
+---
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-basic.svg?style=for-the-badge&label=Stable&logo=packagist)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-basic.svg?style=for-the-badge&label=Downloads)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![build](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/build.yml?style=for-the-badge&logo=github&label=Build)](https://github.com/yiisoft/yii2-app-basic/actions?query=workflow%3Abuild)
-[![codecov](https://img.shields.io/codecov/c/github/yiisoft/yii2-app-basic.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Codecov)](https://codecov.io/gh/yiisoft/yii2-app-basic)
-[![Static Analysis](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/static.yml?style=for-the-badge&label=Static)](https://github.com/yiisoft/yii2-app-basic/actions/workflows/static.yml)
+## About the Project
 
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/home-light.png">
-    <img src="docs/images/home-light.png" alt="Web Application Basic">
-</picture>
+The **Delivery Management System** is a web-based application developed using the **Yii2 PHP Framework** and **MySQL Database**.
 
-## Docker
+The purpose of this project is to simplify and organize delivery operations through a centralized system. It aims to help administrators manage customers, drivers, delivery orders, and delivery processes efficiently.
 
-[![Apache](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/docker.yml?style=for-the-badge&logo=apache&label=Apache)](https://github.com/yiisoft/yii2-app-basic/actions/workflows/docker.yml)
+This project is developed as an academic assignment to demonstrate the practical application of the Yii2 Framework, MVC architecture, database management, and web application development.
 
-DIRECTORY STRUCTURE
--------------------
+## About Yii Framework
 
-      assets/             contains assets definition
-      commands/           contains console commands (controllers)
-      config/             contains application configurations
-      controllers/        contains Web controller classes
-      mail/               contains view files for e-mails
-      models/             contains model classes
-      runtime/            contains files generated during runtime
-      tests/              contains various tests for the basic application
-      vendor/             contains dependent 3rd-party packages
-      views/              contains view files for the Web application
-      web/                contains the entry script and Web resources
+**Yii (Yes, It Is!)** is a high-performance, component-based PHP framework designed for developing modern web applications.
 
-REQUIREMENTS
-------------
+Yii2 follows the **Model-View-Controller (MVC)** architectural pattern, which separates application logic, user interface, and data management. This makes applications easier to develop, maintain, and extend.
 
-The minimum requirement by this project template that your Web server supports PHP 8.2.
+Official Website: https://www.yiiframework.com/
 
-INSTALLATION
-------------
+## Project Objectives
 
-> [!IMPORTANT]
-> - The minimum required [PHP](https://www.php.net/) version of Yii is PHP `8.2`.
+- Understand the fundamentals of the Yii2 PHP Framework.
+- Apply the MVC architectural pattern in a real-world project.
+- Implement CRUD (Create, Read, Update, Delete) operations.
+- Connect and manage data using MySQL.
+- Develop a web-based system for managing delivery operations.
+- Practice backend and frontend web development.
 
-## Install via Composer
+## Main Features
 
-If you do not have [Composer](https://getcomposer.org/), you may install it by following the instructions
-at [getcomposer.org](https://getcomposer.org/doc/00-intro.md#installation-nix).
+The planned core modules include:
 
-You can then install this project template using the following command:
+- **Customer Management** – Manage customer information.
+- **Driver Management** – Manage driver profiles and information.
+- **Delivery Order Management** – Create, view, update, and manage delivery orders.
+- **Delivery Status Management** – Update delivery progress and status.
+- **Delivery Tracking** – Monitor delivery progress.
+- **Admin Dashboard** – Provide an overview of delivery operations.
 
-~~~
-composer create-project --prefer-dist yiisoft/yii2-app-basic basic
-~~~
+## Technologies Used
 
-Now you should be able to access the application through the following URL, assuming `basic` is the directory
-directly under the Web root.
+| Technology | Description |
+|---|---|
+| PHP 8.3 | Backend Programming Language |
+| Yii2 Framework | PHP Web Application Framework |
+| MySQL | Relational Database |
+| HTML5 | Web Page Structure |
+| CSS3 | Web Page Styling |
+| JavaScript | Frontend Interactivity |
+| Bootstrap | Responsive UI Framework |
+| Composer | PHP Dependency Management |
+| XAMPP | Local Development Environment |
 
-~~~
-http://localhost/basic/web/
-~~~
+## MVC Architecture
 
-## Install from an Archive File
+Yii2 uses the Model-View-Controller (MVC) architecture.
 
-Extract the archive file downloaded from [yiiframework.com](https://www.yiiframework.com/download/) to
-a directory named `basic` that is directly under the Web root.
+- **Model:** Handles application data and database operations.
+- **View:** Displays the user interface.
+- **Controller:** Handles user requests and connects Models with Views.
 
-Set cookie validation key in `config/web.php` file to some random secret string:
+## Directory Structure
 
-```php
-'request' => [
-    // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-    'cookieValidationKey' => '<secret random string goes here>',
-],
+```text
+delivery-system/
+│
+├── assets/             # Asset definitions
+├── commands/           # Console command classes
+├── config/              # Application configuration
+├── controllers/         # Web controller classes
+├── mail/                # Email view templates
+├── models/              # Model classes
+├── runtime/             # Runtime-generated files
+├── tests/               # Application tests
+├── vendor/              # Composer dependencies
+├── views/               # View files
+├── web/                 # Web entry point and public resources
+│
+├── composer.json        # Composer dependencies
+├── composer.lock        # Locked dependency versions
+├── yii                  # Yii console application
+└── README.md            # Project documentation
 ```
 
-You can then access the application through the following URL:
+## Requirements
 
-~~~
-http://localhost/basic/web/
-~~~
+Before installing this project, make sure your development environment includes:
 
-## Install with Docker
+- PHP 8.2 or later
+- Composer
+- MySQL Database
+- Apache Web Server or PHP Built-in Server
+- XAMPP (recommended for local development)
 
-Update your vendor packages
+## Installation
 
-    docker-compose run --rm php composer update --prefer-dist
-    
-Run the installation triggers (creating cookie validation code)
+### 1. Clone the Repository
 
-    docker-compose run --rm php composer install    
-    
-Start the container
+```bash
+git clone https://github.com/YOUR-USERNAME/delivery-system.git
+```
 
-    docker-compose up -d
-    
-You can then access the application through the following URL:
+### 2. Navigate to the Project Directory
 
-    http://127.0.0.1:8000
+```bash
+cd delivery-system
+```
 
-Run tests inside the container
+### 3. Install Dependencies
 
-    docker compose exec -T php vendor/bin/codecept build
-    docker compose exec -T php vendor/bin/codecept run
+```bash
+composer install
+```
 
-**NOTES:** 
-- Minimum required Docker engine version `17.04` for development (see [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
-- The default configuration uses a host-volume in your home directory `~/.composer-docker/cache` for Composer caches
+### 4. Configure the Database
 
+Create a MySQL database using phpMyAdmin or MySQL:
 
-CONFIGURATION
--------------
+```sql
+CREATE DATABASE delivery_system
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
 
-## Database
-
-Edit the file `config/db.php` with real data, for example:
+Open `config/db.php` and configure your database connection:
 
 ```php
+<?php
+
 return [
     'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
+    'dsn' => 'mysql:host=localhost;dbname=delivery_system',
     'username' => 'root',
-    'password' => '1234',
+    'password' => '',
     'charset' => 'utf8',
 ];
 ```
 
-**NOTES:**
-- Yii won't create the database for you, this has to be done manually before you can access it.
-- Check and edit the other files in the `config/` directory to customize your application as required.
-- Refer to the README in the `tests` directory for information specific to basic application tests.
+Update the username and password according to your MySQL configuration.
 
-TESTING
--------
+### 5. Run the Application
 
-Tests are located in `tests` directory. They are developed with [Codeception PHP Testing Framework](https://codeception.com/).
-By default, there are 3 test suites:
+Start the Yii2 development server:
 
-- `unit`
-- `functional`
-- `acceptance`
-
-Tests can be executed by running
-
-```
-vendor/bin/codecept run --env php-builtin
+```bash
+php yii serve
 ```
 
-The command above will execute unit and functional tests. Unit tests are testing the system components, while functional
-tests are for testing user interaction.
+Open your browser and visit:
 
-
-## Acceptance tests
-
-The `acceptance` suite is configured in `tests/Acceptance.suite.yml`.
-
-### Acceptance tests (PhpBrowser)
-
-By default, acceptance tests use the `PhpBrowser` module and run against the built-in PHP web server started via the
-`php-builtin` environment.
-
-```
-# run all tests with built-in web server
-composer tests
-
-# run acceptance tests only
-vendor/bin/codecept run Acceptance --env php-builtin
+```text
+http://localhost:8080/
 ```
 
-### Acceptance tests (WebDriver + Selenium)
+## Configuration
 
-To run acceptance tests in a real browser, switch the `acceptance` suite to use the `WebDriver` module.
-`tests/Acceptance.suite.yml` contains an example WebDriver configuration (commented).
+Application configuration files are located in the `config/` directory.
 
-1. Download and start [Selenium Server](https://www.selenium.dev/downloads/).
-2. Install the corresponding browser driver (for example. [GeckoDriver](https://github.com/mozilla/geckodriver/releases) or
-   [ChromeDriver](https://googlechromelabs.github.io/chrome-for-testing/)).
-3. Update `tests/Acceptance.suite.yml` to enable `WebDriver` and disable `PhpBrowser`.
-4. Run:
+Important configuration files:
 
-```
-vendor/bin/codecept run Acceptance --env php-builtin
-```
+- `config/web.php` – Web application configuration.
+- `config/db.php` – Database connection configuration.
+- `config/console.php` – Console application configuration.
 
-## Code coverage support
+You can modify these files to customize the application.
 
-Code coverage is configured in `codeception.yml`. You can run your tests and collect coverage with the following command:
+## Testing
 
-```
-#collect coverage for all tests
-vendor/bin/codecept run --coverage --coverage-html --coverage-xml --env php-builtin
+The project uses **Codeception** for automated testing.
 
-#collect coverage only for unit tests
-vendor/bin/codecept run Unit --coverage --coverage-html --coverage-xml --env php-builtin
+Run the test suite with:
 
-#collect coverage for unit and functional tests
-vendor/bin/codecept run Functional,Unit --coverage --coverage-html --coverage-xml --env php-builtin
+```bash
+vendor/bin/codecept run
 ```
 
-You can see code coverage output under the `tests/Support/output` directory.
+## Future Improvements
 
-## Documentation
+Possible improvements for the system include:
 
-- [Internals](docs/internals.md)
+- User Authentication and Authorization
+- Role-Based Access Control (RBAC)
+- Delivery History
+- Payment Management
+- RESTful API Integration
+- Delivery Reports and Analytics
 
-## Support the project
+## Academic Information
 
-[![Open Collective](https://img.shields.io/badge/Open%20Collective-sponsor-7eadf1?style=for-the-badge&logo=open%20collective&logoColor=7eadf1&labelColor=555555)](https://opencollective.com/yiisoft)
-
-## Follow updates
-
-[![Official website](https://img.shields.io/badge/Powered_by-Yii_Framework-green.svg?style=for-the-badge&logo=yii)](https://www.yiiframework.com/)
-[![Follow on X](https://img.shields.io/badge/-Follow%20on%20X-1DA1F2.svg?style=for-the-badge&logo=x&logoColor=white&labelColor=000000)](https://x.com/yiiframework)
-[![Telegram](https://img.shields.io/badge/telegram-join-1DA1F2?style=for-the-badge&logo=telegram)](https://t.me/yii_framework_in_english)
-[![Slack](https://img.shields.io/badge/slack-join-1DA1F2?style=for-the-badge&logo=slack)](https://yiiframework.com/go/slack)
+**Project:** Delivery Management System  
+**Framework:** Yii2 PHP Framework  
+**Project Type:** Academic Assignment  
+**Database:** MySQL
 
 ## License
 
-[![License](https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=555555)](LICENSE.md)
-#   D e v l i v e r y _ S y s t e m  
- 
+This project is developed for educational and academic purposes.
+
