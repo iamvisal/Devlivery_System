@@ -125,9 +125,17 @@ $badgeColor = static function (?int $status): string {
                 <div class="fw-semibold small mb-2" data-i18n="col_route"><?= Yii::t('app', 'Pickup → Dropoff') ?></div>
                 <div class="p-2 rounded border" style="background: var(--kd-canvas);">
                     <div class="small text-muted"><i class="bi bi-record-circle text-primary me-1"></i><?= Yii::t('app', 'Pickup') ?></div>
-                    <div class="fw-semibold small"><?= $order !== null ? Html::encode($order->pickup_address ?? '—') : '—' ?></div>
+                    <?php
+                    $pickupAddress = $order !== null ? \common\models\OrderAddress::find()
+                        ->where(['order_id' => $order->id, 'address_type' => \common\models\OrderAddress::TYPE_PICKUP])
+                        ->one() : null;
+                    $dropoffAddress = $order !== null ? \common\models\OrderAddress::find()
+                        ->where(['order_id' => $order->id, 'address_type' => \common\models\OrderAddress::TYPE_DELIVERY])
+                        ->one() : null;
+                    ?>
+                    <div class="fw-semibold small"><?= Html::encode($pickupAddress?->address_text ?? '—') ?></div>
                     <div class="small text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i><?= Yii::t('app', 'Dropoff') ?></div>
-                    <div class="fw-semibold small"><?= $order !== null ? Html::encode($order->dropoff_address ?? '—') : '—' ?></div>
+                    <div class="fw-semibold small"><?= Html::encode($dropoffAddress?->address_text ?? '—') ?></div>
                 </div>
             </div>
 
@@ -136,7 +144,7 @@ $badgeColor = static function (?int $status): string {
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h2 class="h6 fw-bold mb-0"><?= Yii::t('app', 'Live driver position') ?></h2>
                         <span class="text-muted small" id="track-live-driver">
-                            <?= $live['driver_code'] !== null ? 'Driver ' . Html::encode($live['driver_code']) : Yii::t('app', 'Driver assigned') ?>
+                            <?= $live['driver_code'] !== null ? Yii::t('app', 'Driver') . ' ' . Html::encode($live['driver_code']) : Yii::t('app', 'Driver assigned') ?>
                         </span>
                     </div>
                     <div id="track-live-map"></div>

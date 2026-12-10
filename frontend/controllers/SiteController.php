@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\DeliveryZone;
 use common\models\LoginForm;
+use common\models\PricingRule;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
+use yii\web\Response;
 
 /**
  * Site controller for the public / driver tier served at `/`.
@@ -60,6 +63,11 @@ class SiteController extends Controller
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
+            $user = $model->getUser();
+            $role = $user !== null ? $user->getRoleName() : null;
+            if ($role === 'driver') {
+                return $this->redirect(['/driver/dashboard']);
+            }
             return $this->redirect(['index']);
         }
 
@@ -73,7 +81,7 @@ class SiteController extends Controller
      */
     public function actionDashboard()
     {
-        return $this->render('dashboard');
+        return $this->redirect(['/driver/dashboard']);
     }
 
     /**

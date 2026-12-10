@@ -37,11 +37,17 @@ $statusColor = static function (int $status): string {
                 </div>
                 <div>
                     <div class="fw-semibold" style="font-size: 0.95rem;">
-                        <?= Html::encode($driver->full_name ?? $driver->driver_code) ?>
+                        <?= Html::encode($driver->user?->profile?->full_name ?? $driver->driver_code) ?>
                     </div>
                     <div class="font-mono-tabular text-secondary" style="font-size: 0.74rem; color: #94A3B8 !important;">
                         <?= Html::encode($driver->license_number ?? '') ?> ·
-                        <?= Html::encode($driver->vehicle?->plate_number ?? '') ?>
+                        <?php
+                        $driverVehicle = \common\models\DriverVehicle::find()
+                            ->where(['driver_id' => $driver->id])
+                            ->one();
+                        $vehicle = $driverVehicle !== null ? \common\models\Vehicle::findOne($driverVehicle->vehicle_id) : null;
+                        ?>
+                        <?= Html::encode($vehicle?->plate_number ?? '') ?>
                     </div>
                 </div>
             </div>

@@ -210,25 +210,28 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
     </div>
 </div>
 
-<?php if (!Yii::$app->user->isGuest): ?>
-    <div class="kd-admin-main p-3 border-top">
-        <?php ActiveForm::begin([
-            'action' => Url::toRoute('site/logout'),
-            'method' => 'post',
-            'options' => ['class' => 'd-flex align-items-center gap-2'],
-        ]); ?>
-        <span class="small text-muted flex-grow-1">
-            <?= Yii::t('app', 'Signed in as') ?>: <strong><?= Html::encode((string) Yii::$app->user->identity->username) ?></strong>
-        </span>
-        <button type="submit" class="btn btn-sm btn-outline-secondary">
-            <?= Yii::t('app', 'Logout') ?>
-        </button>
-        <?php ActiveForm::end(); ?>
+<footer class="border-top mt-auto">
+    <div class="kd-admin-main p-3">
+        <?php if (!Yii::$app->user->isGuest): ?>
+            <?php ActiveForm::begin([
+                'action' => Url::toRoute('site/logout'),
+                'method' => 'post',
+                'options' => ['class' => 'd-flex align-items-center justify-content-between gap-2 mb-2'],
+            ]); ?>
+            <div class="d-flex align-items-center gap-2">
+                <span class="small text-muted flex-grow-1">
+                    <?= Yii::t('app', 'Signed in as') ?>: <strong><?= Html::encode((string) Yii::$app->user->identity->username) ?></strong>
+                </span>
+                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    <?= Yii::t('app', 'Logout') ?>
+                </button>
+            </div>
+            <?php ActiveForm::end(); ?>
+        <?php endif; ?>
+        <div class="text-center text-muted small">
+            &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
+        </div>
     </div>
-<?php endif; ?>
-
-<footer class="text-center text-muted small py-3 border-top mt-auto">
-    &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
 </footer>
 
 <?php $this->endBody() ?>

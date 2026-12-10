@@ -56,7 +56,7 @@ $statusColor = function (int $status): string {
 // KPI computations from real controller data
 $pendingCount = count(array_filter($queue, fn ($r) => $r['status'] === Delivery::STATUS_PENDING));
 $activeCount = count(array_filter($queue, fn ($r) => in_array($r['status'], Delivery::ACTIVE_STATUSES, true)));
-$onlineDrivers = count(array_filter($drivers, fn ($d) => !empty($d['delivery_code']) === false));
+$onlineDrivers = count(array_filter($drivers, fn ($d) => empty($d['delivery_code'])));
 $collectedUsd = 0.0;
 foreach ($queue as $row) {
     if (!empty($row['status']) && ($row['status'] === Delivery::STATUS_DELIVERED || $row['status'] === Delivery::STATUS_CONFIRMED)) {
@@ -70,7 +70,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
     <?= Yii::t('app', 'Dispatch Center') ?>
 </h1>
 <div class="small text-muted" id="adminPageSubtitle">
-    <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &middot; Live Yii2 MVC Queue
+    <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &middot; <?= Yii::t('app', 'Live Yii2 MVC Queue') ?>
 </div>
 
 <?php if (Yii::$app->session->hasFlash('success')): ?>
@@ -91,8 +91,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
     <div class="kd-metric-cell">
         <div class="kd-metric-label" data-i18n="kpi_unassigned"><?= Yii::t('app', 'Unassigned queue') ?></div>
         <div class="kd-metric-value font-mono-tabular text-warning" id="kpiUnassigned"><?= (int) $pendingCount ?></div>
-        <div class="kd-metric-sub"><?= Yii::t('app', 'Awaiting driver dispatch') ?></div>
-    </div>
+        <div class="kd-metric-sub"><?= Yii::t('app', 'Awaiting driver dispatch') ?></div>    </div>
     <div class="kd-metric-cell">
         <div class="kd-metric-label" data-i18n="kpi_transit"><?= Yii::t('app', 'Active in-transit') ?></div>
         <div class="kd-metric-value font-mono-tabular text-primary" id="kpiActive"><?= (int) $activeCount ?></div>
@@ -197,7 +196,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
                                         $status === Delivery::STATUS_FAILED => 'kd-badge-failed',
                                         default => 'kd-badge-pending',
                                     } ?>">
-                                    <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                                    <?= Html::encode(Delivery::STATUS_MAP[$status] ?? Yii::t('app', 'Unknown')) ?>
                                 </span>
                             </td>
                             <td class="text-end text-nowrap">
@@ -391,14 +390,14 @@ function kampuFormatMoneyAdmin(float $usd): string
     function getStatusBadgeHtml(status) {
         const map = {
             10:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Pending') ?>' },
-            20:  { cls: 'kd-badge-pending',   label: 'Confirmed' },
-            30:  { cls: 'kd-badge-pending',   label: 'Ready' },
+            20:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Confirmed') ?>' },
+            30:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Ready for dispatch') ?>' },
             40:  { cls: 'kd-badge-assigned',  label: '<?= Yii::t('app', 'Assigned') ?>' },
-            50:  { cls: 'kd-badge-assigned',  label: 'Accepted' },
-            60:  { cls: 'kd-badge-transit',   label: 'Going to pickup' },
-            70:  { cls: 'kd-badge-transit',   label: 'Picked up' },
+            50:  { cls: 'kd-badge-assigned',  label: '<?= Yii::t('app', 'Accepted') ?>' },
+            60:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Going to pickup') ?>' },
+            70:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Picked up') ?>' },
             80:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'In transit') ?>' },
-            90:  { cls: 'kd-badge-transit',   label: 'Arrived' },
+            90:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Arrived') ?>' },
             100: { cls: 'kd-badge-delivered', label: '<?= Yii::t('app', 'Delivered') ?>' },
             110: { cls: 'kd-badge-failed',    label: '<?= Yii::t('app', 'Failed') ?>' },
         };
