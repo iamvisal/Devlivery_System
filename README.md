@@ -1,405 +1,355 @@
-# Delivery Management System
+# KampuDelivery — KampuDispatch UI
 
-<p align="center">
-  <img src="https://www.yiiframework.com/image/design/logo/yii2_full_for_light.svg" alt="Yii Framework" height="100">
-  <h1 align="center">Delivery Management System</h1>
-  <p align="center">
-    A Web-Based Delivery Management System Built with Yii2 PHP Framework
-  </p>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white">
-  <img src="https://img.shields.io/badge/Yii-2.0-40B3D8?style=for-the-badge&logo=yii&logoColor=white">
-  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
-  <img src="https://img.shields.io/badge/License-Academic%20Project-green?style=for-the-badge">
-</p>
+[![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![Yii 2.0](https://img.shields.io/badge/Yii-2.0-40B3D8?style=for-the-badge&logo=yii&logoColor=white)](https://www.yiiframework.com/)
+[![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Leaflet 1.9](https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![License: Academic](https://img.shields.io/badge/License-Academic-green?style=for-the-badge)](LICENSE.md)
 
 ---
 
 ## About the Project
 
-The **Delivery Management System** is a web-based application developed using the **Yii2 PHP Framework** and **MySQL Database**.
+**KampuDelivery** (frontend/UI tier: KampuDispatch) is an end-to-end delivery management system built on the **Yii2 Advanced** PHP framework and **MySQL 8**, designed for Phnom Penh operations. It runs three portals on a single development port plus a stateless REST API tier:
 
-The purpose of this project is to simplify and organize delivery operations through a centralized system. It aims to help administrators manage customers, drivers, delivery orders, and delivery processes efficiently.
+| Portal | URL | Purpose |
+|--------|-----|---------|
+| Customer | `http://localhost:8080/` | Booking, checkout, and public order tracking |
+| Driver | `http://localhost:8080/driver/dashboard` | Mobile-first driver job board, status updates, proof of delivery |
+| Admin | `http://localhost:8080/admin/` | RBAC dispatch center — customers, orders, zones, drivers, vehicles, finance |
+| API v1 | `http://localhost:8080/api/v1/...` | Stateless Bearer-token REST API for mobile/third-party clients |
 
-This project is developed as an academic assignment to demonstrate the practical application of the Yii2 Framework, MVC architecture, database management, and web application development.
+The system enforces a **13-status delivery lifecycle state machine**, supports **Cash, COD, Bakong KHQR, and ABA PayWay** payments with a live **USD ↔ KHR** toggle (default rate **4,100 KHR / 1 USD**), and offers a **bilingual UI (English / Khmer)** plus live Leaflet GPS tracking and HTML5 Canvas proof-of-delivery capture.
 
-## About Yii Framework
+---
 
-**Yii (Yes, It Is!)** is a high-performance, component-based PHP framework designed for developing modern web applications.
+## Key Features
 
-Yii2 follows the **Model-View-Controller (MVC)** architectural pattern, which separates application logic, user interface, and data management. This makes applications easier to develop, maintain, and extend.
+### Three portals on one port
+A single `router.php` fronts all tiers on `localhost:8080`:
+- `/` → frontend (customer booking & tracking)
+- `/admin/...` → backend (RBAC admin dispatch center)
+- `/api/...` → api (REST API v1, stateless Bearer auth)
 
-Official Website: https://www.yiiframework.com/
+Static assets are served directly; everything else forwards to the tier's `index.php`.
 
-## Project Objectives
+### 13-status delivery state machine
+Enforced by `DeliveryService` inside transactions with row-level locking (`SELECT ... FOR UPDATE`). Every transition is audited in `delivery_status_history`.
 
-- Understand the fundamentals of the Yii2 PHP Framework.
-- Apply the MVC architectural pattern in a real-world project.
-- Implement CRUD (Create, Read, Update, Delete) operations.
-- Connect and manage data using MySQL.
-- Develop a web-based system for managing delivery operations.
-- Practice backend and frontend web development.
+```
+pending(10) → confirmed(20) → ready_for_dispatch(30) → assigned(40)
+→ accepted(50) → going_to_pickup(60) → picked_up(70)
+→ in_transit(80) → arrived(90) → delivered(100)
+```
 
-## Main Features
+Side branches: `in_transit`/`arrived` → `failed(110)`; `failed`/`arrived` → `returned(120)`; any active status → `cancelled(130)`. Terminal statuses: delivered, failed, returned, cancelled.
 
-The planned core modules include:
+### Payments
+- **Cash** — immediate cash payment
+- **Cash on Delivery (COD)** — collected by the driver on delivery
+- **Bakong KHQR** — EMVCo-compatible static QR (USD, ISO 840), generated by `PayWayQrService`
+- **ABA PayWay** — server-side HMAC purchase hash, checkout modal, webhook callback, verification, and RSA-encrypted refunds (`PayWayGatewayService`)
 
-- **Customer Management** – Manage customer information.
-- **Driver Management** – Manage driver profiles and information.
-- **Delivery Order Management** – Create, view, update, and manage delivery orders.
-- **Delivery Status Management** – Update delivery progress and status.
-- **Delivery Tracking** – Monitor delivery progress.
-- **Admin Dashboard** – Provide an overview of delivery operations.
+Currency toggle: **USD / KHR** at **4,100 KHR = 1 USD** (configurable via `system_settings`, `payment_khr_usd_rate`).
 
-## Technologies Used
+### Bilingual UI
+All user-facing strings wrapped in `Yii::t('app', ...)`. English (`en-US`) and Khmer (`km-KH`) message sources under `@common/messages/`, switched at runtime via `LanguageSelector` and the `?lang=` query param.
 
-| Technology | Description |
-|---|---|
-| PHP 8.3 | Backend Programming Language |
-| Yii2 Framework | PHP Web Application Framework |
-| MySQL | Relational Database |
-| HTML5 | Web Page Structure |
-| CSS3 | Web Page Styling |
-| JavaScript | Frontend Interactivity |
-| Bootstrap | Responsive UI Framework |
-| Composer | PHP Dependency Management |
-| XAMPP | Local Development Environment |
+### Live tracking & proof of delivery
+- Live Leaflet GPS map (dispatcher board + public tracking views) pushed through a lightweight WebSocket server (`websocket/server`, port `8090`) ingesting events via HTTP POST.
+- Phnom Penh dispatch mini-map.
+- HTML5 Canvas proof-of-delivery: driver signature capture + photo upload, validated by MIME/size, stored outside the web root under `@storage/`.
 
-## MVC Architecture
+### Role-based access control (RBAC)
+Five roles persisted in `auth_*` tables (yii2-rbac):
+- `customer` — track orders / view checkout
+- `driver` — accept jobs, update status, upload proof, submit GPS
+- `dispatcher` — customers, orders, zones, dispatch, live tracking
+- `accountant` — payments, PayWay settings, cash collections, reports
+- `super_admin` — inherits every role and permission
 
-Yii2 uses the Model-View-Controller (MVC) architecture.
+---
 
-- **Model:** Handles application data and database operations.
-- **View:** Displays the user interface.
-- **Controller:** Handles user requests and connects Models with Views.
+## Tech Stack
 
-## Directory Structure
+| Layer | Technology |
+|-------|------------|
+| Language | PHP 8.2+ (developed/tested on PHP 8.3.33) |
+| Framework | Yii 2.0 Advanced (~2.0.54) + `yii2-bootstrap5`, `yii2-symfonymailer`, `yii2-queue`, `yii2-httpclient` |
+| Database | MySQL 8 / InnoDB, `utf8mb4`, database `delivery_system` |
+| Frontend | Bootstrap 5.3.3, Bootstrap Icons 1.11.3 (CDN), vanilla JS |
+| Maps | Leaflet 1.9.4 |
+| Payments | Bakong KHQR (EMVCo TLV), ABA PayWay gateway |
+| Real-time | Node.js WebSocket server (`websocket/server`, port 8090) |
+| Storage | Files outside web root: `@storage/delivery-proofs`, `@storage/signatures`, `@storage/documents` |
+| Dev server | `php -S localhost:8080 router.php` |
 
-```text
-delivery-system/
+---
+
+## Project Architecture & Directory Layout
+
+```
+Devlivery_System/
+├── router.php              # Single-port router: / → frontend, /admin → backend, /api → api
+├── composer.json           # Yii2 + dependencies
+├── yii / yii.bat           # Yii console entry point
+├── requirements.php        # Yii environment requirements checker
+├── LICENSE.md
+├── README.md               # (this file)
 │
-├── assets/             # Asset definitions
-├── commands/           # Console command classes
-├── config/              # Application configuration
-├── controllers/         # Web controller classes
-├── mail/                # Email view templates
-├── models/              # Model classes
-├── runtime/             # Runtime-generated files
-├── tests/               # Application tests
-├── vendor/              # Composer dependencies
-├── views/               # View files
-├── web/                 # Web entry point and public resources
+├── backend/                # Admin tier (RBAC dispatch center)
+│   ├── config/             # backend config (main.php, main-local.php, params.php)
+│   ├── assets/             # AppAsset (baseUrl = /admin)
+│   ├── controllers/        # Site, Dashboard, Dispatch, Order, Driver, Payment, ...
+│   ├── views/              # Admin layouts + view templates
+│   ├── web/                # Docroot: index.php, css/, js/, assets/
+│   ├── models/             # Backend-specific models
+│   ├── mail/
+│   └── runtime/            # (gitignored)
 │
-├── composer.json        # Composer dependencies
-├── composer.lock        # Locked dependency versions
-├── yii                  # Yii console application
-└── README.md            # Project documentation
+├── frontend/               # Customer tier (booking & tracking)
+│   ├── config/
+│   ├── assets/             # AppAsset (baseUrl = '')
+│   ├── controllers/        # Site, Track, Driver, Checkout, ...
+│   ├── views/              # Customer layouts + site/track/driver views
+│   ├── web/                # Docroot: index.php, css/, js/, images/
+│   ├── models/
+│   ├── mail/
+│   └── runtime/            # (gitignored)
+│
+├── common/                 # Shared across all tiers
+│   ├── config/             # main.php, main-local.php (DB), params.php
+│   ├── models/             # User, UserProfile, Customer, Driver, Vehicle, Order, Delivery, Payment, ...
+│   ├── services/           # DeliveryService, PaymentService, OrderService, TrackingService,
+│   │                       # PricingService, PayWayGatewayService, PayWayQrService
+│   ├── messages/           # i18n: en-US/, km-KH/ (app.php)
+│   ├── mail/
+│   └── runtime/            # (gitignored)
+│
+├── api/                    # Stateless REST API v1 (Bearer token)
+│   ├── config/
+│   ├── controllers/v1/     # Auth, Delivery, Dispatch, Driver, Payway, Tracking, Health
+│   ├── models/
+│   ├── web/                # Docroot: index.php
+│   ├── components/         # BearerTokenAuth
+│   └── runtime/            # (gitignored)
+│
+├── console/                # Yii console application (migrations, RBAC seed)
+│   ├── config/
+│   ├── controllers/        # RbacController (`php yii rbac/init`)
+│   ├── migrations/         # 10 migrations: users, zones, orders, deliveries, GPS, payments, ...
+│   └── runtime/            # (gitignored)
+│
+├── storage/                # File uploads outside web root (gitignored contents)
+│   ├── delivery-proofs/    # Driver POD photos
+│   ├── signatures/         # Driver POD signatures
+│   └── documents/          # General documents
+│
+├── websocket/              # Node.js live GPS tracking server (port 8090)
+│   ├── server/
+│   │   ├── index.js        # WebSocket server + HTTP /ingest endpoint
+│   │   ├── package.json
+│   │   └── node_modules/
+│   └── .gitkeep
+│
+├── assets/                 # Shared/static assets
+├── commands/               # Custom console commands
+├── config/                 # Root-level config
+├── controllers/            # Root controllers
+├── mail/                   # Mail layouts
+├── models/                 # Root models
+├── tests/                  # Codeception tests
+├── vagrant/                # Vagrant provisioning
+├── views/                  # Root views
+└── web/                    # Root web
 ```
 
-## Requirements
+### Routing table (`router.php`)
 
-Before installing this project, make sure your development environment includes:
+| Request prefix | Tier | Docroot | Entry point | baseUrl |
+|----------------|------|---------|-------------|---------|
+| `/` | frontend | `frontend/web/` | `frontend/web/index.php` | `''` |
+| `/admin/...` | backend | `backend/web/` | `backend/web/index.php` | `/admin` |
+| `/api/...` | api | `api/web/` | `api/web/index.php` | `/api` |
 
-- PHP 8.2 or later
-- Composer
-- MySQL Database
-- Apache Web Server or PHP Built-in Server
-- XAMPP (recommended for local development)
+Static files (CSS, JS, images, fonts) are served directly with correct Content-Type headers; all other requests forward to the tier entry point.
 
-## Installation
+---
 
-### 1. Clone the Repository
+## Prerequisites
 
-```bash
-git clone https://github.com/YOUR-USERNAME/delivery-system.git
+- **PHP 8.2+** (tested on PHP 8.3.33) with `pdo_mysql`, `mbstring`, `intl`, `gd`, `openssl`, `curl`, `fileinfo`, `zip`
+- **Composer** 2.x
+- **MySQL 8** (or MariaDB 10.5+)
+- **Node.js** + npm (only if running the WebSocket tracking server)
+- A web server capable of `php -S` (the built-in PHP server is used for development)
+
+---
+
+## Local Setup (Step-by-Step)
+
+### 1. Clone the repository
+
+```sh
+git clone -b main1 https://github.com/iamvisal/Devlivery_System.git
+cd Devlivery_System
 ```
 
-### 2. Navigate to the Project Directory
+> The remote is `origin` (`git@github.com:iamvisal/Devlivery_System.git` or `https://github.com/iamvisal/Devlivery_System.git`), default branch `main1`.
 
-```bash
-cd delivery-system
-```
+### 2. Install PHP dependencies
 
-### 3. Install Dependencies
-
-```bash
+```sh
 composer install
 ```
 
-### 4. Configure the Database
+### 3. Initialize the Yii application
 
-Create a MySQL database using phpMyAdmin or MySQL:
+```sh
+php init
+```
+
+Choose the **development** environment when prompted. This creates writable `runtime/` directories and validates the environment.
+
+### 4. Configure the database
+
+Create the MySQL database and import nothing (migrations build the schema):
 
 ```sql
-CREATE DATABASE delivery_system
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE delivery_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Open `config/db.php` and configure your database connection:
+Then configure database credentials in `common/config/main-local.php`. The shipped defaults connect as `root` with no password on `127.0.0.1`:
 
 ```php
-<?php
-
-return [
-    'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=delivery_system',
-    'username' => 'root',
-    'password' => '',
-    'charset' => 'utf8',
-];
+'dsn' => 'mysql:host=127.0.0.1;dbname=delivery_system;charset=utf8mb4',
+'username' => 'root',
+'password' => '',
 ```
 
-Update the username and password according to your MySQL configuration.
+Adjust `username`/`password` to match your local MySQL credentials. The DB connection pins every fresh connection to UTC (`SET time_zone='+00:00'`); the application displays times in `Asia/Phnom_Penh`.
 
-### 5. Run the Application
+### 5. Run migrations
 
-Start the Yii2 development server:
+Apply all application migrations (users, zones, customers, drivers, vehicles, orders, deliveries, GPS, payments, finance, system settings, queue):
 
-```bash
-php yii serve
+```sh
+php yii migrate
 ```
 
-Open your browser and visit:
+Apply the RBAC schema (yii2-rbac `auth_*` tables):
 
-```text
-http://localhost:8080/
+```sh
+php yii migrate --migrationPath=@yii/rbac/migrations
 ```
 
-## Configuration
+### 6. Seed RBAC roles, permissions, and default accounts
 
-Application configuration files are located in the `config/` directory.
-
-Important configuration files:
-
-- `config/web.php` – Web application configuration.
-- `config/db.php` – Database connection configuration.
-- `config/console.php` – Console application configuration.
-
-You can modify these files to customize the application.
-
-## Testing
-
-The project uses **Codeception** for automated testing.
-
-Run the test suite with:
-
-```bash
-vendor/bin/codecept run
+```sh
+php yii rbac/init
 ```
 
-## Step 4 — Dispatch & Delivery Execution
+This creates the 5 roles (`customer`, `driver`, `dispatcher`, `accountant`, `super_admin`), grants permissions, and seeds the default accounts (only when they do not already exist; use `-f` to force re-seed).
 
-Step 4 wires the delivery execution layer across all tiers on the same
-state machine, so the admin web UI, the driver mobile web, and the REST
-API can never disagree about a delivery's status.
+### 7. Start the development server
 
-### Delivery status machine (13 statuses)
+```sh
+php -S localhost:8080 router.php
+```
 
-`deliveries.status` (SMALLINT) and `common/services/DeliveryService.php`:
+PowerShell note: run commands separately — `&&` is not supported. Open `http://localhost:8080/` in your browser.
 
-| # | Status | Value | Entered from |
-|---|---|---|---|
-| 1 | `pending` | 10 | created on order confirm |
-| 2 | `confirmed` | 20 | pending |
-| 3 | `ready_for_dispatch` | 30 | confirmed |
-| 4 | `assigned` | 40 | ready_for_dispatch (re-assignment re-enters 40) |
-| 5 | `accepted` | 50 | assigned |
-| 6 | `going_to_pickup` | 60 | accepted |
-| 7 | `picked_up` | 70 | going_to_pickup |
-| 8 | `in_transit` | 80 | picked_up |
-| 9 | `arrived` | 90 | in_transit |
-| 10 | `delivered` | 100 | arrived (PoD capture or successful attempt) |
-| 11 | `failed` | 110 | in_transit / arrived (failed attempt) |
-| 12 | `returned` | 120 | failed / arrived (return-to-sender record) |
-| 13 | `cancelled` | 130 | any active status |
+### 8. (Optional) Start the WebSocket tracking server
 
-Rules:
+Live GPS tracking requires the Node.js WebSocket server:
 
-- Every mutation is transactional with a `SELECT ... FOR UPDATE` row lock
-  on the delivery, and every transition is appended to
-  `delivery_status_history` (old/new status, acting driver, note, timestamp).
-- Re-assigning a driver **closes** the previous `delivery_assignments` row
-  (`status = reassigned`, `unassigned_at` set) and inserts a new ACTIVE row
-  — assignment history is never overwritten.
-- A driver can only hold one active delivery; terminals (`delivered`,
-  `failed`, `returned`, `cancelled`) close the active assignment
-  (`completed` / `revoked`) and release the driver to AVAILABLE.
-- Invalid transitions throw `InvalidCallException` (HTTP 409 via the API).
+```sh
+cd websocket/server
+npm install
+node index.js
+```
 
-### Admin dispatch center — `backend/controllers/DispatchController.php`
+It listens on `ws://localhost:8090` (clients) and `http://127.0.0.1:8090/ingest` (Yii event ingestion). Delivery transitions still succeed if this server is down (fire-and-forget).
 
-Three-panel operations view (`/admin/dispatch`):
+---
 
-1. **Delivery queue** — all active deliveries with order, customer, fee,
-   current driver; click to select.
-2. **Live map placeholder + driver list** — driver availability, current
-   delivery; GPS live tracking lands in Step 5 (`driver_locations` +
-   websocket feed).
-3. **Selected delivery** — addresses, fee, status history, and status-
-   dependent actions: confirm, ready-for-dispatch, assign/reassign driver
-   (+ optional vehicle), return-to-sender, cancel.
+## Portal URLs & Seed Accounts
 
-### Driver mobile web — `frontend/controllers/DriverController.php`
+| Portal | URL | Seed account | Password | Role |
+|--------|-----|--------------|----------|------|
+| Customer | `http://localhost:8080/` | — | — | public |
+| Driver | `http://localhost:8080/driver/dashboard` | `driver1` | `Driver@12345` | driver |
+| Admin | `http://localhost:8080/admin/` | `admin` | `Admin@12345` | super_admin |
+| Admin | `http://localhost:8080/admin/` | `dispatcher1` | `Dispatcher@12345` | dispatcher |
+| Admin | `http://localhost:8080/admin/` | `accountant1` | `Accountant@12345` | accountant |
 
-Mobile-first Bootstrap 5 (large 56px+ touch targets, 540px column) under
-`/driver/...`:
+All seed accounts are created by `php yii rbac/init`. Driver `driver1` also gets a `Driver` profile (`DRV0001`).
 
-- `GET /driver/dashboard` — active jobs + recently finished
-- `GET /driver/job?id=` — addresses, order, attempts, proofs, history and
-  the next action button for the current status
-- `POST /driver/accept`, `POST /driver/status?id=&to=`, 
-  `POST /driver/attempt` (failed attempt w/ outcome + note + GPS)
-- `POST /driver/proof` — photo (`capture="environment"`) + canvas-drawn
-  signature; server-side MIME/size validation
-  (photo: jpeg/png/webp ≤ 8 MB; signature: png/jpeg ≤ 1 MB). Files land
-  **outside every web root** at `@storage/delivery-proofs/{id}/…` and
-  `@storage/signatures/{id}/…` (relative path stored in
-  `delivery_proofs`), and are streamed back through the guarded
-  `GET /driver/proof-file?id=&type=` action.
+---
 
-### REST API v1 (Bearer tokens, same `DeliveryService`)
+## Delivery State Machine
 
-- `POST /api/v1/auth/login` `{username, password}` → `{token, expires_at, user, driver}`
-  (7-day token, sha256 hash stored in `user_sessions`)
-- `POST /api/v1/auth/logout` (revoke) · `GET /api/v1/auth/me`
-- `GET /api/v1/dispatch/queue?status=` · `POST /api/v1/dispatch/assign`
-  `{delivery_id, driver_id, vehicle_id?}` · `POST /api/v1/dispatch/confirm` ·
-  `POST /api/v1/dispatch/ready` · `POST /api/v1/dispatch/cancel`
-  `{delivery_id, note?}` · `GET /api/v1/dispatch/drivers`
-- `GET /api/v1/delivery?status=&driver_id=` · `GET /api/v1/delivery/{id}`
-  (full detail incl. history/proofs/attempts) ·
-  `GET /api/v1/delivery/{id}/history` · `POST /api/v1/delivery/{id}/return`
-- `GET /api/v1/driver/jobs?active=1` · `POST /api/v1/driver/jobs/{id}/accept`
-  · `POST /api/v1/driver/jobs/{id}/status` `{to}` ·
-  `POST /api/v1/driver/jobs/{id}/attempt` `{outcome,…}` ·
-  `POST /api/v1/driver/jobs/{id}/proof` (multipart `photo` + `signature`)
+All 13 statuses enforced by `DeliveryService::canTransition()` / `Delivery::STATUS_MAP`:
 
-All driver endpoints require the token's user to hold an active driver
-profile; state changes return the delivery after the transition and 409
-Conflict with the reason on an illegal transition.
+| Code | Status | Meaning | Terminal? |
+|------|--------|---------|-----------|
+| 10 | Pending | Order placed, awaiting confirmation | No |
+| 20 | Confirmed | Order confirmed by admin | No |
+| 30 | Ready for dispatch | Ready to be assigned a driver | No |
+| 40 | Assigned | Driver + vehicle assigned | No |
+| 50 | Accepted | Driver accepted the job | No |
+| 60 | Going to pickup | Driver en route to pickup | No |
+| 70 | Picked up | Parcel collected from sender | No |
+| 80 | In transit | Parcel moving to destination | No |
+| 90 | Arrived | Driver at dropoff location | No |
+| 100 | Delivered | Delivered successfully (with PoD) | Yes |
+| 110 | Failed | Delivery attempt failed | Yes |
+| 120 | Returned | Returned to sender | Yes |
+| 130 | Cancelled | Cancelled by admin | Yes |
 
-## Step 5 — Live GPS Tracking + Public Customer Tracking
+Active (assignable) statuses: 10–90. Terminal statuses: 100, 110, 120, 130.
 
-Step 5 adds live driver position feeds, a dispatcher live map, and an
-unauthenticated public tracking page for customers — all on top of the same
-`DeliveryService` state machine.
+Driver-side mobile transitions: `going_to_pickup` → `picked_up` → `in_transit` → `arrived`.
 
-### GPS ingestion — `common/services/TrackingService.php`
+---
 
-`TrackingService::reportLocation(Driver $driver, array $payload)` stores one
-driver fix into `driver_locations` (latitude, longitude, accuracy, speed_kmh,
-heading, battery_level, device `recorded_at`, and server `received_at` in
-UTC) and pushes a `driver-location` event to the WebSocket server.
-`latestLocation(int $driverId)` returns the newest fix. `broadcastDelivery()`
-pushes `delivery-status` events after transitions.
+## Screenshots / Demo Placeholder
 
-Pushes use `pushEvent()` — fire-and-forget `curl` POST to `POST /ingest` on
-the WebSocket server (~1s timeout, all failures swallowed) so a downed WS
-server can never break an API or web request.
+Drop portal screenshots here later:
 
-All GPS fields validate (lat −90..90 / lng −180..180, numeric optionals,
-integer heading/battery clamped to range). A driver's open
-`driver_location_sessions` row (`ended_at IS NULL`, `device_id` 'web') is
-lazily opened and each fix attaches to it.
+```
+docs/screenshots/
+├── customer-booking.png      # / — customer checkout & tracking
+├── driver-dashboard.png      # /driver/dashboard — driver job board
+├── admin-dispatch.png        # /admin/ — RBAC dispatch center
+└── tracking-map.png          # Leaflet live GPS tracking view
+```
 
-### WebSocket broadcast server — `websocket/server/`
+```markdown
+<!-- Example: uncomment and add real image paths once screenshots exist
+## Customer Portal
+![Customer booking](docs/screenshots/customer-booking.png)
 
-One small Node process (`npm install ws`) on port 8090 (env-overridable via
-`WS_PORT`):
+## Driver Portal
+![Driver dashboard](docs/screenshots/driver-dashboard.png)
 
-- `ws://host:8090` — clients subscribe with
-  `{"type":"subscribe","rooms":["dispatch","delivery:<code>"]}`. Dispatcher
-  maps subscribe to `dispatch` (see everything); public tracking pages
-  subscribe to their own `delivery:<code>` (a driver's fix is only routed
-  there when the driver is on that active delivery).
-- `POST /ingest` — Yii pushes `{"event":{...}}` (requires `X-WS-Secret`
-  when `WS_SECRET` is set).
-- `GET /health` — health + client count.
+## Admin Dispatch Center
+![Admin dispatch](docs/screenshots/admin-dispatch.png)
 
-### Driver browser GPS — `frontend/views/driver/_gps.php`
+## Live Tracking
+![Tracking map](docs/screenshots/tracking-map.png)
+-->
+```
 
-Embedded in `/driver/dashboard` and `/driver/job` via `watchPosition`
-(enableHighAccuracy, 8s active / 60s idle when a delivery is active).
-Fixes POST to `driver/gps` (CSRF via `X-CSRF-Token` header). Failed sends
-queue in localStorage (last 100) with exponential backoff 1.5s → 60s cap. A
-status pill shows live/offline/denied/unsupported mode.
-
-Status events are broadcast after every successful `accept`/`status`/
-`attempt`/`proof`/`return` through `TrackingService::broadcastDelivery()`.
-
-### API v1 tracking — `api/controllers/v1/TrackingController.php`
-
-- `POST /api/v1/tracking/location` (Bearer driver token only) — store one fix
-- `GET /api/v1/tracking/latest` — the driver's most recent fix
-
-Routes added to the `rest\UrlRule` controller map (`tracking` → `v1/tracking`),
-`POST location` → `location`, `GET latest` → `latest`.
-
-### Dispatcher live map — `backend/controllers/TrackingController.php`
-
-`GET /admin/tracking` (auth required) renders a Leaflet + OpenStreetMap board
-with per-driver last-known position, online/offline status (online = fix
-within `tracking.onlineWindowSeconds`, default 120s), active deliveries,
-and trails of the last ~30 fixes for on-delivery drivers. Markers move in
-real time over the WS `dispatch` room; terminal statuses drop trails.
-
-### Public customer tracking — `frontend/controllers/TrackController.php`
-
-`GET /track` (and `/`) is unauthenticated:
-
-- Lookup by `orders.tracking_number` (fallback `deliveries.delivery_code`)
-- Rate-limited per client IP on the FileCache (~20 lookups / 300s → 429)
-- Status timeline from `delivery_status_history` (labels + timestamps,
-  **internal notes dropped**)
-- Scheduled / completed / cancelled timestamps; item names × qty
-- Live driver pin + WS `delivery:<code>` room while the driver is on the
-  delivery
-
-**Privacy:** phone numbers, addresses, and internal notes are never part of
-this view.
-
-### New config
-
-`common/config/params.php` `tracking` section:
-`wsIngestUrl` (`http://127.0.0.1:8090/ingest`), `wsClientUrl`
-(`ws://localhost:8090`), `wsSecret`, `onlineWindowSeconds` (120).
-
-### Migration
-
-`m261210_000009_driver_locations_received_at` adds
-`received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP` to
-`driver_locations`. Apply with `yii migrate/up`.
-
-### Verification
-
-`probe_step5.php` runs end-to-end: driver web GPS (session + CSRF),
-API Bearer GPS (+ 401/400 paths), WS ingest + a real WS client observing
-delivery-status + driver-location events, public `/track` (200, privacy
-absence, 429 rate limit), and dispatcher `/admin/tracking`. Run with
-`php -S localhost:8080 router.php` and MySQL up; the probe spawns the WS
-server itself if `:8090` isn't answering.
-
-
-## Future Improvements
-
-- User Authentication and Authorization
-- Role-Based Access Control (RBAC)
-- Delivery History
-- Payment Management
-- RESTful API Integration
-- Delivery Reports and Analytics
-
-## Academic Information
-
-**Project:** Delivery Management System  
-**Framework:** Yii2 PHP Framework  
-**Project Type:** Academic Assignment  
-**Database:** MySQL
+---
 
 ## License
 
 This project is developed for educational and academic purposes.
 
+[LICENSE.md](LICENSE.md)
+
+---
+
+*Built with Yii2 Advanced · Bootstrap 5.3 · Leaflet · Bakong KHQR · ABA PayWay · Phnom Penh, Cambodia*
