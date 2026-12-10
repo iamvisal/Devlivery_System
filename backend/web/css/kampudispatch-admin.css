@@ -105,6 +105,20 @@ body.lang-km {
   min-height: 54px;
 }
 
+.kd-topbar .d-flex {
+  flex-wrap: nowrap !important;
+}
+
+.kd-topbar-logout {
+  color: rgba(255,255,255,0.9);
+  border-color: rgba(255,255,255,0.4);
+}
+.kd-topbar-logout:hover {
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.1);
+}
+
 .kd-brand-mark {
   display: inline-flex;
   align-items: center;
@@ -192,6 +206,7 @@ body.lang-km {
 /* Admin Layout: Sidebar + Workspace */
 .kd-admin-shell {
   display: flex;
+  flex-direction: column;
   min-height: calc(100vh - 54px);
 }
 
@@ -237,9 +252,17 @@ body.lang-km {
 }
 
 .kd-admin-main {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   padding: 1.25rem;
+  overflow-y: auto;
+}
+
+/* Workspace inner row: sidebar + main side by side */
+.kd-admin-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 /* Horizontal Operational Metric Strip */
@@ -377,6 +400,12 @@ body.lang-km {
   .kd-metric-strip { grid-template-columns: 1fr; }
   .kd-metric-cell { border-right: none; border-bottom: 1px solid var(--kd-border); }
   .kd-metric-cell:last-child { border-bottom: none; }
+}
+
+@media (max-width: 991.98px) {
+  .kd-topbar .kd-route-pill { display: none !important; }
+  .kd-topbar .kd-topbar-logout span { display: none; }
+  .kd-topbar .kd-topbar-logout .bi { display: inline !important; }
 }
 
 /* Backend shell structural overrides */

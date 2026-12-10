@@ -60,14 +60,32 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
                 <button type="button" class="kd-toggle-btn font-mono-tabular" id="currBtnKhr"
                         onclick="kampuAdmin.setCurrency('KHR')">KHR ៛</button>
             </div>
+            <?php if (!Yii::$app->user->isGuest): ?>
+                <div class="d-flex align-items-center gap-2 border-start border-secondary-subtle ps-2">
+                    <span class="small text-white-70 me-1 d-none d-sm-inline">
+                        <?= Html::encode((string) (Yii::$app->user->identity->username ?? '-')) ?>
+                    </span>
+                    <?php ActiveForm::begin([
+                        'action' => Url::toRoute('site/logout'),
+                        'method' => 'post',
+                        'options' => ['class' => 'd-inline'],
+                    ]); ?>
+                    <button type="submit" class="btn btn-sm btn-outline-light kd-topbar-logout">
+                        <i class="bi bi-box-arrow-right me-1 d-none d-sm-inline"></i>
+                        <?= Yii::t('app', 'Logout') ?>
+                    </button>
+                    <?php ActiveForm::end(); ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </header>
 
 <!-- Admin Shell: Sidebar + Workspace -->
 <section class="kd-admin-shell">
-    <!-- Desktop Sidebar -->
-    <aside class="kd-sidebar">
+    <div class="kd-admin-workspace">
+        <!-- Desktop Sidebar -->
+        <aside class="kd-sidebar">
         <div class="kd-nav-section-label" data-i18n="nav_operations"><?= Yii::t('app', 'Operations') ?></div>
         <?php if (Yii::$app->user->can('viewLiveTracking')): ?>
             <a class="kd-sidebar-link" data-admin-view="tracking" href="<?= Url::toRoute('tracking/index') ?>">
@@ -146,14 +164,8 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
                 <span><i class="bi bi-gear me-2"></i><span data-i18n="nav_system"><?= Yii::t('app', 'System') ?></span></span>
             </a>
         <?php endif; ?>
-
-        <div class="mt-4 pt-3 border-top">
-            <div class="small text-muted px-2">
-                <div class="fw-semibold text-dark"><?= Html::encode((string) (Yii::$app->user->identity->username ?? '-')) ?></div>
-                <div class="font-mono-tabular" style="font-size: 0.74rem;">Role: RBAC · Admin</div>
-            </div>
-        </div>
     </aside>
+    </div>
 
     <!-- Main Admin Content -->
     <main class="kd-admin-main">
@@ -208,26 +220,26 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
             </a>
         </nav>
     </div>
-</div>
-
-<footer class="border-top mt-auto">
-    <div class="kd-admin-main p-3">
+    <div class="border-top p-3 mt-auto">
         <?php if (!Yii::$app->user->isGuest): ?>
+            <div class="small text-muted fw-semibold mb-1">
+                <?= Html::encode((string) (Yii::$app->user->identity->username ?? '-')) ?>
+            </div>
             <?php ActiveForm::begin([
                 'action' => Url::toRoute('site/logout'),
                 'method' => 'post',
-                'options' => ['class' => 'd-flex align-items-center justify-content-between gap-2 mb-2'],
+                'options' => ['class' => 'd-block'],
             ]); ?>
-            <div class="d-flex align-items-center gap-2">
-                <span class="small text-muted flex-grow-1">
-                    <?= Yii::t('app', 'Signed in as') ?>: <strong><?= Html::encode((string) Yii::$app->user->identity->username) ?></strong>
-                </span>
-                <button type="submit" class="btn btn-sm btn-outline-secondary">
-                    <?= Yii::t('app', 'Logout') ?>
-                </button>
-            </div>
+            <button type="submit" class="btn btn-sm btn-outline-secondary w-100">
+                <?= Yii::t('app', 'Logout') ?>
+            </button>
             <?php ActiveForm::end(); ?>
         <?php endif; ?>
+</div>
+</div>
+
+<footer class="border-top mt-auto">
+    <div class="p-3">
         <div class="text-center text-muted small">
             &copy; <?= date('Y') ?> <?= Html::encode(Yii::$app->params['company']['name'] ?? 'Satya Delivery') ?> &mdash; Admin
         </div>

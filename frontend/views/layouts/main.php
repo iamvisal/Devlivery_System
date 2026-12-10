@@ -30,7 +30,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
     <?php $this->head() ?>
     <title><?= Html::encode($this->title) ?></title>
 </head>
-<body class="d-flex flex-column h-100">
+<body class="d-flex flex-column min-vh-100">
 <?php $this->beginBody() ?>
 
 <!-- Top Sticky Switcher Bar (customer portal navbar) -->
