@@ -42,9 +42,6 @@ use yii\helpers\Url;
             </div>
 
             <div class="d-flex align-items-center gap-2 ms-auto">
-                <button type="button" class="sr-theme-btn" onclick="(function(){var h=document.documentElement,b=document.body,n=(h.getAttribute('data-theme')==='light'?'dark':'light');h.setAttribute('data-theme',n);b.setAttribute('data-theme',n);localStorage.setItem('sr-theme',n);var l=this.querySelector('.sr-theme-label');if(l)l.textContent=n==='light'?'Dark':'Light';}).call(this)" aria-label="Toggle theme">
-                    <i class="bi bi-circle-half"></i> <span class="sr-theme-label">Theme</span>
-                </button>
                 <div class="kd-toggle-group" role="group" aria-label="<?= Yii::t('app', 'Language toggle') ?>">
                     <button type="button" class="kd-toggle-btn active font-mono" id="langEnBtn" onclick="<?= Html::encode($jsObject) ?>.setLanguage('en')">EN</button>
                     <button type="button" class="kd-toggle-btn font-mono" id="langKmBtn" onclick="<?= Html::encode($jsObject) ?>.setLanguage('km')">ខ្មែរ</button>

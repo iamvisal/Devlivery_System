@@ -21,7 +21,7 @@ $this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js', ['position' => \yii\web\View::POS_END]);
 $this->registerCssFile('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
 $this->registerJsFile('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', ['position' => \yii\web\View::POS_END]);
-$this->registerJs("try{if(window.lucide)lucide.createIcons();}catch(e){}(function(){var t=localStorage.getItem('sr-theme')||'light';document.documentElement.setAttribute('data-theme',t);document.body&&document.body.setAttribute('data-theme',t);var l=document.getElementById('sr-theme-label');if(l)l.textContent=t==='light'?'Dark Mode':'Light Mode';})();", \yii\web\View::POS_END);
+$this->registerJs("try{if(window.lucide)lucide.createIcons();}catch(e){}", \yii\web\View::POS_END);
 
 $adminSections = [
     'dispatch'   => ['label' => 'Dispatch Queue', 'icon' => 'bi-kanban',    'route' => 'dispatch/index'],
@@ -41,13 +41,13 @@ $user = Yii::$app->user->identity;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100" data-theme="light">
+<html lang="<?= Yii::$app->language ?>" class="h-100">
 <head>
     <?php $this->head() ?>
     <title><?= Html::encode($this->title) ?></title>
     <meta name="csrf-token" content="<?= Yii::$app->request->getCsrfToken() ?>">
 </head>
-<body class="kampu-admin-body" data-theme="light">
+<body class="kampu-admin-body">
 <?php $this->beginBody() ?>
 
 <div class="sr-admin-shell">
@@ -78,9 +78,6 @@ $user = Yii::$app->user->identity;
                 <div style="font-size:13px;color:var(--text-muted);" class="d-none d-md-block">Phnom Penh Dispatch / <span style="color:var(--text-secondary);font-weight:500;"><?= Html::encode($pageTitle) ?></span></div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
-                <button type="button" class="sr-theme-btn" id="sr-theme-toggle" onclick="(function(){var h=document.documentElement,b=document.body,n=(h.getAttribute('data-theme')==='light'?'dark':'light');h.setAttribute('data-theme',n);b.setAttribute('data-theme',n);localStorage.setItem('sr-theme',n);var l=document.getElementById('sr-theme-label');if(l)l.textContent=n==='light'?'Dark Mode':'Light Mode';})();">
-                    <i class="bi bi-circle-half"></i> <span id="sr-theme-label">Dark Mode</span>
-                </button>
                 <span class="badge" style="background:var(--primary-50);color:var(--primary-700);">Super Admin</span>
                 <?php if (!Yii::$app->user->isGuest): ?>
                     <span style="font-size:13px;color:var(--text-secondary);" class="d-none d-md-inline"><?= Html::encode($user->username ?? 'Admin') ?></span>
