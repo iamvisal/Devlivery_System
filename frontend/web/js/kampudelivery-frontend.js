@@ -397,18 +397,21 @@ window.kampuDelivery = {
 
 /* Bridge: also expose on window.kampu so the shared frontend layout
    topbar (setLanguage / setCurrency / switchPortal) works on every
-   customer-portal page, not just site/index.php. */
+   customer-portal page, not just site/index.php.
+   Fill-only merge: a page-local kampu (site/index.php defines its own
+   inline object BEFORE the asset scripts run) keeps its overrides; the
+   delivery-portal helpers only fill keys the page did not define. */
 (function () {
-  if (!window.kampu) {
-    window.kampu = {};
-  }
-  // Copy delivery-specific helpers onto the shared kampu object.
-  Object.assign(window.kampu, {
+  const target = window.kampu || (window.kampu = {});
+  const extra = {
     setLanguage: kampuDeliverySetLanguage,
     setCurrency: kampuDeliverySetCurrency,
     openKhqrModal: kampuDeliveryOpenKhqrModal,
     toast: kampuDeliveryToast,
     formatMoney: kampuDeliveryFormatMoney,
     KHR_RATE: KHR_RATE,
+  };
+  Object.keys(extra).forEach(function (key) {
+    if (!(key in target)) target[key] = extra[key];
   });
 })();

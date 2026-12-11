@@ -114,6 +114,9 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                     ]); ?>
                     <?= Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken) ?>
                     <input type="hidden" name="currency" value="USD" />
+                    <!-- Mirrors the selected payment-method card (kept in sync by
+                         kampu.selectPayment); actionBook records it in the order notes. -->
+                    <input type="hidden" name="payment_method" id="paymentMethodInput" value="bakong_khqr" />
 
                     <!-- Sender & Pickup -->
                     <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
@@ -456,6 +459,9 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
         document.querySelectorAll('.kd-option-card[data-pay]').forEach(c => c.classList.remove('selected'));
         el.classList.add('selected');
         document.getElementById('codAmountWrap').classList.toggle('d-none', method !== 'cod');
+        // Keep the form's hidden field in sync so the server records the choice.
+        const pmInput = document.getElementById('paymentMethodInput');
+        if (pmInput) pmInput.value = method;
     };
 
     kampu.calculateFeeUsd = function () {
@@ -633,7 +639,7 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
                 <div>
                     <div class="font-mono fw-bold">${order.code}</div>
-                    <div class="small text-muted"><?= Yii::t('app', 'Customer') ?>: ${Html::encode($order ? '' : '')}</div>
+                    <div class="small text-muted"><?= Yii::t('app', 'Customer') ?>: ${String(order.customer ?? '—')}</div>
                 </div>
                 <div class="d-flex flex-column align-items-end gap-1">
                     <span class="kd-status ${statusCls}"><span class="kd-status-dot"></span><?= Html::encode(Yii::t('app', 'Status')) ?>: ${statusLabel}</span>

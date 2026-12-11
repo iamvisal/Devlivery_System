@@ -287,7 +287,19 @@ function kampuToast(message, type = 'primary') {
 /* -----------------------------------------------------------------------
    6. EXPORT
    ----------------------------------------------------------------------- */
-window.kampu = {
+/* Fill-only merge into the page's `kampu` global.
+   View-level inline <script> blocks (site/index.php defines its own kampu
+   object with selectPayment / updateFeeEstimate / …) execute BEFORE this
+   POS_END asset script, so a plain `window.kampu = {…}` here would clobber
+   every page-local function and silently break those UI bindings.
+   Keys the page already defined are kept; missing ones get the shared
+   helpers. */
+(function (shared) {
+  const target = window.kampu || (window.kampu = {});
+  Object.keys(shared).forEach(function (key) {
+    if (!(key in target)) target[key] = shared[key];
+  });
+})({
   formatMoney: kampuFormatMoney,
   setLanguage: kampuSetLanguage,
   openKhqrModal: kampuOpenKhqrModal,
@@ -295,5 +307,5 @@ window.kampu = {
   clearSignaturePad: kampuClearSignaturePad,
   attachSignatureToForm: kampuAttachSignatureToForm,
   toast: kampuToast,
-  KHR_RATE,
-};
+  KHR_RATE: KHR_RATE,
+});
