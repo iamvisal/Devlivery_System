@@ -1,0 +1,496 @@
+/* =========================================================================
+   KampuDelivery — Shared Design System (single source of truth)
+   Loaded FIRST in every portal (frontend customer, frontend driver,
+   backend admin) via common\assets\KampuUiAsset.
+   Portal CSS files may override tokens, but component classes live here
+   so the same markup looks identical everywhere.
+   ========================================================================= */
+
+:root {
+  /* Canvas & surfaces */
+  --kd-canvas: #F5F7F9;
+  --kd-bg: #F7F8FA;
+  --kd-panel: #FFFFFF;
+  --kd-surface: #FFFFFF;
+  /* Ink */
+  --kd-ink: #0F1C2E;
+  --kd-text: #0F172A;
+  --kd-muted: #52637A;
+  --kd-text-muted: #64748B;
+  /* Borders */
+  --kd-border: #E2E8F0;
+  --kd-border-strong: #C4CED8;
+  --kd-slate-soft: #EEF2F6;
+  /* Brand — cobalt (dispatch) + teal (delivery) */
+  --kd-cobalt: #005B96;
+  --kd-cobalt-hover: #004775;
+  --kd-cobalt-soft: #EBF4FA;
+  --kd-teal: #0D9488;
+  --kd-teal-hover: #0F766E;
+  --kd-teal-soft: #F0FDFA;
+  /* Navy (admin shell) */
+  --kd-navy: #0F172A;
+  --kd-navy-muted: #1E293B;
+  /* Status palette */
+  --kd-emerald: #0E8A5F;
+  --kd-emerald-soft: #E7F6F0;
+  --kd-green: #16A34A;
+  --kd-green-soft: #F0FDF4;
+  --kd-amber: #D97706;
+  --kd-amber-soft: #FEF3C7;
+  --kd-crimson: #C81E3A;
+  --kd-crimson-soft: #FDE8EC;
+  --kd-red: #DC2626;
+  --kd-red-soft: #FEF2F2;
+  /* Shape & type */
+  --kd-radius: 12px;
+  --kd-radius-sm: 6px;
+  --kd-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --kd-topbar-h: 64px;
+  --kd-font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  --kd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--kd-font-sans);
+  background-color: var(--kd-bg);
+  color: var(--kd-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.lang-km {
+  font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono,
+.font-mono-tabular {
+  font-family: var(--kd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+   Topbar (64px sticky) — shared by customer, driver and admin portals
+   ------------------------------------------------------------------------- */
+.kd-topbar {
+  min-height: var(--kd-topbar-h);
+  background-color: var(--kd-surface);
+  border-bottom: 1px solid var(--kd-border);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.kd-brand-mark {
+  width: 34px;
+  height: 34px;
+  background-color: var(--kd-navy);
+  color: #FFFFFF;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.kd-brand-mark .accent-dot { color: var(--kd-teal); }
+
+.kd-toggle-group {
+  background-color: var(--kd-bg);
+  border: 1px solid var(--kd-border);
+  border-radius: 8px;
+  padding: 2px;
+  display: inline-flex;
+}
+
+.kd-toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--kd-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kd-toggle-btn.active { background-color: var(--kd-navy); color: #FFFFFF; }
+
+.kd-user-pill {
+  background-color: var(--kd-bg);
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  padding: 4px 6px 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kd-role-badge {
+  background-color: var(--kd-teal-soft);
+  color: var(--kd-teal);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   Surfaces, buttons, forms
+   ------------------------------------------------------------------------- */
+.kd-panel {
+  background: var(--kd-panel);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius-sm);
+}
+
+.kd-panel-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--kd-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kd-card {
+  background-color: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius);
+  box-shadow: var(--kd-shadow);
+}
+
+.kd-btn-teal {
+  background-color: var(--kd-teal);
+  border-color: var(--kd-teal);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9px;
+  transition: background-color 0.15s ease;
+}
+
+.kd-btn-teal:hover, .kd-btn-teal:focus {
+  background-color: var(--kd-teal-hover);
+  border-color: var(--kd-teal-hover);
+  color: #FFFFFF;
+}
+
+.kd-btn-outline {
+  background-color: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  color: var(--kd-text);
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.kd-btn-outline:hover {
+  background-color: var(--kd-bg);
+  border-color: #CBD5E1;
+  color: var(--kd-text);
+}
+
+.form-control, .form-select {
+  border-color: var(--kd-border);
+  border-radius: 9px;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--kd-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--kd-teal) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   KPI / metric cards (StatCardWidget)
+   ------------------------------------------------------------------------- */
+.kd-stat-card {
+  background-color: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius);
+  box-shadow: var(--kd-shadow);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+}
+
+.kd-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  background: var(--kd-teal-soft);
+  color: var(--kd-teal);
+}
+
+.kd-stat-icon.tone-amber { background: var(--kd-amber-soft); color: var(--kd-amber); }
+.kd-stat-icon.tone-green { background: var(--kd-green-soft); color: var(--kd-green); }
+.kd-stat-icon.tone-red { background: var(--kd-red-soft); color: var(--kd-red); }
+.kd-stat-icon.tone-cobalt { background: var(--kd-cobalt-soft); color: var(--kd-cobalt); }
+.kd-stat-icon.tone-navy { background: var(--kd-slate-soft); color: var(--kd-navy); }
+
+.kd-stat-label {
+  font-size: 0.78rem;
+  color: var(--kd-text-muted);
+  font-weight: 600;
+}
+
+.kd-stat-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--kd-text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kd-stat-sub {
+  font-size: 0.75rem;
+  color: var(--kd-text-muted);
+  margin-top: 0.1rem;
+}
+
+/* Dark-variant stat card (used inside navy driver header card). */
+.kd-stat-card--on-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.kd-stat-card--on-dark .kd-stat-label { color: #94A3B8; }
+.kd-stat-card--on-dark .kd-stat-value { color: #FFFFFF; }
+.kd-stat-card--on-dark .kd-stat-sub { color: #64748B; }
+.kd-stat-card--on-dark .kd-stat-icon { background: rgba(94, 234, 212, 0.14); color: #5EEAD4; }
+.kd-stat-card--on-dark .kd-stat-icon.tone-amber { background: rgba(245, 158, 11, 0.25); color: #FCD34D; }
+
+.kd-stat-trend-up { color: var(--kd-green); font-weight: 600; }
+.kd-stat-trend-down { color: var(--kd-red); font-weight: 600; }
+
+/* -------------------------------------------------------------------------
+   Status badges — 13 delivery statuses (StatusBadgeWidget)
+   ------------------------------------------------------------------------- */
+.kd-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.kd-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.kd-status-pending { background: #F1F5F9; color: #334155; }
+.kd-status-confirmed { background: var(--kd-cobalt-soft); color: var(--kd-cobalt); }
+.kd-status-ready_for_dispatch { background: #E0F2FE; color: #0369A1; }
+.kd-status-assigned { background: #EFF6FF; color: #1D4ED8; }
+.kd-status-accepted { background: #EEF2FF; color: #4338CA; }
+.kd-status-going_to_pickup { background: #F5F3FF; color: #6D28D9; }
+.kd-status-picked_up { background: var(--kd-amber-soft); color: #B45309; }
+.kd-status-in_transit { background: var(--kd-amber-soft); color: #B45309; }
+.kd-status-arrived { background: #FFF7ED; color: #C2410C; }
+.kd-status-delivered { background: var(--kd-green-soft); color: #15803D; }
+.kd-status-failed { background: var(--kd-red-soft); color: #B91C1C; }
+.kd-status-returned { background: #FDF4FF; color: #A21CAF; }
+.kd-status-cancelled { background: var(--kd-red-soft); color: #B91C1C; }
+.kd-status--sm { padding: 2px 8px; font-size: 0.7rem; gap: 5px; }
+.kd-status--sm .kd-status-dot { width: 5px; height: 5px; }
+
+/* -------------------------------------------------------------------------
+   Money display (MoneyDisplayWidget) — live currency toggle
+   ------------------------------------------------------------------------- */
+.kd-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kd-money .kd-money-alt { display: none; }
+body[data-kd-currency="KHR"] .kd-money .kd-money-base { display: none; }
+body[data-kd-currency="KHR"] .kd-money .kd-money-alt { display: inline; }
+.kd-money--compact { font-size: 0.85em; }
+
+/* -------------------------------------------------------------------------
+   Tracking timeline (TrackingTimelineWidget)
+   ------------------------------------------------------------------------- */
+.kd-timeline {
+  position: relative;
+  padding-left: 26px;
+  margin: 0;
+  list-style: none;
+}
+
+.kd-timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--kd-border);
+}
+
+.kd-timeline-step {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.kd-timeline-step:last-child { padding-bottom: 0; }
+
+.kd-timeline-marker {
+  position: absolute;
+  left: -26px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kd-surface);
+  border: 2px solid var(--kd-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: transparent;
+}
+
+.kd-timeline-step.done .kd-timeline-marker {
+  background: var(--kd-teal);
+  border-color: var(--kd-teal);
+  color: #FFFFFF;
+}
+
+.kd-timeline-step.current .kd-timeline-marker {
+  background: var(--kd-amber);
+  border-color: var(--kd-amber);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+
+.kd-timeline-step.failed .kd-timeline-marker {
+  background: var(--kd-red);
+  border-color: var(--kd-red);
+  color: #FFFFFF;
+}
+
+.kd-timeline-title { font-weight: 600; font-size: 0.88rem; }
+.kd-timeline-meta { font-size: 0.75rem; color: var(--kd-text-muted); }
+
+/* -------------------------------------------------------------------------
+   Empty state (EmptyStateWidget)
+   ------------------------------------------------------------------------- */
+.kd-empty {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  color: var(--kd-text-muted);
+}
+
+.kd-empty-icon {
+  font-size: 2rem;
+  color: var(--kd-border-strong);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.kd-empty-message { font-weight: 600; color: var(--kd-text); margin-bottom: 0.25rem; }
+.kd-empty-hint { font-size: 0.85rem; margin-bottom: 0.9rem; }
+
+/* -------------------------------------------------------------------------
+   Signature pad (SignaturePadWidget)
+   ------------------------------------------------------------------------- */
+.kd-signature-pad {
+  width: 100%;
+  height: 165px;
+  background: #FFFFFF;
+  border: 1px dashed var(--kd-border-strong);
+  border-radius: var(--kd-radius-sm);
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+}
+
+.kd-signature-wrapper { width: 100%; }
+
+/* -------------------------------------------------------------------------
+   Payment method option cards (PaywayModalWidget)
+   ------------------------------------------------------------------------- */
+.kd-option-card {
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background-color: var(--kd-surface);
+}
+
+.kd-option-card:hover { border-color: #94A3B8; }
+
+.kd-option-card.selected {
+  border-color: var(--kd-teal);
+  background-color: var(--kd-teal-soft);
+  box-shadow: 0 0 0 1px var(--kd-teal);
+}
+
+.kd-khqr-card {
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.kd-khqr-header {
+  background: var(--kd-crimson);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* -------------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------------- */
+.kd-footer {
+  background-color: var(--kd-surface);
+  border-top: 1px solid var(--kd-border);
+  font-size: 0.82rem;
+  color: var(--kd-text-muted);
+}
+
+.kd-topbar--dark {
+  background-color: #0F1C2E !important;
+  color: #FFFFFF !important;
+  border-bottom-color: #1E314A;
+}
+.kd-topbar--dark .kd-toggle-group { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); }
+.kd-topbar--dark .kd-toggle-btn { color: #CBD5E1; }
+.kd-topbar--dark .kd-toggle-btn.active { background: #FFFFFF; color: #0F1C2E; }
+.kd-topbar--dark .kd-user-pill { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); }
+.kd-topbar--dark .kd-role-badge { background: rgba(13,148,136,0.15); color: #6EE7B7; border-color: rgba(13,148,136,0.25); }
+.kd-topbar--dark .kd-brand-mark { color: #FFFFFF; }
+
+@media (max-width: 767.98px) {
+  .kd-topbar {
+    height: auto;
+    min-height: var(--kd-topbar-h);
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

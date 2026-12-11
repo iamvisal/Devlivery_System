@@ -50,7 +50,7 @@ class Payment extends ActiveRecord
             ['payment_method', 'trim'],
             ['payment_method', 'required'],
             ['payment_method', 'string', 'max' => 30],
-            ['payment_method', 'in', 'range' => ['cod','bakong_khqr']],
+            ['payment_method', 'in', 'range' => ['cod','bakong_khqr','payway_link']],
             ['status', 'in', 'range' => [10,20,30,40,50]],
             ['payway_tran_id', 'trim'],
             ['payway_tran_id', 'string', 'max' => 100],

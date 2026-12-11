@@ -15,7 +15,7 @@ use yii\httpclient\Client;
  * ABA PayWay gateway client + multi-layer verification.
  *
  * Gateway layer:
- *   POST {baseUrl}/create-tran   -> exclusive payment link
+ *   POST {baseUrl}/create-tran         -> exclusive PayWay Link + KHQR
  *   POST {baseUrl}/check-payment-status -> gateway payment status
  *   Auth: `x-api-key` header (payway_gateway_api_key system setting)
  *
@@ -128,6 +128,9 @@ class PayWayGatewayService extends Component
 
             return [
                 'link' => $data['payment_link'] ?? $paymentLink,
+                'qrString' => $data['qr_string'] ?? $data['khqr'] ?? null,
+                'qrImage' => $data['qr_image'] ?? null,
+                'abapayDeeplink' => $data['abapay_deeplink'] ?? $data['app_checkout_url'] ?? $paymentLink,
                 'tranId' => $tranId,
                 'raw' => $data,
             ];
@@ -139,6 +142,9 @@ class PayWayGatewayService extends Component
 
         return [
             'link' => $paymentLink,
+            'qrString' => null,
+            'qrImage' => null,
+            'abapayDeeplink' => $paymentLink,
             'tranId' => null,
             'raw' => [],
         ];

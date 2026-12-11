@@ -14,6 +14,7 @@ use common\models\DeliveryStatusHistory;
 use common\models\Driver;
 use common\models\OrderAddress;
 use common\models\Order;
+use common\widgets\StatusBadgeWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -126,6 +127,16 @@ $this->params['showPageSubtitle'] = true;
                     <button class="kd-filter-pill" data-filter="delivered" data-i18n="status_delivered"><?= Yii::t('app', 'Delivered') ?></button>
                     <button class="kd-filter-pill" data-filter="failed" data-i18n="status_failed"><?= Yii::t('app', 'Failed') ?></button>
                 </div>
+                <!-- Vehicle type filter (moto / tuktuk / van) -->
+                <div class="d-flex flex-wrap align-items-center gap-1 small">
+                    <span class="text-muted" style="font-size:0.75rem;"><?= Yii::t('app', 'Vehicle type') ?>:</span>
+                    <?php foreach ($vehicleTypes as $vt => $vtLabel): ?>
+                        <button class="kd-filter-pill btn btn-sm btn-outline-secondary" data-vtype="<?= Html::encode($vt) ?>" data-i18n="vt_<?= Html::encode($vt) ?>">
+                            <?= Html::encode($vtLabel) ?>
+                        </button>
+                    <?php endforeach; ?>
+                    <button class="kd-filter-pill btn btn-sm btn-outline-secondary" data-vtype="all"><?= Yii::t('app', 'All') ?></button>
+                </div>
                 <div class="input-group input-group-sm" style="max-width: 240px;">
                     <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
                     <input type="text" id="adminSearchInput" class="form-control border-start-0"
@@ -138,8 +149,10 @@ $this->params['showPageSubtitle'] = true;
                 <table class="table kd-table align-middle" id="dispatchTable">
                     <thead>
                         <tr>
+                            <th class="text-center" style="width: 30px;"><input type="checkbox" id="bulkSelectAll"></th>
                             <th data-i18n="col_waybill"><?= Yii::t('app', 'Waybill') ?></th>
                             <th data-i18n="col_route"><?= Yii::t('app', 'Pickup → Dropoff') ?></th>
+                            <th data-i18n="col_items"><?= Yii::t('app', 'Items') ?></th>
                             <th data-i18n="col_fee"><?= Yii::t('app', 'Fee & Payment') ?></th>
                             <th data-i18n="col_driver"><?= Yii::t('app', 'Driver') ?></th>
                             <th data-i18n="col_status"><?= Yii::t('app', 'Status') ?></th>
@@ -152,15 +165,14 @@ $this->params['showPageSubtitle'] = true;
                         foreach ($drivers as $d) {
                             $driverById[$d['driver_id']] = $d;
                         }
-                        $inTransitStatuses = [Delivery::STATUS_ACCEPTED, Delivery::STATUS_GOING_TO_PICKUP, Delivery::STATUS_PICKED_UP, Delivery::STATUS_IN_TRANSIT, Delivery::STATUS_ARRIVED];
                         foreach ($queue as $row):
                             $o = $row['order'] ?? [];
                             $driverId = $o['driver_id'] ?? null;
                             $driver = $driverId !== null ? ($driverById[$driverId] ?? null) : null;
                             $status = (int) $row['status'];
-                            $inTransit = in_array($status, $inTransitStatuses, true);
                         ?>
                         <tr>
+                            <td class="text-center"><input type="checkbox" class="bulkSelect" name="delivery_ids[]" value="<?= (int) $row['id'] ?>"></td>
                             <td>
                                 <div class="font-mono-tabular fw-semibold text-dark"><?= Html::encode($row['delivery_code'] ?? '') ?></div>
                                 <div class="small text-muted"><?= Html::encode($o['customer_name'] ?? '—') ?></div>
@@ -168,13 +180,18 @@ $this->params['showPageSubtitle'] = true;
                             <td>
                                 <div class="small fw-medium"><?= Html::encode($o['order_number'] ?? '—') ?></div>
                                 <div class="small text-muted"><i class="bi bi-arrow-return-right me-1"></i><?= Html::encode($o['customer_name'] ?? '—') ?></div>
+                                <?php if (!empty($row['items'])): ?>
+                                    <div class="small text-muted mt-1">
+                                        <?= Html::encode($row['item_count'] ?? 0) ?> item<?= (int) ($row['item_count'] ?? 0) !== 1 ? 's' : '' ?>
+                                    </div>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <div class="font-mono-tabular fw-semibold">
                                     <?= kampuFormatMoneyAdmin((float) ($row['fee'] ?? 0)) ?>
                                 </div>
                                 <div class="mt-1">
-                                    <span class="kd-pay-badge">COD</span>
+                                    <span class="kd-pay-badge"><?= Html::encode($row['payment_method'] ?? 'COD') ?></span>
                                 </div>
                             </td>
                             <td>
@@ -188,17 +205,7 @@ $this->params['showPageSubtitle'] = true;
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <span class="kd-badge
-                                    <?= match (true) {
-                                        $status === Delivery::STATUS_PENDING => 'kd-badge-pending',
-                                        $status === Delivery::STATUS_ASSIGNED => 'kd-badge-assigned',
-                                        $inTransit => 'kd-badge-transit',
-                                        $status === Delivery::STATUS_DELIVERED => 'kd-badge-delivered',
-                                        $status === Delivery::STATUS_FAILED => 'kd-badge-failed',
-                                        default => 'kd-badge-pending',
-                                    } ?>">
-                                    <?= Html::encode(Delivery::STATUS_MAP[$status] ?? Yii::t('app', 'Unknown')) ?>
-                                </span>
+                                <?= StatusBadgeWidget::widget(['status' => $status, 'size' => 'sm']) ?>
                             </td>
                             <td class="text-end text-nowrap">
                                 <?php if ($status === Delivery::STATUS_READY_FOR_DISPATCH || $status === Delivery::STATUS_FAILED): ?>
@@ -223,6 +230,30 @@ $this->params['showPageSubtitle'] = true;
                         <?php endif; ?>
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk-assign toolbar: select checked deliveries + driver, assign all at once. -->
+    <div class="col-xl-8 mt-3">
+        <div class="card border-secondary mb-3">
+            <div class="card-header bg-dark text-white">
+                <span class="fw-semibold"><?= Yii::t('app', 'Bulk assign driver') ?></span>
+            </div>
+            <div class="card-body py-2">
+                <label class="form-label small mb-2 me-2"><?= Yii::t('app', 'Driver') ?></label>
+                <select id="bulkDriverSelect" class="form-select form-select-sm d-inline-block w-auto" style="max-width: 260px;">
+                    <option value=""><?= Yii::t('app', 'Choose a driver') ?></option>
+                    <?php foreach ($drivers as $d): ?>
+                        <option value="<?= (int) $d['driver_id'] ?>">
+                            <?= Html::encode($d['driver_code'] ?? '') ?> - <?= Html::encode($d['full_name'] ?? '') ?>
+                            (<?= Driver::getVehicleTypeOptions()[$d['vehicle_type'] ?? ''] ?? $d['vehicle_type'] ?? '—' ?>)
+                            <span class="text-muted small">[<?= (int) $d['active_load'] ?? 0 ?> / <?= (int) $d['capacity'] ?? 0 ?>]</span>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="button" id="bulkAssignBtn" class="btn btn-sm btn-primary ms-2"><?= Yii::t('app', 'Assign selected') ?></button>
+                <span class="text-muted small ms-2"><?= Yii::t('app', 'Select checkboxes above, then assign all to one driver') ?></span>
             </div>
         </div>
     </div>
@@ -385,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Wire filter pills.
+    // Wire filter pills (status group — single active).
     document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(p => {
         p.addEventListener('click', function () {
             document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(x => x.classList.remove('active'));
@@ -393,6 +424,43 @@ document.addEventListener('DOMContentLoaded', () => {
             kampuDeliveryAdmin.renderDispatch();
         });
     });
+
+    // Wire vehicle type pills (independent active group).
+    document.querySelectorAll('.kd-filter-pill[data-vtype]').forEach(p => {
+        p.addEventListener('click', function () {
+            document.querySelectorAll('.kd-filter-pill[data-vtype]').forEach(x => x.classList.remove('active', 'btn-primary'));
+            this.classList.add('active', 'btn-primary');
+            kampuDeliveryAdmin.renderDispatch();
+        });
+    });
+
+    // Bulk assign: gather checked deliveries + chosen driver, POST to assign-multiple.
+    const bulkDriverSelect = document.getElementById('bulkDriverSelect');
+    const bulkAssignBtn = document.getElementById('bulkAssignBtn');
+    if (bulkAssignBtn) {
+        bulkAssignBtn.addEventListener('click', function () {
+            const boxes = document.querySelectorAll('.bulkSelect:checked');
+            const ids = Array.from(boxes).map(b => b.value);
+            const driverId = bulkDriverSelect ? bulkDriverSelect.value : null;
+            if (!ids.length) { kampuDeliveryAdminToast('Select at least one delivery.', 'warning'); return; }
+            if (!driverId) { kampuDeliveryAdminToast('Select a driver.', 'warning'); return; }
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '<?= Url::toRoute(['assign-multiple']) ?>';
+            const csrfMeta = document.querySelector('meta[name="csrf-param"]');
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+            if (csrfMeta && csrfToken) {
+                const i = document.createElement('input'); i.type = 'hidden'; i.name = csrfMeta.getAttribute('content'); i.value = csrfToken.getAttribute('content'); form.appendChild(i);
+            }
+            const d = document.createElement('input'); d.type = 'hidden'; d.name = 'dispatch[driver_id]'; d.value = driverId; form.appendChild(d);
+            const n = document.createElement('input'); n.type = 'hidden'; n.name = 'dispatch[note]'; n.value = 'Bulk assigned from dispatch queue'; form.appendChild(n);
+            ids.forEach(id => {
+                const i = document.createElement('input'); i.type = 'hidden'; i.name = 'dispatch[delivery_ids][]'; i.value = id; form.appendChild(i);
+            });
+            document.body.appendChild(form);
+            form.submit();
+        });
+    }
 
     // Initial render.
     kampuDeliveryAdmin.renderDispatch();

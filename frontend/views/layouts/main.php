@@ -6,6 +6,7 @@ declare(strict_types=1);
 /** @var string $content */
 
 use frontend\assets\AppAsset;
+use common\widgets\TopbarWidget;
 
 AppAsset::register($this);
 
@@ -24,12 +25,14 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
 <head>
     <?php $this->head() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-param" content="<?= Yii::$app->request->csrfParam ?>">
+    <meta name="csrf-token" content="<?= Yii::$app->request->csrfToken ?>">
     <title><?= \yii\helpers\Html::encode($this->title) ?></title>
 </head>
 <body class="d-flex flex-column min-vh-100">
 <?php $this->beginBody() ?>
 
-<?= $this->render('_topbar', ['portal' => 'customer', 'brand' => 'visal Delivery']) ?>
+<?= TopbarWidget::widget(['portal' => 'customer', 'brand' => Yii::t('app', 'visal Delivery')]) ?>
 
 <!-- Mobile nav fallback -->
 <nav class="d-md-none bg-white border-bottom">

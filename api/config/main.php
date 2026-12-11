@@ -81,6 +81,9 @@ $config = [
                         'GET latest' => 'latest',
                         // payway (ABA PayWay checkout + verification)
                         'POST prepare-checkout' => 'prepare-checkout',
+                        'POST initiate' => 'initiate',
+                        'GET status' => 'status',
+                        'POST status' => 'status',
                         'POST callback' => 'callback',
                         'GET callback' => 'callback',
                         'POST verify' => 'verify',

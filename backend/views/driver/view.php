@@ -50,6 +50,21 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?= Driver::AVAILABILITY_MAP[$model->availability] ?? $model->availability ?>
                         </span>
                     </dd>
+                    <dt class="col-sm-4">Vehicle Type</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-info text-dark">
+                            <?= Html::encode(Driver::getVehicleTypeOptions()[$model->vehicle_type ?? ''] ?? $model->vehicle_type ?? '—') ?>
+                        </span>
+                    </dd>
+                    <dt class="col-sm-4">Capacity</dt>
+                    <dd class="col-sm-8">
+                        <span class="font-mono fw-semibold">
+                            <?= (int) $model->getActiveDeliveryCount() ?> / <?= (int) $model->getEffectiveCapacity() ?>
+                        </span>
+                        <div class="text-muted small">max active deliveries</div>
+                    </dd>
+                    <dt class="col-sm-4">Max Weight (kg)</dt>
+                    <dd class="col-sm-8"><?= $model->max_weight_kg !== null ? Html::encode((string) $model->max_weight_kg) : '—' ?></dd>
                     <dt class="col-sm-4">Created</dt>
                     <dd class="col-sm-8"><?= Yii::$app->formatter->asDatetime($model->created_at) ?></dd>
                 </dl>

@@ -9,6 +9,7 @@ use common\models\DeliveryAssignment;
 use common\models\Driver;
 use common\models\DriverLocation;
 use common\models\DriverVehicle;
+use common\models\Order;
 use common\models\OrderAddress;
 use common\models\Vehicle;
 use Yii;
@@ -83,55 +84,125 @@ class TrackingController extends Controller
             Delivery::STATUS_ARRIVED,
         ];
 
-        $deliveries = [];
+        // --- Batch load: orders, addresses, assignments, drivers, vehicles ---
+        $deliveriesQ = Delivery::find()->where(['in', 'status', $activeStatuses])->orderBy(['id' => SORT_ASC])->all();
+        $deliveryIds = array_map(fn ($d) => (int) $d->id, $deliveriesQ);
+
+        // Orders (batch) for tracking numbers / order numbers.
+        $orderIds = [];
+        $deliveryOrderIds = [];
+        foreach ($deliveriesQ as $d) {
+            $oid = (int) $d->order_id;
+            $deliveryOrderIds[(int) $d->id] = $oid;
+            if ($oid > 0 && !in_array($oid, $orderIds, true)) {
+                $orderIds[] = $oid;
+            }
+        }
+        $ordersById = [];
+        if ($orderIds !== []) {
+            foreach (Order::find()->where(['id' => $orderIds])->all() as $o) {
+                $ordersById[(int) $o->id] = $o;
+            }
+        }
+
+        // Pickup/dropoff addresses per order_id (2 queries instead of 2 per delivery).
+        $addressesByOrder = [];
+        if ($orderIds !== []) {
+            $pickupAddrs = OrderAddress::find()
+                ->where(['address_type' => OrderAddress::TYPE_PICKUP])
+                ->andWhere(['in', 'order_id', $orderIds])
+                ->all();
+            $dropoffAddrs = OrderAddress::find()
+                ->where(['address_type' => OrderAddress::TYPE_DELIVERY])
+                ->andWhere(['in', 'order_id', $orderIds])
+                ->all();
+            foreach ($pickupAddrs as $a) {
+                $addressesByOrder[(int) $a->order_id]['pickup'] = $a;
+            }
+            foreach ($dropoffAddrs as $a) {
+                $addressesByOrder[(int) $a->order_id]['dropoff'] = $a;
+            }
+        }
+
+        // Active assignments per delivery_id (1 query instead of 1 per delivery).
+        $assignmentsByDelivery = [];
         $activeDriverIds = [];
-        foreach (Delivery::find()->where(['in', 'status', $activeStatuses])->orderBy(['id' => SORT_ASC])->all() as $d) {
-            $assignment = DeliveryAssignment::find()
-                ->where(['delivery_id' => $d->id, 'status' => DeliveryAssignment::STATUS_ACTIVE])
-                ->one();
-            $driver = $assignment !== null ? Driver::findOne($assignment->driver_id) : null;
+        if ($deliveryIds !== []) {
+            foreach (
+                DeliveryAssignment::find()
+                    ->where(['in', 'delivery_id', $deliveryIds, 'status' => DeliveryAssignment::STATUS_ACTIVE])
+                    ->all() as $a
+            ) {
+                $assignmentsByDelivery[(int) $a->delivery_id] = $a;
+                $did = (int) $a->driver_id;
+                if ($did > 0 && !in_array($did, $activeDriverIds, true)) {
+                    $activeDriverIds[] = $did;
+                }
+            }
+        }
+
+        // Drivers (batch) for those on active assignments.
+        $driversById = [];
+        if ($activeDriverIds !== []) {
+            foreach (Driver::find()->where(['id' => $activeDriverIds])->all() as $dr) {
+                $driversById[(int) $dr->id] = $dr;
+            }
+        }
+
+        // Current vehicle per driver (batch).
+        $vehicleCodesByDriver = [];
+        if ($activeDriverIds !== []) {
+            foreach (
+                DriverVehicle::find()
+                    ->where(['in', 'driver_id', $activeDriverIds, 'status' => DriverVehicle::STATUS_ASSIGNED])
+                    ->andWhere(['is', 'returned_at', null])
+                    ->all() as $dv
+            ) {
+                $driverId = (int) $dv->driver_id;
+                if (isset($vehicleCodesByDriver[$driverId])) {
+                    continue; // first assigned vehicle wins
+                }
+                $v = Vehicle::findOne((int) $dv->vehicle_id);
+                $vehicleCodesByDriver[$driverId] = $v !== null ? $v->vehicle_code : null;
+            }
+        }
+
+        $deliveries = [];
+        foreach ($deliveriesQ as $d) {
+            $deliveryId = (int) $d->id;
+            $orderId = $deliveryOrderIds[$deliveryId] ?? 0;
+            $order = $ordersById[$orderId] ?? null;
+            $assignment = $assignmentsByDelivery[$deliveryId] ?? null;
+            $driver = $assignment !== null ? ($driversById[(int) $assignment->driver_id] ?? null) : null;
             if ($driver !== null) {
-                $activeDriverIds[] = (int) $driver->id;
+                $activeDriverIds[] = (int) $driver->id; // ensure trails include all drivers w/ active deliveries
             }
 
             // Pickup / dropoff coordinates from order_addresses (for route drawing).
             $pickupLat = $pickupLng = $dropoffLat = $dropoffLng = null;
-            $order = $d->order;
-            if ($order !== null) {
-                $pickup = OrderAddress::find()
-                    ->where(['order_id' => $order->id, 'address_type' => OrderAddress::TYPE_PICKUP])
-                    ->one();
-                $dropoff = OrderAddress::find()
-                    ->where(['order_id' => $order->id, 'address_type' => OrderAddress::TYPE_DELIVERY])
-                    ->one();
-                if ($pickup !== null && $pickup->latitude !== null && $pickup->longitude !== null) {
-                    $pickupLat = (float) $pickup->latitude;
-                    $pickupLng = (float) $pickup->longitude;
-                }
-                if ($dropoff !== null && $dropoff->latitude !== null && $dropoff->longitude !== null) {
-                    $dropoffLat = (float) $dropoff->latitude;
-                    $dropoffLng = (float) $dropoff->longitude;
-                }
+            $addrs = $addressesByOrder[$orderId] ?? [];
+            $pickup = $addrs['pickup'] ?? null;
+            $dropoff = $addrs['dropoff'] ?? null;
+            if ($pickup !== null && $pickup->latitude !== null && $pickup->longitude !== null) {
+                $pickupLat = (float) $pickup->latitude;
+                $pickupLng = (float) $pickup->longitude;
+            }
+            if ($dropoff !== null && $dropoff->latitude !== null && $dropoff->longitude !== null) {
+                $dropoffLat = (float) $dropoff->latitude;
+                $dropoffLng = (float) $dropoff->longitude;
             }
 
             // Current vehicle (if any) for popup display.
             $vehicleCode = null;
             if ($driver !== null) {
-                $dv = DriverVehicle::find()
-                    ->where(['driver_id' => $driver->id, 'status' => DriverVehicle::STATUS_ASSIGNED])
-                    ->andWhere(['is', 'returned_at', null])
-                    ->one();
-                if ($dv !== null) {
-                    $v = Vehicle::findOne($dv->vehicle_id);
-                    $vehicleCode = $v !== null ? $v->vehicle_code : null;
-                }
+                $vehicleCode = $vehicleCodesByDriver[(int) $driver->id] ?? null;
             }
 
             $deliveries[] = [
-                'id' => (int) $d->id,
+                'id' => $deliveryId,
                 'delivery_code' => $d->delivery_code,
-                'tracking_number' => $d->order?->tracking_number,
-                'order_number' => $d->order?->order_number,
+                'tracking_number' => $order !== null ? $order->tracking_number : null,
+                'order_number' => $order !== null ? $order->order_number : null,
                 'status' => (int) $d->status,
                 'status_label' => Delivery::STATUS_MAP[(int) $d->status] ?? '?',
                 'driver_code' => $driver !== null ? $driver->driver_code : null,

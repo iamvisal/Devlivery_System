@@ -228,21 +228,25 @@ const confirmedStatus = 20;
 const failedStatus = 110;
 
 function kampuDeliveryAdminFormatStatusBadge(status) {
+  // Mirrors StatusBadgeWidget: shared .kd-status-* pill (from kampu-ui.css)
+  // so admin badges match the customer/driver portals. Labels stay i18n.
   const map = {
-    10:  { cls: 'kd-badge-pending',   label: t('status_pending') },
-    20:  { cls: 'kd-badge-pending',   label: t('status_pending') },
-    30:  { cls: 'kd-badge-pending',   label: t('status_pending') },
-    40:  { cls: 'kd-badge-assigned',  label: t('status_assigned') },
-    50:  { cls: 'kd-badge-assigned',  label: t('status_assigned') },
-    60:  { cls: 'kd-badge-transit',   label: t('status_in_transit') },
-    70:  { cls: 'kd-badge-transit',   label: t('status_in_transit') },
-    80:  { cls: 'kd-badge-transit',   label: t('status_in_transit') },
-    90:  { cls: 'kd-badge-transit',   label: t('status_in_transit') },
-    100: { cls: 'kd-badge-delivered', label: t('status_delivered') },
-    110: { cls: 'kd-badge-failed',    label: t('status_failed') },
+    10:  { cls: 'kd-status-pending',            label: t('status_pending') },
+    20:  { cls: 'kd-status-confirmed',          label: t('status_pending') },
+    30:  { cls: 'kd-status-ready_for_dispatch', label: t('status_pending') },
+    40:  { cls: 'kd-status-assigned',           label: t('status_assigned') },
+    50:  { cls: 'kd-status-accepted',           label: t('status_assigned') },
+    60:  { cls: 'kd-status-going_to_pickup',    label: t('status_in_transit') },
+    70:  { cls: 'kd-status-picked_up',          label: t('status_in_transit') },
+    80:  { cls: 'kd-status-in_transit',         label: t('status_in_transit') },
+    90:  { cls: 'kd-status-arrived',            label: t('status_in_transit') },
+    100: { cls: 'kd-status-delivered',          label: t('status_delivered') },
+    110: { cls: 'kd-status-failed',             label: t('status_failed') },
+    120: { cls: 'kd-status-returned',           label: t('status_failed') },
+    130: { cls: 'kd-status-cancelled',          label: t('status_failed') },
   };
-  const item = map[status] || { cls: 'kd-badge-pending', label: String(status) };
-  return `<span class="kd-badge ${item.cls}">${item.label}</span>`;
+  const item = map[status] || { cls: 'kd-status-pending', label: String(status) };
+  return `<span class="kd-status ${item.cls}"><span class="kd-status-dot"></span>${item.label}</span>`;
 }
 
 function t(key) {
@@ -286,6 +290,17 @@ function renderAdminDispatch() {
   const activePill = document.querySelector('#statusFilterBar .kd-filter-pill.active');
   const filter = activePill ? activePill.dataset.filter : 'all';
 
+  // Vehicle type filter (moto / tuktuk / van) — matches driver's vehicle type on
+  // the active assignment row of each queue item.
+  const vtypePill = document.querySelector('.kd-filter-pill[data-vtype]');
+  let vtypeFilter = null;
+  if (vtypePill) {
+    // find the active vehicle-type pill (those with data-vtype)
+    const activeV = document.querySelector('.kd-filter-pill[data-vtype].active');
+    vtypeFilter = activeV ? activeV.dataset.vtype : null;
+    if (vtypeFilter === 'all') vtypeFilter = null;
+  }
+
   const filtered = kampuDeliveryAdmin.ordersRaw.filter(o => {
     const matchesQuery = !query ||
       (o.delivery_code || '').toString().toLowerCase().includes(query) ||
@@ -298,11 +313,15 @@ function renderAdminDispatch() {
     if (filter === 'delivered') return o.status === deliveredStatus;
     if (filter === 'failed') return o.status === failedStatus;
     return true;
+  }).filter(o => {
+    if (!vtypeFilter) return true;
+    const driver = getDriverById(o.driver_id);
+    return driver ? driver.vehicle_type === vtypeFilter : false;
   });
 
   const tbody = document.getElementById('dispatchTableBody');
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">${t('no_waybills')}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-muted">${t('no_waybills')}</td></tr>`;
   } else {
     tbody.innerHTML = filtered.map(o => {
       const driver = getDriverById(o.driver_id);
@@ -312,8 +331,10 @@ function renderAdminDispatch() {
       } else if (o.payment_method === 'aba_payway_modal') {
         paymentBadge = '<span class="kd-pay-badge kd-pay-aba">ABA PayWay</span>';
       }
+      const items = Array.isArray(o.items) ? o.items : [];
       return `
         <tr>
+          <td class="text-center"><input type="checkbox" class="bulkSelect" name="delivery_ids[]" value="${o.id}"></td>
           <td>
             <div class="font-mono-tabular fw-semibold text-dark">${o.delivery_code}</div>
             <div class="small text-muted">${o.customer_name || '—'}</div>
@@ -321,6 +342,7 @@ function renderAdminDispatch() {
           <td>
             <div class="small fw-medium">${o.pickup_address || '—'}</div>
             <div class="small text-muted"><i class="bi bi-arrow-return-right me-1"></i>${o.dropoff_address || '—'}</div>
+            ${items.length ? `<div class="small text-muted mt-1">${items.length} item${items.length !== 1 ? 's' : ''}</div>` : ''}
           </td>
           <td>
             <div class="font-mono-tabular fw-semibold">${kampuDeliveryAdminFormatMoney(o.fee)}</div>
@@ -329,7 +351,7 @@ function renderAdminDispatch() {
           <td>
             ${driver
               ? `<div class="small fw-medium">${driver.full_name || driver.driver_code}</div><div class="font-mono-tabular text-muted" style="font-size:0.74rem;">${driver.license_number || ''}</div>`
-              : `<span class="small text-muted fst-italic">${t('status_pending')}</span>`}
+              : `<span class="small text-muted fst-italic">${t('unassigned')}</span>`}
           </td>
           <td>${kampuDeliveryAdminFormatStatusBadge(o.status)}</td>
           <td class="text-end text-nowrap">

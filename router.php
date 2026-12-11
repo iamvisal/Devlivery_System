@@ -68,6 +68,21 @@ $mime = [
     'webmanifest' => 'application/manifest+json; charset=utf-8',
 ];
 
+function serveStaticFile(string $file): void
+{
+    global $mime;
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    $contentType = $mime[$ext] ?? 'application/octet-stream';
+    $size = filesize($file);
+
+    http_response_code(200);
+    header('Content-Type: ' . $contentType);
+    header('Content-Length: ' . $size);
+    header('Cache-Control: public, max-age=3600');
+
+    readfile($file);
+}
+
 // 1. Try to serve the file statically from the tier docroot.
 $file = $tier['docroot'] . $relativeUri;
 $realFile = realpath($file);
@@ -76,16 +91,20 @@ $realDocroot = realpath($tier['docroot']);
 if ($realFile !== false && $realDocroot !== false
     && str_starts_with($realFile, $realDocroot . DIRECTORY_SEPARATOR)
     && is_file($realFile)) {
-    $ext = strtolower(pathinfo($realFile, PATHINFO_EXTENSION));
-    $contentType = $mime[$ext] ?? 'application/octet-stream';
-    $size = filesize($realFile);
+    serveStaticFile($realFile);
+    exit;
+}
 
-    http_response_code(200);
-    header('Content-Type: ' . $contentType);
-    header('Content-Length: ' . $size);
-    header('Cache-Control: public, max-age=3600');
+// 1b. Fallback: shared common/web assets (served from both tier roots,
+// e.g. /css/kampu-ui.css for frontend and /admin/css/kampu-ui.css for admin).
+$commonFile = $root . '/common/web' . $relativeUri;
+$realCommonFile = realpath($commonFile);
+$realCommonDocroot = realpath($root . '/common/web');
 
-    readfile($realFile);
+if ($realCommonFile !== false && $realCommonDocroot !== false
+    && str_starts_with($realCommonFile, $realCommonDocroot . DIRECTORY_SEPARATOR)
+    && is_file($realCommonFile)) {
+    serveStaticFile($realCommonFile);
     exit;
 }
 

@@ -27,6 +27,30 @@ $this->params['breadcrumbs'][] = $this->title;
                 'driver_code',
                 'license_number',
                 [
+                    'attribute' => 'vehicle_type',
+                    'format' => 'html',
+                    'value' => function (Driver $model) {
+                        $options = Driver::getVehicleTypeOptions();
+                        return Html::tag('span', $options[$model->vehicle_type] ?? $model->vehicle_type, ['class' => 'badge bg-info text-dark']);
+                    },
+                ],
+                [
+                    'attribute' => 'max_active_deliveries',
+                    'value' => function (Driver $model) {
+                        return (int) $model->getEffectiveCapacity();
+                    },
+                ],
+                [
+                    'attribute' => 'active_load',
+                    'format' => 'html',
+                    'value' => function (Driver $model) {
+                        $count = (int) $model->getActiveDeliveryCount();
+                        $cap = (int) $model->getEffectiveCapacity();
+                        $class = $count >= $cap ? 'bg-danger' : ($count > 0 ? 'bg-warning text-dark' : 'bg-success');
+                        return Html::tag('span', $count . ' / ' . $cap, ['class' => 'badge ' . $class]);
+                    },
+                ],
+                [
                     'attribute' => 'user.username',
                     'label' => 'User',
                     'value' => fn (Driver $m): string => $m->user ? $m->user->username : '—',

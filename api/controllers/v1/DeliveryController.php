@@ -11,6 +11,7 @@ use common\models\DeliveryAttempt;
 use common\models\DeliveryProof;
 use common\models\DeliveryReturn;
 use common\models\DeliveryStatusHistory;
+use common\models\Order;
 use common\models\OrderAddress;
 use common\services\DeliveryService;
 use Yii;
@@ -214,6 +215,7 @@ class DeliveryController extends Controller
                 'id' => (int) $d->order->id,
                 'order_number' => $d->order->order_number,
                 'tracking_number' => $d->order->tracking_number,
+                'payment_responsibility' => $d->order->payment_responsibility ?? Order::PAYMENT_RESPONSIBILITY_SENDER,
                 'total_amount' => $d->order->total_amount !== null ? (float) $d->order->total_amount : null,
                 'customer' => $d->order->customer?->name,
             ] : null,

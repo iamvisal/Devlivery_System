@@ -12,6 +12,7 @@ use Yii;
 use yii\rest\Controller;
 use yii\web\BadRequestHttpException;
 use yii\web\Response;
+use yii\web\TooManyRequestsHttpException;
 
 /**
  * API v1 Bearer-token auth: `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`,
@@ -19,12 +20,19 @@ use yii\web\Response;
  *
  * Tokens are random 64-hex strings; only the sha256 hash lives in
  * `user_sessions` with a 7-day expiry and a revocation flag.
+ *
+ * Login is rate limited per client IP (FileCache) to deter credential
+ * stuffing / brute force.
  */
 class AuthController extends Controller
 {
     use BearerTokenAuth;
 
     private const TOKEN_TTL_SECONDS = 7 * 24 * 3600;
+    /** Login attempts per window per IP. */
+    private const LOGIN_RATE_MAX = 20;
+    /** Window length in seconds. */
+    private const LOGIN_RATE_WINDOW = 300;
 
     /**
      * {@inheritdoc}
@@ -38,9 +46,15 @@ class AuthController extends Controller
 
     /**
      * Issue a token for username/email + password.
+     *
+     * Rate limited per client IP; returns HTTP 429 on exhaustion.
      */
     public function actionLogin(): Response
     {
+        if (!$this->hitLoginRateLimit()) {
+            throw new TooManyRequestsHttpException('Too many login attempts. Try again later.');
+        }
+
         $post = Yii::$app->request->post() ?: [];
         $username = (string) ($post['username'] ?? '');
         $password = (string) ($post['password'] ?? '');
@@ -142,5 +156,34 @@ class AuthController extends Controller
                 'Access-Control-Max-Age' => 86400,
             ],
         ];
+    }
+
+    /**
+     * Per-IP login attempt limiter on top of the app FileCache.
+     * Returns false when the client should be held back (HTTP 429).
+     */
+    private function hitLoginRateLimit(): bool
+    {
+        $ip = (string) Yii::$app->request->getUserIP();
+        $key = 'auth.login.rl.' . md5($ip);
+        $cache = Yii::$app->cache;
+
+        $entry = $cache->get($key);
+        if (!is_array($entry)) {
+            $entry = ['n' => 0, 't' => time()];
+        }
+        if (time() - (int) $entry['t'] > self::LOGIN_RATE_WINDOW) {
+            $entry = ['n' => 0, 't' => time()];
+        }
+
+        if ((int) $entry['n'] >= self::LOGIN_RATE_MAX) {
+            $cache->set($key, $entry, self::LOGIN_RATE_WINDOW);
+            return false;
+        }
+
+        $entry['n'] = (int) $entry['n'] + 1;
+        $cache->set($key, $entry, self::LOGIN_RATE_WINDOW);
+
+        return true;
     }
 }

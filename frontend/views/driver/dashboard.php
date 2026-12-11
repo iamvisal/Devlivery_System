@@ -6,8 +6,17 @@ declare(strict_types=1);
 /** @var common\models\Driver $driver */
 /** @var common\models\Delivery[] $active */
 /** @var common\models\Delivery[] $recent */
+/** @var int[] $itemCounts */
+/** @var common\models\Order[] $ordersById */
+/** @var common\models\Payment[] $paymentsByDelivery */
 
 use common\models\Delivery;
+use common\models\Order;
+use common\widgets\EmptyStateWidget;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\SignaturePadWidget;
+use common\widgets\StatCardWidget;
+use common\widgets\StatusBadgeWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -79,23 +88,27 @@ $statusColor = static function (int $status): string {
                     </div>
                 </div>
 
-                <!-- Earnings & COD Summary -->
+                <!-- Earnings & COD Summary (shared StatCardWidget, dark variant) -->
                 <div class="row g-2">
                     <div class="col-6">
-                        <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.08);">
-                            <div class="small text-secondary" style="font-size:0.75rem;" data-i18n="drv_earnings">
-                                <?= Yii::t("app", "Today's earnings") ?>
-                            </div>
-                            <div class="fw-bold font-mono fs-6" id="driverEarningsVal">$0.00</div>
-                        </div>
+                        <?= StatCardWidget::widget([
+                            'icon' => 'bi-cash-coin',
+                            'label' => Yii::t('app', "Today's earnings"),
+                            'value' => MoneyDisplayWidget::widget(['amount' => 0]),
+                            'sub' => Yii::t('app', 'Collected today'),
+                            'tone' => 'teal',
+                            'htmlOptions' => ['class' => 'kd-stat-card--on-dark'],
+                        ]) ?>
                     </div>
                     <div class="col-6">
-                        <div class="p-2 rounded-3" style="background: rgba(245,158,11,0.16);">
-                            <div class="small" style="font-size:0.75rem; color:#FCD34D;" data-i18n="drv_cod">
-                                <?= Yii::t('app', 'COD cash collected') ?>
-                            </div>
-                            <div class="fw-bold font-mono fs-6 text-warning" id="driverCodVal">$0.00</div>
-                        </div>
+                        <?= StatCardWidget::widget([
+                            'icon' => 'bi-wallet2',
+                            'label' => Yii::t('app', 'COD cash collected'),
+                            'value' => MoneyDisplayWidget::widget(['amount' => 0]),
+                            'sub' => Yii::t('app', 'Cash on delivery'),
+                            'tone' => 'amber',
+                            'htmlOptions' => ['class' => 'kd-stat-card--on-dark'],
+                        ]) ?>
                     </div>
                 </div>
             </div>
@@ -115,65 +128,59 @@ $statusColor = static function (int $status): string {
                 <?php require __DIR__ . '/_gps.php'; ?>
 
                 <?php if ($active === []): ?>
-                    <div class="kd-card p-4 text-center text-muted small">
-                        <div style="font-size: 2rem;">&#128236;</div>
-                        <div class="fw-semibold mt-2"><?= Yii::t('app', 'No active jobs') ?></div>
-                        <p class="small mb-3">
-                            <?= Yii::t('app', 'New dispatches will appear here. Open Admin Dispatch to assign a job.') ?>
-                        </p>
-                    </div>
+                    <?= EmptyStateWidget::widget([
+                        'icon' => 'bi-inbox',
+                        'message' => Yii::t('app', 'No active jobs'),
+                        'hint' => Yii::t('app', 'New dispatches will appear here. Open Admin Dispatch to assign a job.'),
+                    ]) ?>
                 <?php endif; ?>
 
                 <?php foreach ($active as $delivery): ?>
                     <?php $status = (int) $delivery->status; ?>
+                    <?php $orderId = (int) $delivery->order_id; ?>
+                    <?php $itemCount = $itemCounts[$orderId] ?? 0; ?>
+                    <?php $order = $ordersById[$orderId] ?? null; ?>
+                    <?php $customer = $order !== null ? ($order->customer ?? null) : null; ?>
+                    <?php $payment = $paymentsByDelivery[(int) $delivery->id] ?? null; ?>
+                    <?php $paymentMethod = $payment !== null ? $payment->payment_method : 'cod'; ?>
+                    <?php $paymentAmount = $payment !== null ? (float) $payment->amount : (float) ($delivery->fee ?? 0); ?>
+                    <?php $codUsd = ($paymentMethod === 'cod') ? $paymentAmount : 0; ?>
                     <div class="kd-card p-3">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="font-mono fw-bold"><?= Html::encode($delivery->delivery_code) ?></span>
-                            <span class="kd-status status-<?= match (true) {
-                                $status === Delivery::STATUS_ASSIGNED => 'assigned',
-                                $status === Delivery::STATUS_ACCEPTED => 'accepted',
-                                $status === Delivery::STATUS_PICKED_UP => 'picked_up',
-                                $status === Delivery::STATUS_IN_TRANSIT => 'in_transit',
-                                $status === Delivery::STATUS_DELIVERED => 'delivered',
-                                $status === Delivery::STATUS_FAILED => 'failed',
-                                default => 'pending',
-                            } ?>">
-                                <span class="kd-status-dot"></span>
-                                <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                            <span class="badge rounded-pill text-bg-dark font-mono" style="font-size:0.75rem;">
+                                <?= (int) $itemCount ?> item<?= (int) $itemCount !== 1 ? 's' : '' ?>
                             </span>
+                            <?= StatusBadgeWidget::widget([
+                                'status' => $status,
+                                'dot' => true,
+                            ]) ?>
                         </div>
 
                         <div class="small mb-2">
                             <div class="d-flex gap-2 mb-1">
                                 <i class="bi bi-circle-fill text-dark mt-1" style="font-size:0.55rem;"></i>
                                 <div><strong><?= Yii::t('app', 'Pickup') ?>:</strong>
-                                    <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+                                    <?= Html::encode($customer?->name ?? '') ?>
                                 </div>
                             </div>
                             <div class="d-flex gap-2">
                                 <i class="bi bi-geo-alt-fill mt-1" style="color:var(--kd-teal);font-size:0.8rem;"></i>
                                 <div><strong><?= Yii::t('app', 'Drop-off') ?>:</strong>
-                                    <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+                                    <?= Html::encode($customer?->name ?? '') ?>
                                 </div>
                             </div>
                         </div>
-
-                        <?php
-                        $payment = $delivery->payment;
-                        $paymentMethod = $payment !== null ? $payment->payment_method : 'cod';
-                        $paymentAmount = $payment !== null ? (float) $payment->amount : (float) ($delivery->fee ?? 0);
-                        $codUsd = ($paymentMethod === 'cod') ? $paymentAmount : 0;
-                        ?>
                         <?php if ($codUsd > 0): ?>
                             <div class="p-2 rounded-3 mb-3 small fw-semibold d-flex align-items-center justify-content-between"
                                  style="background:var(--kd-amber-soft);color:#B45309;border:1px solid rgba(245,158,11,0.3);">
                                 <span><i class="bi bi-cash-coin me-1"></i><?= Yii::t('app', 'Collect COD') ?></span>
-                                <span class="font-mono"><?= number_format($codUsd, 2) ?> USD</span>
+                                <span class="font-mono"><?= MoneyDisplayWidget::widget(['amount' => $codUsd, 'prefix' => '', 'compact' => true]) ?></span>
                             </div>
                         <?php endif; ?>
 
                         <div class="d-flex gap-2">
-                            <a href="tel:<?= Html::encode($delivery->order?->customer?->phone ?? '') ?>"
+                            <a href="tel:<?= Html::encode($customer?->phone ?? '') ?>"
                                class="btn kd-btn-outline btn-sm px-3 py-2"
                                onclick="kampuDriver.showToast('Calling ...'); return false;">
                                 <i class="bi bi-telephone"></i>
@@ -211,10 +218,8 @@ $statusColor = static function (int $status): string {
                                     <?= Yii::t('app', 'Complete delivery') ?>
                                 </a>
                             <?php else: ?>
-                                <div class="flex-grow-1 text-center py-2 rounded-3 small fw-semibold"
-                                     style="background:var(--kd-green-soft);color:var(--kd-green);">
-                                    <i class="bi bi-patch-check-fill me-1"></i>
-                                    <?= Yii::t('app', 'Delivered') ?>
+                                <div class="flex-grow-1 text-center py-2 rounded-3 small fw-semibold">
+                                    <?= StatusBadgeWidget::widget(['status' => Delivery::STATUS_DELIVERED]) ?>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -229,9 +234,7 @@ $statusColor = static function (int $status): string {
                         <div class="border rounded-3 d-flex align-items-center gap-2 p-3 mb-2">
                             <span class="flex-grow-1 small">
                                 <?= Html::encode($delivery->delivery_code) ?>
-                                <span class="badge bg-<?= $statusColor($status) ?> ms-1">
-                                    <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
-                                </span>
+                                <?= StatusBadgeWidget::widget(['status' => $status, 'size' => 'sm']) ?>
                             </span>
                             <a class="btn btn-sm btn-outline-secondary" href="<?= Url::toRoute(['driver/job', 'id' => $delivery->id]) ?>">
                                 <?= Yii::t('app', 'View') ?>
@@ -315,7 +318,7 @@ $statusColor = static function (int $status): string {
         const map = {
             'drv_mobile_view': '<?= Yii::t('app', 'Mobile frame') ?>',
             'drv_wide_view': '<?= Yii::t('app', 'Expanded view') ?>',
-            'drv_earnings': '<?= Yii::t("app", "Today's earnings") ?>',
+            'drv_earnings': <?= \yii\helpers\Json::encode(Yii::t('app', "Today's earnings")) ?>,
             'drv_cod': '<?= Yii::t('app', 'COD cash collected') ?>',
             'drv_assigned_jobs': '<?= Yii::t('app', 'Assigned jobs') ?>',
             'drv_recent': '<?= Yii::t('app', 'Recently finished') ?>',

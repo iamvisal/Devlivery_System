@@ -135,6 +135,15 @@ class SiteController extends Controller
         $paymentMethod = trim((string) ($post['payment_method'] ?? 'cod'));
         $currency = trim((string) ($post['currency'] ?? 'USD'));
 
+        // Determine who pays the delivery fee from the chosen payment method.
+        // Prepaid methods (Bakong KHQR, ABA PayWay, cash upfront) = sender pays.
+        // COD = recipient pays on delivery.
+        if ($paymentMethod === 'cod') {
+            $paymentResponsibility = Order::PAYMENT_RESPONSIBILITY_RECIPIENT;
+        } else {
+            $paymentResponsibility = Order::PAYMENT_RESPONSIBILITY_SENDER;
+        }
+
         if ($name === '' || $phone === '') {
             Yii::$app->session->setFlash('error', Yii::t('app', 'Please enter your name and phone number.'));
             return $this->redirect(['/site/index']);
@@ -182,6 +191,7 @@ class SiteController extends Controller
                     'delivery_fee' => $baseFee,
                     'discount_amount' => 0.0,
                     'total_amount' => $totalAmount,
+                    'payment_responsibility' => $paymentResponsibility,
                     'notes' => 'Guest booking via ' . $paymentMethod . '. Weight: ' . $weight . ' kg.',
                 ],
                 [

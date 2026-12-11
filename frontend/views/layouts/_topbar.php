@@ -18,7 +18,7 @@ use yii\helpers\Url;
 
 $isGuest = Yii::$app->user->isGuest;
 $jsObj   = $portal === 'admin' ? 'kampuAdmin' : 'kampu';
-$brand   = $brand ?? ($portal === 'admin' ? Yii::t('app', 'KampuDelivery') : Yii::t('app', 'visal Delivery'));
+$brand   = $brand ?? ($portal === 'admin' ? Yii::t('app', 'visal Delivery') : Yii::t('app', 'visal Delivery'));
 $showSidebarToggle = $showSidebarToggle ?? false;
 $sidebarTarget     = $sidebarTarget ?? null;
 

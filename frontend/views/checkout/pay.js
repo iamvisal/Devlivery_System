@@ -1,9 +1,12 @@
 /**
  * Checkout page behavior (Step 6).
  *
- * - Method toggle: Bakong KHQR shows a "USD only" badge; amount input stays USD.
+ * - Method toggle: Bakong KHQR / ABA PayWay Link show a "USD only" badge.
  * - Bakong KHQR: QRCode canvas, ABA Mobile deeplink button, 15-minute countdown,
  *   verify button calling /checkout/verify.
+ * - ABA PayWay Link: KHQR canvas, ABA Mobile deeplink button, 15-minute countdown,
+ *   verify button calling /checkout/verify. Falls back to PayWay Link deeplink
+ *   when no live QR is generated.
  * - Create payment POST to /checkout/create-payment (JSON).
  */
 
@@ -20,7 +23,7 @@
     var form = document.getElementById('checkout-form');
 
     function isUsdOnly(method) {
-        return method === 'bakong_khqr';
+        return method === 'bakong_khqr' || method === 'payway_link';
     }
 
     function refreshAmounts() {
@@ -33,7 +36,9 @@
 
         if (usdOnly) {
             if (amountKhrRow) amountKhrRow.classList.add('d-none');
-            if (currencyHint) currencyHint.textContent = 'Bakong KHQR is USD-only (ISO 840).';
+            if (currencyHint) currencyHint.textContent = method === 'payway_link'
+                ? 'ABA PayWay Link is USD-only (ISO 840).'
+                : 'Bakong KHQR is USD-only (ISO 840).';
             if (amountUsd) amountUsd.required = true;
         } else {
             if (amountKhrRow) amountKhrRow.classList.remove('d-none');
@@ -47,12 +52,13 @@
     });
     refreshAmounts();
 
-    // ---- Bakong KHQR: QRCode canvas + countdown ----
-    var canvas = document.getElementById('khqr-canvas');
-    if (canvas && cfg.khqrPayload) {
+    // ---- Generic QR canvas renderer ----
+    function renderQr(canvasId, payload) {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas || !payload) return;
         try {
             new QRCode(canvas, {
-                text: cfg.khqrPayload,
+                text: payload,
                 width: 256,
                 height: 256,
                 colorDark: '#000000',
@@ -60,24 +66,37 @@
                 correctLevel: QRCode.CorrectLevel.H,
             });
         } catch (e) {
-            console.warn('QRCode render failed', e);
+            console.warn('QRCode render failed (' + canvasId + ')', e);
         }
     }
+
+    // ---- Bakong KHQR: QRCode canvas + countdown ----
+    renderQr('khqr-canvas', cfg.khqrPayload);
 
     var abamobileBtn = document.getElementById('abamobile-btn');
     if (abamobileBtn && cfg.abaDeeplink) {
         abamobileBtn.href = cfg.abaDeeplink;
     }
 
-    // 15-minute countdown from qrExpiresAt.
-    var expiresAt = cfg.qrExpiresAt ? new Date(cfg.qrExpiresAt).getTime() : 0;
-    var countdownEl = document.getElementById('qr-countdown');
-    var countdownText = document.getElementById('qr-countdown-text');
-    var progress = document.getElementById('qr-countdown-progress');
-    var progressBar = document.getElementById('qr-countdown-bar');
+    // ---- ABA PayWay Link: QR canvas + deeplink ----
+    renderQr('payway-canvas', cfg.paywayQrString);
 
-    if (countdownEl && expiresAt > 0) {
-        if (countdownText) countdownText.classList.remove('d-none');
+    var abamobilePaywayBtn = document.getElementById('abamobile-payway-btn');
+    if (abamobilePaywayBtn && cfg.paywayDeeplink) {
+        abamobilePaywayBtn.href = cfg.paywayDeeplink;
+    }
+
+    // ---- Countdown (shared by KHQR and PayWay Link) ----
+    function setupCountdown(expiresAt, prefix) {
+        var el = document.getElementById(prefix + '-countdown');
+        var text = document.getElementById(prefix + '-countdown-text');
+        var progress = document.getElementById(prefix + '-countdown-progress');
+        var bar = document.getElementById(prefix + '-countdown-bar');
+        var expiresLabel = document.getElementById(prefix + '-expires');
+
+        if (!el || expiresAt <= 0) return;
+
+        if (text) text.classList.remove('d-none');
         if (progress) progress.classList.remove('d-none');
 
         var totalMs = 15 * 60 * 1000;
@@ -85,29 +104,39 @@
             var now = Date.now();
             var remaining = expiresAt - now;
             if (remaining <= 0) {
-                countdownEl.textContent = 'Expired';
-                if (progressBar) progressBar.style.width = '0%';
+                el.textContent = 'Expired';
+                if (bar) bar.style.width = '0%';
                 return;
             }
             var sec = Math.floor(remaining / 1000);
             var m = Math.floor(sec / 60);
             var s = sec % 60;
-            countdownEl.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-            var pct = Math.max(0, Math.min(100, (remaining / totalMs) * 100));
-            if (progressBar) progressBar.style.width = pct + '%';
+            el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            if (bar) bar.style.width = Math.max(0, Math.min(100, (remaining / totalMs) * 100)) + '%';
         }
         tick();
         setInterval(tick, 1000);
     }
 
-    // Verify KHQR payment.
-    var verifyKhqr = document.getElementById('verify-khqr');
-    var verifyStatus = document.getElementById('verify-status');
-    if (verifyKhqr && cfg.khqrMd5) {
-        verifyKhqr.addEventListener('click', function () {
-            verifyKhqr.disabled = true;
-            verifyKhqr.textContent = 'Verifying…';
-            verifyStatus.textContent = '';
+    var khqrExpiresAt = cfg.qrExpiresAt ? new Date(cfg.qrExpiresAt).getTime() : 0;
+    setupCountdown(khqrExpiresAt, 'qr');
+
+    var paywayExpiresAt = cfg.paywayExpiresAt ? new Date(cfg.paywayExpiresAt).getTime() : 0;
+    setupCountdown(paywayExpiresAt, 'payway');
+
+    // ---- Verify payment (shared by KHQR and PayWay Link) ----
+    function setupVerify(btnId, statusId, md5Key, label) {
+        var btn = document.getElementById(btnId);
+        var status = document.getElementById(statusId);
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+            btn.disabled = true;
+            btn.textContent = 'Verifying…';
+            if (status) status.textContent = '';
+
+            var paymentIdInput = document.querySelector('input[name="payment_id"]');
+            var paymentId = paymentIdInput ? paymentIdInput.value : '';
 
             fetch(cfg.verifyUrl, {
                 method: 'POST',
@@ -115,26 +144,35 @@
                     'Content-Type': 'application/x-www-form-urlencoded',
                     'X-CSRF-Token': cfg.csrf,
                 },
-                body: 'payment_id=' + encodeURIComponent(cfg.khqrMd5 && document.querySelector('input[name="payment_id"]') ? document.querySelector('input[name="payment_id"]').value : ''),
+                body: 'payment_id=' + encodeURIComponent(paymentId),
             }).then(function (res) { return res.json(); }).then(function (data) {
-                verifyKhqr.disabled = false;
-                verifyKhqr.textContent = 'Re-verify';
+                btn.disabled = false;
+                btn.textContent = 'Re-verify';
                 if (data.ok && data.paid) {
-                    verifyStatus.className = 'text-success';
-                    verifyStatus.textContent = 'Paid ✓';
+                    if (status) {
+                        status.className = 'text-success';
+                        status.textContent = 'Paid ✓';
+                    }
                     location.reload();
                 } else {
-                    verifyStatus.className = 'text-warning';
-                    verifyStatus.textContent = 'Not yet paid — try again shortly.';
+                    if (status) {
+                        status.className = 'text-warning';
+                        status.textContent = 'Not yet paid — try again shortly.';
+                    }
                 }
             }).catch(function () {
-                verifyKhqr.disabled = false;
-                verifyKhqr.textContent = 'Re-verify';
-                verifyStatus.className = 'text-danger';
-                verifyStatus.textContent = 'Verification request failed.';
+                btn.disabled = false;
+                btn.textContent = 'Re-verify';
+                if (status) {
+                    status.className = 'text-danger';
+                    status.textContent = 'Verification request failed.';
+                }
             });
         });
     }
+
+    setupVerify('verify-khqr', 'verify-status', 'khqrMd5', 'KHQR');
+    setupVerify('verify-payway', 'verify-payway-status', 'khqrMd5', 'PayWay Link');
 
     // ---- Create payment (AJAX) ----
     form.addEventListener('submit', function (e) {
@@ -152,9 +190,6 @@
         var deliveryId = form.querySelector('input[name="delivery_id"]').value;
         var amount = amountUsd ? amountUsd.value : '0';
         var currency = 'USD';
-        if (isUsdOnly(method.value)) {
-            currency = 'USD';
-        }
 
         createBtn.disabled = true;
         createBtn.textContent = 'Creating…';

@@ -207,12 +207,11 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
             state.markers[d.driver_code] = marker;
         });
 
-        // GPS trails.
+        // GPS trails — road-snapped via OSRM match (falls back to straight).
         Object.keys(BOOT.trails).forEach(function (driverId) {
             var pts = BOOT.trails[driverId];
             if (pts.length >= 2) {
-                liveMap.addTrail ? null : null;
-                state.trails[driverId] = L.polyline(pts, { color: '#0d6efd', weight: 3, opacity: 0.6 }).addTo(map);
+                liveMap.matchTrail('track-map', driverId, pts);
             }
         });
 
@@ -253,6 +252,47 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
         if (pts.length) { map.fitBounds(pts, { padding: [40, 40] }); }
     }
 
+    /** Redraw the road-snapped route for the currently selected delivery (if any). */
+    function redrawSelectedRoute() {
+        if (!state.activeDelivery || !map || !window.liveMap) return;
+        var dlv = state.activeDelivery;
+        if (dlv.pickup_lat === '' || dlv.pickup_lng === '' ||
+            dlv.dropoff_lat === '' || dlv.dropoff_lng === '') return;
+
+        var pickup = [parseFloat(dlv.pickup_lat), parseFloat(dlv.pickup_lng)];
+        var dropoff = [parseFloat(dlv.dropoff_lat), parseFloat(dlv.dropoff_lng)];
+        var waypoints = [pickup];
+
+        var did = dlv.driver_id;
+        if (did) {
+            var driverRow = document.querySelector('#driver-list [data-driver-id="' + did + '"]');
+            var marker = state.markers && state.markers[driverRow ? driverRow.querySelector('.fw-bold').textContent : null];
+            if (marker) {
+                var ll = marker.getLatLng();
+                waypoints.push([ll.lat, ll.lng]);
+            }
+        }
+        waypoints.push(dropoff);
+
+        liveMap.drawRoute('track-map', waypoints).then(function (info) {
+            var row = document.querySelector('#delivery-list [data-delivery-code="' + dlv.delivery_code + '"]');
+            if (row) {
+                var eta = row.querySelector('[data-field="eta"]');
+                if (eta) {
+                    eta.textContent = 'ETA ' + info.etaMin + ' min · ' + info.distanceKm + ' km';
+                    eta.style.display = '';
+                }
+            }
+            // Zoom to the route.
+            setTimeout(function () {
+                if (liveMap.maps['track-map']) {
+                    var group = L.featureGroup([L.polyline(waypoints)]);
+                    map.fitBounds(group.getBounds(), { padding: [70, 70] });
+                }
+            }, 100);
+        });
+    }
+
     function addDriverMarkerFromBoot(d) {
         if (!map || d.last_latitude == null) return;
         var marker = liveMap.addDriverMarker('track-map', d.id, [d.last_latitude, d.last_longitude], {
@@ -286,6 +326,13 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
             var row = ensureDriverRow(driverCode);
             row.querySelector('[data-field="dot"]').className = 'dot on';
             row.querySelector('[data-field="seen"]').textContent = 'seen ' + nowLabel();
+
+            // Redraw the selected delivery's road-snapped route so the line
+            // follows the driver's new position (Pickup -> Driver -> Dropoff).
+            if (state.activeDelivery && state.activeDelivery.driver_id &&
+                String(state.activeDelivery.driver_id) === String(ev.driver_id)) {
+                redrawSelectedRoute();
+            }
         }
 
         if (ev.type === 'delivery-status') {
@@ -373,6 +420,19 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
         if (!map || pl === '' || pg === '' || dl === '' || dg === '') {
             return;
         }
+
+        // Remember the selected delivery so driver-location updates redraw its route.
+        state.activeDelivery = {
+            delivery_code: dlvCode,
+            driver_id: did,
+            pickup_lat: pl,
+            pickup_lng: pg,
+            dropoff_lat: dl,
+            dropoff_lng: dg,
+        };
+
+        // Clear any previous route before drawing a new one (no overlapping lines).
+        liveMap.clearRoute('track-map');
 
         var pickup = [parseFloat(pl), parseFloat(pg)];
         var dropoff = [parseFloat(dl), parseFloat(dg)];

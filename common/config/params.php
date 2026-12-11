@@ -10,6 +10,9 @@ return [
     ],
     // Supported currencies; KHR amounts are also denominated in USD-converted KHR.
     'currencies' => ['USD', 'KHR'],
+    // Official-style USD->KHR rate used by MoneyDisplayWidget and the admin KPI
+    // helpers. Kept in one place so all tiers format KHR identically.
+    'khrRate' => 4100,
     'user.passwordResetTokenExpire' => 3600,
     // Step 5: live GPS tracking. The lightweight WebSocket server (websocket/server)
     // ingests events via a plain HTTP POST (Yii -> ws-server) and pushes them to

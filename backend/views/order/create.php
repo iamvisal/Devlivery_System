@@ -129,6 +129,22 @@ JS
             <div class="col-md-4"><?= $form->field($model, 'currency')->dropDownList(['USD' => 'USD', 'KHR' => 'KHR'], ['id' => 'order-currency']) ?></div>
             <div class="col-md-4"><?= $form->field($model, 'delivery_fee')->textInput(['id' => 'order-delivery_fee', 'step' => 'any']) ?></div>
             <div class="col-md-4"><?= $form->field($model, 'discount_amount')->textInput(['step' => 'any']) ?></div>
+            <div class="col-md-4">
+                <?= $form->field($model, 'payment_responsibility')->radioList(
+                    [
+                        Order::PAYMENT_RESPONSIBILITY_SENDER => 'Sender pays',
+                        Order::PAYMENT_RESPONSIBILITY_RECIPIENT => 'Recipient pays (COD)',
+                    ],
+                    [
+                        'item' => function($index, $label, $name, $checked, $value) {
+                            return '<div class="form-check form-check-inline">'
+                                . Html::radio($name, $checked, ['value' => $value, 'class' => 'form-check-input'])
+                                . '<label class="form-check-label">' . $label . '</label>'
+                                . '</div>';
+                        },
+                    ]
+                ) ?>
+            </div>
         </div>
 
         <div class="row mb-3">

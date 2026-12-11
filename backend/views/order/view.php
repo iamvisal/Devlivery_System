@@ -6,9 +6,11 @@ declare(strict_types=1);
 /** @var common\models\Order $model */
 
 use backend\assets\AppAsset;
-use common\models\Delivery;
 use common\models\Order;
 use common\models\OrderAddress;
+use common\widgets\EmptyStateWidget;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\StatusBadgeWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 
@@ -43,14 +45,26 @@ $this->params['breadcrumbs'][] = $this->title;
                     <dd class="col-sm-8"><?= Html::encode($model->customer ? $model->customer->name : '—') ?></dd>
                     <dt class="col-sm-4">Status</dt>
                     <dd class="col-sm-8">
-                        <span class="badge bg-<?= $model->status === Order::STATUS_DELIVERED ? 'success' : ($model->status === Order::STATUS_CANCELLED || $model->status === Order::STATUS_FAILED ? 'danger' : 'primary') ?>">
+                        <span class="badge <?= StatusBadgeWidget::orderStatusClass((int) $model->status) ?>">
                             <?= Order::STATUS_MAP[$model->status] ?? $model->status ?>
                         </span>
                     </dd>
                     <dt class="col-sm-4">Currency</dt>
                     <dd class="col-sm-8"><?= Html::encode($model->currency) ?></dd>
+                    <dt class="col-sm-4">Pays</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge text-bg-secondary">
+                            <?= Html::encode(Order::PAYMENT_RESPONSIBILITY_MAP[$model->payment_responsibility] ?? 'Sender') ?>
+                        </span>
+                    </dd>
                     <dt class="col-sm-4">Total Amount</dt>
-                    <dd class="col-sm-8"><?= $model->currency ?> <?= number_format((float)$model->total_amount, 2) ?></dd>
+                    <dd class="col-sm-8">
+                        <?php if (($model->currency ?? 'USD') === 'USD'): ?>
+                            <?= MoneyDisplayWidget::widget(['amount' => (float) $model->total_amount]) ?>
+                        <?php else: ?>
+                            <?= $model->currency ?> <?= number_format((float)$model->total_amount, 2) ?>
+                        <?php endif; ?>
+                    </dd>
                     <dt class="col-sm-4">Created</dt>
                     <dd class="col-sm-8"><?= Yii::$app->formatter->asDatetime($model->created_at) ?></dd>
                 </dl>
@@ -68,7 +82,7 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
             <div class="card-body p-0">
                 <?php if (empty($model->addresses)): ?>
-                    <div class="p-3 text-center text-muted small">No addresses recorded.</div>
+                    <?= EmptyStateWidget::widget(['icon' => 'bi-geo-alt', 'message' => 'No addresses recorded.']) ?>
                 <?php else: ?>
                     <div class="table-responsive">
                         <table class="table table-hover mb-0">
@@ -109,7 +123,7 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
             <div class="card-body p-0">
                 <?php if (empty($model->items)): ?>
-                    <div class="p-3 text-center text-muted small">No line items.</div>
+                    <?= EmptyStateWidget::widget(['icon' => 'bi-box', 'message' => 'No line items.']) ?>
                 <?php else: ?>
                     <div class="table-responsive">
                         <table class="table table-hover mb-0">
@@ -143,7 +157,7 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
     <div class="card-body p-0">
         <?php if (empty($model->statusHistory)): ?>
-            <div class="p-3 text-center text-muted small">No history yet.</div>
+            <?= EmptyStateWidget::widget(['icon' => 'bi-clock-history', 'message' => 'No history yet.']) ?>
         <?php else: ?>
             <div class="table-responsive">
                 <table class="table table-hover mb-0">
@@ -155,7 +169,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <tr>
                             <td class="text-center small"><?= $history->old_status !== null ? (Order::STATUS_MAP[$history->old_status] ?? $history->old_status) : '—' ?></td>
                             <td class="text-center small">
-                                <span class="badge bg-primary"><?= Order::STATUS_MAP[$history->new_status] ?? $history->new_status ?></span>
+                                <span class="badge <?= StatusBadgeWidget::orderStatusClass((int) $history->new_status) ?>"><?= Order::STATUS_MAP[$history->new_status] ?? $history->new_status ?></span>
                             </td>
                             <td><?= Html::encode($history->changedBy ? $history->changedBy->username : '—') ?></td>
                             <td><?= Html::encode($history->note ?? '—') ?></td>
@@ -180,12 +194,16 @@ $this->params['breadcrumbs'][] = $this->title;
         <dl class="row small">
             <dt class="col-sm-4">Status</dt>
             <dd class="col-sm-8">
-                <span class="badge bg-<?= $model->delivery->status === Delivery::STATUS_DELIVERED ? 'success' : ($model->delivery->status === Delivery::STATUS_FAILED ? 'danger' : 'primary') ?>">
-                    <?= \common\models\Delivery::STATUS_MAP[$model->delivery->status] ?? $model->delivery->status ?>
-                </span>
+                <?= StatusBadgeWidget::widget(['status' => (int) $model->delivery->status, 'size' => 'sm']) ?>
             </dd>
             <dt class="col-sm-4">Fee</dt>
-            <dd class="col-sm-8"><?= $model->delivery->currency ?> <?= number_format((float)$model->delivery->fee, 2) ?></dd>
+            <dd class="col-sm-8">
+                <?php if (($model->delivery->currency ?? 'USD') === 'USD'): ?>
+                    <?= MoneyDisplayWidget::widget(['amount' => (float) $model->delivery->fee]) ?>
+                <?php else: ?>
+                    <?= $model->delivery->currency ?> <?= number_format((float)$model->delivery->fee, 2) ?>
+                <?php endif; ?>
+            </dd>
             <?php if ($model->delivery->scheduled_at): ?>
             <dt class="col-sm-4">Scheduled At</dt>
             <dd class="col-sm-8"><?= Yii::$app->formatter->asDatetime($model->delivery->scheduled_at) ?></dd>

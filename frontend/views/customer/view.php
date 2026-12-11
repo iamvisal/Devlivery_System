@@ -10,8 +10,11 @@ declare(strict_types=1);
 /** @var bool $isGuest */
 
 use common\models\Delivery;
+use common\models\Order;
 use common\models\OrderAddress;
 use common\models\OrderItem;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\StatusBadgeWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -26,7 +29,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <div class="font-mono-tabular fw-bold small text-muted"><?= Html::encode($order->order_number) ?></div>
         </div>
         <div class="d-flex gap-2">
-            <span class="badge text-bg-<?= in_array((int) ($delivery?->status ?? 0), [Delivery::STATUS_DELIVERED], true) ? 'success' : 'primary' ?>">
+            <span class="badge <?= StatusBadgeWidget::orderStatusClass((int) $order->status) ?>">
                 <?= Html::encode(Order::STATUS_MAP[(int) $order->status] ?? '?') ?>
             </span>
             <a class="btn btn-outline-primary btn-sm" href="<?= Url::to(['/track', 't' => $order->tracking_number]) ?>">
@@ -43,8 +46,19 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Tracking') ?>:</span> <?= Html::encode($order->tracking_number) ?></div>
                 <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Status') ?>:</span> <?= Html::encode(Order::STATUS_MAP[(int) $order->status] ?? '?') ?></div>
                 <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Currency') ?>:</span> <?= Html::encode($order->currency) ?></div>
+                <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Pays') ?>:</span>
+                    <span class="badge text-bg-secondary small">
+                        <?= Html::encode(Order::PAYMENT_RESPONSIBILITY_MAP[$order->payment_responsibility] ?? 'Sender') ?>
+                    </span>
+                </div>
                 <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Total') ?>:</span>
-                    <span class="fw-bold font-mono-tabular"><?= Yii::$app->formatter->asCurrency((float) $order->total_amount, $order->currency) ?></span>
+                    <span class="fw-bold font-mono-tabular">
+                        <?php if (($order->currency ?? 'USD') === 'USD'): ?>
+                            <?= MoneyDisplayWidget::widget(['amount' => (float) $order->total_amount]) ?>
+                        <?php else: ?>
+                            <?= Yii::$app->formatter->asCurrency((float) $order->total_amount, $order->currency) ?>
+                        <?php endif; ?>
+                    </span>
                 </div>
                 <div class="mb-1"><span class="text-muted small"><?= Yii::t('app', 'Created') ?>:</span>
                     <?= Yii::$app->formatter->asDatetime($order->created_at, 'php:M j, Y H:i') ?>
@@ -53,7 +67,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="mt-3">
                         <div class="fw-semibold small mb-2"><?= Yii::t('app', 'Delivery') ?></div>
                         <div class="font-mono-tabular fw-bold small"><?= Html::encode($delivery->delivery_code) ?></div>
-                        <div class="small text-muted"><?= Html::encode(Delivery::STATUS_MAP[(int) $delivery->status] ?? '?') ?></div>
+                        <div class="mt-1"><?= StatusBadgeWidget::widget(['status' => (int) $delivery->status]) ?></div>
                     </div>
                 <?php endif; ?>
             </div>
@@ -66,8 +80,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 <ul class="mb-0 small">
                 <?php foreach ($items as $item): ?>
                     <li class="mb-1"><?= Html::encode($item->product_name) ?> &times; <?= (int) $item->quantity ?>
-                        <span class="text-muted float-end">
-                            <?= Yii::$app->formatter->asCurrency((float) $item->unit_price, $order->currency) ?>
+                        <span class="text-muted float-end font-mono-tabular">
+                            <?php if (($order->currency ?? 'USD') === 'USD'): ?>
+                                <?= MoneyDisplayWidget::widget(['amount' => (float) $item->unit_price, 'compact' => true]) ?>
+                            <?php else: ?>
+                                <?= Yii::$app->formatter->asCurrency((float) $item->unit_price, $order->currency) ?>
+                            <?php endif; ?>
                         </span>
                     </li>
                 <?php endforeach; ?>

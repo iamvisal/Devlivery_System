@@ -93,6 +93,9 @@ class OrderService extends Component
             $order->order_number = $this->generateOrderNumber();
             $order->tracking_number = $this->generateTrackingNumber();
             $order->notes = $orderAttributes['notes'] ?? null;
+            // Payment responsibility: who pays the delivery fee (sender|recipient).
+            // Defaults to 'sender' when not supplied.
+            $order->payment_responsibility = $orderAttributes['payment_responsibility'] ?? Order::PAYMENT_RESPONSIBILITY_SENDER;
 
             if (!$order->save(false)) {
                 throw new Exception('Order validation failed: ' . json_encode($order->getErrors()));

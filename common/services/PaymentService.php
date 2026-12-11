@@ -9,6 +9,7 @@ use common\models\Driver;
 use common\models\Order;
 use common\models\Payment;
 use common\models\PaymentTransaction;
+use common\services\DeliveryService;
 use Yii;
 use yii\base\Component;
 use yii\base\InvalidCallException;
@@ -35,6 +36,7 @@ class PaymentService extends Component
     const METHOD_CASH = 'cash';
     const METHOD_COD = 'cod';
     const METHOD_BAKONG_KHQR = 'bakong_khqr';
+    const METHOD_PAYWAY_LINK = 'payway_link';
 
     // ---- Payment statuses ---------------------------------------------------
     const STATUS_PENDING = 10;
@@ -90,12 +92,12 @@ class PaymentService extends Component
             throw new InvalidCallException('Unsupported currency ' . $currency . '.');
         }
 
-        if ($method === self::METHOD_BAKONG_KHQR) {
+        if ($method === self::METHOD_BAKONG_KHQR || $method === self::METHOD_PAYWAY_LINK) {
             if ($currency !== self::CURRENCY_USD) {
                 throw new InvalidCallException($method . ' requires USD (ISO 840); ' . $currency . ' is not allowed.');
             }
             if ($amount <= 0) {
-                throw new InvalidCallException('PayWay / KHQR amount must be greater than 0.');
+                throw new InvalidCallException($method . ' amount must be greater than 0.');
             }
         }
 
@@ -162,11 +164,38 @@ class PaymentService extends Component
         // Channel-specific setup.
         if ($method === self::METHOD_BAKONG_KHQR) {
             $this->setupKhqr($payment, $delivery);
+        } elseif ($method === self::METHOD_PAYWAY_LINK) {
+            $this->setupPayWayLink($payment, $delivery);
         }
 
         $this->recordTransaction($payment, 'create', $delivery->delivery_code, self::STATUS_PENDING, $amount, $currency, []);
 
         return $payment;
+    }
+
+    /**
+     * Reserve an exclusive PayWay payment link (QR/deeplink) for a pending
+     * PayWay Link payment. Falls back to the PayWay link (no live QR) when the
+     * gateway is unreachable — checkout never stalls.
+     */
+    private function setupPayWayLink(Payment $payment, Delivery $delivery): void
+    {
+        $result = $this->gateway->createTran($payment, $payment->amount, $delivery->delivery_code);
+
+        $payment->payment_link_used = 1;
+        $payment->save(false);
+
+        if ($result['qrString'] !== null && $result['qrString'] !== '') {
+            $payment->khqr_string = $result['qrString'];
+            $payment->khqr_md5 = md5($result['qrString']);
+            $payment->aba_deeplink = $result['abapayDeeplink'] ?? $result['link'];
+            $qrTtl = (int) $this->resolveSetting('payment_qr_ttl_minutes', self::DEFAULT_QRTTL_MINUTES);
+            $payment->qr_expires_at = gmdate('Y-m-d H:i:s', time() + $qrTtl * 60);
+        } else {
+            $payment->aba_deeplink = $result['abapayDeeplink'] ?? $result['link'];
+            $payment->qr_expires_at = null;
+        }
+        $payment->save(false);
     }
 
     /**
@@ -187,17 +216,6 @@ class PaymentService extends Component
         // UTC — the schema and findExpiredPendingPayments() compare in UTC.
         $payment->qr_expires_at = gmdate('Y-m-d H:i:s', time() + $qrTtl * 60);
         $payment->save(false);
-    }
-
-    /**
-     * Reserve an exclusive PayWay payment link for a pending PayWay payment.
-     */
-    private function setupPayWay(Payment $payment, Delivery $delivery, float $amount): void
-    {
-        $result = $this->gateway->createTran($payment, $amount, $delivery->delivery_code);
-        $payment->payment_link_used = 1;
-        $payment->save(false);
-        // link is $result['link']; tran id already persisted by the gateway service.
     }
 
     /**
@@ -250,12 +268,14 @@ class PaymentService extends Component
         $layers = [];
         $verified = false;
 
-        if ($method === self::METHOD_BAKONG_KHQR) {
-            // Layer 3: Bakong switch by KHQR md5.
-            $l3 = $this->gateway->verifyBakongLayer3($payment);
-            $layers['layer3_bakong'] = $l3;
-            if ($l3['verified']) {
-                $verified = true;
+        if ($method === self::METHOD_BAKONG_KHQR || $method === self::METHOD_PAYWAY_LINK) {
+            // Layer 3: Bakong switch by KHQR md5 (when a KHQR exists).
+            if ($payment->khqr_md5 !== '') {
+                $l3 = $this->gateway->verifyBakongLayer3($payment);
+                $layers['layer3_bakong'] = $l3;
+                if ($l3['verified']) {
+                    $verified = true;
+                }
             }
 
             // Layer 4: gateway status check.
@@ -283,7 +303,12 @@ class PaymentService extends Component
     }
 
     /**
-     * Mark a pending payment paid and record the transaction.
+     * Mark a pending payment paid and record the transaction. Advances the
+     * linked delivery to `STATUS_ACCEPTED` (settled) when it is not already at
+     * or past that status, so paid deliveries progress through the dispatch
+     * pipeline.
+     *
+     * Idempotent: a second call on an already-paid payment is a no-op.
      */
     public function markPaid(Payment $payment): void
     {
@@ -294,6 +319,16 @@ class PaymentService extends Component
         $payment->paid_at = gmdate('Y-m-d H:i:s');
         $payment->verified_at = gmdate('Y-m-d H:i:s');
         $payment->save(false);
+
+        // Advance the linked delivery through DeliveryService (never bypass
+        // the state machine). A paid delivery moves to accepted when it is
+        // still at ready_for_dispatch or earlier.
+        $delivery = $payment->delivery;
+        if ($delivery !== null && $delivery->status < Delivery::STATUS_ACCEPTED) {
+            $deliveryService = Yii::createObject(DeliveryService::class);
+            $advanced = $deliveryService->lockedTransition($delivery->id, Delivery::STATUS_ACCEPTED, 0, 'Payment settled');
+            $deliveryService->emitStatusEvent($advanced);
+        }
 
         $this->recordTransaction($payment, 'capture', (string) $payment->delivery->delivery_code, self::STATUS_PAID, $payment->amount, $payment->currency, []);
     }

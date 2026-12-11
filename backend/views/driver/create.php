@@ -38,6 +38,17 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
         <div class="row">
             <div class="col-md-4">
+                <?= $form->field($model, 'vehicle_type')->dropDownList(Driver::getVehicleTypeOptions(), ['prompt' => 'Vehicle type']) ?>
+            </div>
+            <div class="col-md-4">
+                <?= $form->field($model, 'max_active_deliveries')->textInput(['type' => 'number', 'min' => 1, 'placeholder' => 'Capacity (default by type)']) ?>
+            </div>
+            <div class="col-md-4">
+                <?= $form->field($model, 'max_weight_kg')->textInput(['type' => 'number', 'step' => '0.01', 'min' => 0, 'placeholder' => 'Max weight kg']) ?>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
                 <?= $form->field($model, 'status')->dropDownList(Driver::STATUS_MAP, ['prompt' => 'Status']) ?>
             </div>
             <div class="col-md-4">

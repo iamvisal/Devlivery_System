@@ -1,17 +1,18 @@
-# KampuDelivery — KampuDispatch UI
+# visal Delivery — KampuDispatch UI
 
 [![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![Yii 2.0](https://img.shields.io/badge/Yii-2.0-40B3D8?style=for-the-badge&logo=yii&logoColor=white)](https://www.yiiframework.com/)
 [![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![Leaflet 1.9](https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![OSRM Routing](https://img.shields.io/badge/OSRM-Free-4CAF50?style=for-the-badge)](https://project-osrm.org/)
 [![License: Academic](https://img.shields.io/badge/License-Academic-green?style=for-the-badge)](LICENSE.md)
 
 ---
 
 ## About the Project
 
-**KampuDelivery** (frontend/UI tier: KampuDispatch) is an end-to-end delivery management system built on the **Yii2 Advanced** PHP framework and **MySQL 8**, designed for Phnom Penh operations. It runs three portals on a single development port plus a stateless REST API tier:
+**visal Delivery** (frontend/UI tier: KampuDispatch) is an end-to-end delivery management system built on the **Yii2 Advanced** PHP framework and **MySQL 8**, designed for Phnom Penh operations. It runs three portals on a single development port plus a stateless REST API tier:
 
 | Portal | URL | Purpose |
 |--------|-----|---------|
@@ -68,6 +69,73 @@ Five roles persisted in `auth_*` tables (yii2-rbac):
 - `dispatcher` — customers, orders, zones, dispatch, live tracking
 - `accountant` — payments, PayWay settings, cash collections, reports
 - `super_admin` — inherits every role and permission
+
+---
+
+## Recent Updates
+
+### Driver vehicle types & multi-delivery capacity
+Drivers now support a configurable **vehicle type** (`moto`, `tuktuk`, `van`) plus `max_active_deliveries` and `max_weight_kg` capacity. The `drivers` table (not a separate `vehicles` table) holds these columns via an idempotent migration (`console/migrations/m261211_000002_add_driver_vehicle_type_capacity.php`) that checks existing columns before altering.
+
+`delivery_assignments` allows one driver to hold multiple active deliveries simultaneously. `DeliveryService::assignDriver()` enforces per-driver capacity using `FOR UPDATE` row locking inside a single DB transaction, and a new `assignMultipleDeliveries()` lets dispatchers bulk-assign many deliveries to one driver atomically. The Admin Dispatch center gained item-count/weight queue rows, vehicle-type filter pills, and a bulk-assign toolbar; the Driver Dashboard lists all active deliveries with per-card item count and independent per-delivery status/POD updates.
+
+### Road-snapped live GPS tracking (100% free)
+All map routing now uses **Leaflet 1.9.4 + CARTO Voyager / OpenStreetMap tiles + OSRM** — no paid API keys. Routes are fetched from OSRM (`lng,lat` order, `?overview=full&geometries=geojson`) and rendered with `L.geoJSON(...)` so polylines follow real roads instead of straight lines. Distance (km) and ETA (minutes) are shown; a dashed straight-line fallback is used only when OSRM fails, with the failure reason logged to the console. GPS trails on the dispatcher board are road-snapped via OSRM `/match/v1/driving/`. WebSocket updates keep a 10-second AJAX polling fallback; public `/track` pages hide private phone numbers and internal notes.
+
+### ABA PayWay & Bakong KHQR hardening
+- `PayWayGatewayService` enforces USD settlement and degrades cleanly to local EMVCo KHQR TLV on gateway error.
+- `PayWayQrService` hard-codes tag 53 to `840` (USD) and generates CRC-16/CCITT-FALSE KHQR payloads.
+- `Payment` rows are marked `paid` **only** after idempotent multi-layer verification (session SHA512 → HMAC-SHA512 → Bakong switch → gateway status). A paid delivery advances through `DeliveryService` (never bypassed) via the public `lockedTransition()` / `emitStatusEvent()`.
+- Secret settings (`payway_gateway_api_key`, `payway_rsa_public_key`, `aba_payway_secret`, `bakong_khqr_secret_key`) are masked (last 4 chars only) on `/admin/payway-setting` and require full re-entry to change.
+
+### Security & rate limiting
+- Public lookup endpoint `/track/{trackingNumber}` rate-limited per client IP (20 lookups / 300s).
+- API login endpoint `/api/v1/auth/login` rate-limited per client IP (20 attempts / 300s) with HTTP 429 on exhaustion.
+- Authentication, CSRF protection, RBAC roles, single-port `router.php` routing, and the 13-state delivery lifecycle are all preserved.
+
+---
+
+## Database Performance
+
+### Indexes (idempotent migration)
+Migration `console/migrations/m261211_100000_add_performance_indexes.php` adds composite indexes on the hot query paths. Every index is guarded by an `INFORMATION_SCHEMA.STATISTICS` check and skips any missing table or column, so it is safe to re-apply:
+
+| Table | Index | Purpose |
+|-------|-------|---------|
+| `orders` | `(status, created_at)`, `(customer_id, created_at)` | order queue + customer order history |
+| `deliveries` | `(status, scheduled_at)`, `(status, delivered_at)`, `(order_id, status)` | dispatch queue + payment settlement lookups |
+| `delivery_assignments` | `(driver_id, status)`, `(delivery_id, status)` | driver load checks + active-assignment lookups |
+| `delivery_status_history` | `(delivery_id, created_at)` | delivery timelines |
+| `drivers` | `(status, availability)`, `(status, availability, vehicle_type)` | fleet filtering by type/capacity |
+| `driver_locations` | `(driver_id, received_at)` | latest GPS fix per driver (online/offline) |
+| `payments` | `(status, paid_at)`, `(payment_method, status)`, `(delivery_id, status)` | payment reports + per-delivery payment |
+| `customers` | `(phone)`, `(status, created_at)`, `(customer_type, status)` | guest lookup + customer lists |
+| `notifications` | `(user_id, read_at, created_at)` | unread notification counts |
+| `audit_logs` | `(created_at)`, `(entity_type, entity_id)` | audit queries |
+
+Redundant indexes are skipped where a UNIQUE/PRIMARY/FK index already covers the same leftmost prefix (e.g. `payments.payway_tran_id`, `user_sessions.token_hash`, `driver_locations (driver_id, recorded_at)`).
+
+### Schema caching
+Yii2 DB schema caching is enabled in `common/config/main-local.php`:
+
+```php
+'db' => [
+    'enableSchemaCache' => true,
+    'schemaCacheDuration' => 3600,
+    'schemaCache' => 'cache',
+    // ...
+],
+```
+
+This stops ActiveRecord from running `SHOW FULL COLUMNS` on every page load. After applying any future migration that changes a table schema, clear the schema cache:
+
+```sh
+php yii cache/flush-schema
+```
+
+### N+1 query fixes
+- `backend/controllers/DispatchController::actionIndex()`: the per-row delivery/order/address/payment/item fetch loop was replaced with 5 batched queries (orders, addresses ×2, payments, items) served from in-memory lookup arrays.
+- `backend/controllers/TrackingController::actionIndex()`: the per-delivery N+1 on orders, order_addresses, delivery_assignments, drivers, driver_vehicles, vehicles was replaced with batched queries keyed by delivery_id / order_id / driver_id.
 
 ---
 
@@ -138,7 +206,7 @@ Devlivery_System/
 ├── console/                # Yii console application (migrations, RBAC seed)
 │   ├── config/
 │   ├── controllers/        # RbacController (`php yii rbac/init`)
-│   ├── migrations/         # 10 migrations: users, zones, orders, deliveries, GPS, payments, ...
+│   ├── migrations/         # 11 migrations: users, zones, orders, deliveries, GPS, payments, ...
 │   └── runtime/            # (gitignored)
 │
 ├── storage/                # File uploads outside web root (gitignored contents)

@@ -13,6 +13,9 @@ return [
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
+        // Common app root (shared by all tiers): used by KampuUiAsset to serve
+        // one physical copy of shared CSS/JS from common/web.
+        '@common' => dirname(__DIR__, 1),
         // Uploads (delivery proofs, signatures, documents) live outside every
         // web root; tiers reference files by their relative path.
         '@storage' => dirname(dirname(__DIR__)) . '/storage',

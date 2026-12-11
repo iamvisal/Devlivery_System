@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 use backend\assets\AppAsset;
 use common\models\Order;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\StatusBadgeWidget;
 use yii\bootstrap5\Html;
 use yii\grid\GridView;
 
@@ -33,8 +35,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'format' => 'html',
                     'value' => function (Order $model) {
                         $map = Order::STATUS_MAP;
-                        $classes = [10 => 'bg-secondary', 20 => 'bg-info', 30 => 'bg-info', 40 => 'bg-primary', 50 => 'bg-warning text-dark', 60 => 'bg-success', 70 => 'bg-danger', 80 => 'bg-warning text-dark', 90 => 'bg-danger'];
-                        $class = $classes[$model->status] ?? 'bg-secondary';
+                        $class = StatusBadgeWidget::orderStatusClass((int) $model->status);
                         return Html::tag('span', $map[$model->status] ?? $model->status, ['class' => 'badge ' . $class]);
                     },
                 ],
@@ -43,7 +44,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     'attribute' => 'total_amount',
                     'format' => 'html',
                     'value' => function (Order $model) {
-                        return $model->currency . ' ' . number_format((float)$model->total_amount, 2);
+                        if (($model->currency ?? 'USD') === 'USD') {
+                            return MoneyDisplayWidget::widget(['amount' => (float) $model->total_amount, 'compact' => true]);
+                        }
+                        return $model->currency . ' ' . number_format((float) $model->total_amount, 2);
                     },
                 ],
                 'created_at:datetime',

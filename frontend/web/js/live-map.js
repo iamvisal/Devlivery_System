@@ -215,21 +215,26 @@
                     done = true;
                     clearTimeout(timer);
                     if (!data || !data.routes || data.routes.length === 0) {
-                        resolve(liveMap._fallback(containerId, waypoints));
+                        var reason = (data && data.code) ? data.code : 'no routes returned';
+                        console.warn('liveMap: OSRM returned no route — ' + reason, data);
+                        resolve(liveMap._fallback(containerId, waypoints, 'OSRM: ' + reason));
                         return;
                     }
                     var route = data.routes[0];
                     var distM = route.distance || 0;
                     var durS = route.duration || 0;
-                    var coords = [];
-                    if (route.geometry && route.geometry.coordinates) {
-                        route.geometry.coordinates.forEach(function (c) {
-                            coords.push([c[1], c[0]]); // lng,lat -> lat,lng
-                        });
-                    }
-                    if (coords.length < 2) coords = waypoints;
-                    var poly = L.polyline(coords, {
-                        color: '#0d6efd', weight: 4, opacity: 0.85, lineJoin: 'round',
+                    // Render the OSRM geometry via L.geoJSON so the line strictly
+                    // follows real roads (not a straight line between points).
+                    var geojson = {
+                        type: 'FeatureCollection',
+                        features: [{
+                            type: 'Feature',
+                            properties: {},
+                            geometry: route.geometry, // already GeoJSON LineString
+                        }],
+                    };
+                    var poly = L.geoJSON(geojson, {
+                        style: { color: '#0d6efd', weight: 5, opacity: 0.85, lineJoin: 'round' },
                     }).addTo(map);
                     liveMap.routes[containerId] = poly;
                     map.fitBounds(poly.getBounds(), { padding: [60, 60] });
@@ -243,13 +248,14 @@
                     if (done) return;
                     done = true;
                     clearTimeout(timer);
-                    console.warn('liveMap: OSRM unreachable, using dashed fallback', e);
-                    resolve(liveMap._fallback(containerId, waypoints));
+                    var reason = e && e.message ? e.message : String(e);
+                    console.warn('liveMap: OSRM request failed — ' + reason + ', using dashed fallback');
+                    resolve(liveMap._fallback(containerId, waypoints, 'OSRM request failed: ' + reason));
                 });
         });
     };
 
-    liveMap._fallback = function (containerId, waypoints) {
+    liveMap._fallback = function (containerId, waypoints, reason) {
         var map = liveMap.maps[containerId];
         var poly = L.polyline(waypoints, {
             color: '#6c757d', weight: 3, opacity: 0.6, dashArray: '8, 8',
@@ -258,9 +264,59 @@
         if (waypoints.length) {
             map.fitBounds(poly.getBounds(), { padding: [60, 60] });
         }
+        if (reason) {
+            console.warn('liveMap: straight-line fallback drawn — ' + reason);
+        }
         return { distanceKm: '—', etaMin: '—', fallback: true };
     };
 
+    // ------------------------------------------------------------------
+    // 3b. OSRM map-matching for GPS trails (road-snapped trail)
+    // ------------------------------------------------------------------
+    liveMap.matchTrail = async function (containerId, driverId, points) {
+        var map = liveMap.maps[containerId];
+        if (!map) return null;
+        if (!points || points.length < 2) return null;
+
+        var key = 'trail_' + driverId;
+        if (liveMap.trails[key]) {
+            try { map.removeLayer(liveMap.trails[key]); } catch (e) {}
+        }
+
+        // OSRM match expects lng,lat pairs separated by ;
+        var coordStr = points.map(function (p) { return p[1] + ',' + p[0]; }).join(';');
+        var url = 'https://router.project-osrm.org/match/v1/driving/' +
+            encodeURIComponent(coordStr) + '?overview=full&geometries=geojson';
+
+        try {
+            var r = await fetch(url, { mode: 'cors', cache: 'no-cache' });
+            if (!r.ok) throw new Error('OSRM match HTTP ' + r.status);
+            var data = await r.json();
+            if (!data || !data.matchings || data.matchings.length === 0) {
+                throw new Error('OSRM match returned no matchings');
+            }
+            var geom = data.matchings[0].geometry;
+            var coords = [];
+            if (geom && geom.coordinates) {
+                geom.coordinates.forEach(function (c) {
+                    coords.push([c[1], c[0]]); // lng,lat -> lat,lng
+                });
+            }
+            if (coords.length < 2) coords = points;
+            var poly = L.polyline(coords, { color: '#0d6efd', weight: 3, opacity: 0.6 }).addTo(map);
+            liveMap.trails[key] = poly;
+            return poly;
+        } catch (e) {
+            var reason = e && e.message ? e.message : String(e);
+            console.warn('liveMap: OSRM match failed for driver ' + driverId + ' — ' + reason + ', drawing straight trail');
+            // Straight-line fallback for the trail.
+            var poly = L.polyline(points, { color: '#6c757d', weight: 3, opacity: 0.4, dashArray: '6, 6' }).addTo(map);
+            liveMap.trails[key] = poly;
+            return poly;
+        }
+    };
+
+    // ------------------------------------------------------------------
     liveMap.clearRoute = function (containerId) {
         if (liveMap.routes[containerId]) {
             try { liveMap.maps[containerId].removeLayer(liveMap.routes[containerId]); } catch (e) {}

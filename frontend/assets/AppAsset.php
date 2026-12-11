@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\assets;
 
+use common\assets\KampuUiAsset;
 use yii\bootstrap5\BootstrapAsset;
 use yii\bootstrap5\BootstrapPluginAsset;
 use yii\web\AssetBundle;
@@ -25,5 +26,6 @@ class AppAsset extends AssetBundle
     public $depends = [
         BootstrapAsset::class,
         BootstrapPluginAsset::class,
+        \common\assets\KampuUiAsset::class,
     ];
 }

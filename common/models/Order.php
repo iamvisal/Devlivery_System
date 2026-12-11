@@ -25,6 +25,16 @@ class Order extends ActiveRecord
     const STATUS_FAILED = 90;
     const STATUS_MAP = [10 => "Pending", 20 => "Confirmed", 30 => "Preparing", 40 => "Ready", 50 => "Out for delivery", 60 => "Delivered", 70 => "Cancelled", 80 => "Returned", 90 => "Failed"];
 
+    // Payment responsibility: who pays the delivery fee.
+    //   'sender'    = sender pays upfront (default)
+    //   'recipient' = recipient pays on delivery (COD)
+    const PAYMENT_RESPONSIBILITY_SENDER = 'sender';
+    const PAYMENT_RESPONSIBILITY_RECIPIENT = 'recipient';
+    const PAYMENT_RESPONSIBILITY_MAP = [
+        self::PAYMENT_RESPONSIBILITY_SENDER => 'Sender',
+        self::PAYMENT_RESPONSIBILITY_RECIPIENT => 'Recipient',
+    ];
+
     /** @inheritdoc */
     public static function tableName(): string
     {
@@ -61,6 +71,10 @@ class Order extends ActiveRecord
             ['currency', 'trim'],
             ['currency', 'string', 'max' => 3],
             ['currency', 'in', 'range' => ['USD','KHR']],
+            // Who pays the delivery fee: 'sender' (default) or 'recipient' (COD).
+            ['payment_responsibility', 'trim'],
+            ['payment_responsibility', 'string', 'max' => 20],
+            ['payment_responsibility', 'in', 'range' => [self::PAYMENT_RESPONSIBILITY_SENDER, self::PAYMENT_RESPONSIBILITY_RECIPIENT]],
             // created_by is nullable for guest bookings (no linked user).
             ['created_by', 'integer'],
             ['created_at', 'safe'],
@@ -84,6 +98,7 @@ class Order extends ActiveRecord
             'discount_amount' => 'Discount Amount',
             'total_amount' => 'Total Amount',
             'currency' => 'Currency',
+            'payment_responsibility' => 'Payment Responsibility',
             'created_by' => 'Created By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At'

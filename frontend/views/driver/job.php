@@ -14,6 +14,9 @@ use common\models\Delivery;
 use common\models\DeliveryAttempt;
 use common\models\OrderAddress;
 use common\models\OrderItem;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\StatusBadgeWidget;
+use common\widgets\TrackingTimelineWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -52,7 +55,7 @@ $dropoff = OrderAddress::find()->where(['order_id' => $delivery->order_id, 'addr
     <a class="small text-decoration-none" href="<?= Url::toRoute('driver/dashboard') ?>">&larr; My jobs</a>
     <div class="d-flex align-items-center gap-2 mt-1 mb-3">
         <h1 class="h4 fw-bold mb-0 flex-grow-1"><?= Html::encode($delivery->delivery_code) ?></h1>
-        <span class="badge bg-<?= $status === Delivery::STATUS_DELIVERED ? 'success' : 'primary' ?> fs-6"><?= Html::encode(Delivery::STATUS_MAP[$status] ?? Yii::t('app', 'Unknown')) ?></span>
+        <?= StatusBadgeWidget::widget(['status' => $status]) ?>
     </div>
 
     <!-- Next action buttons -->
@@ -141,7 +144,15 @@ $dropoff = OrderAddress::find()->where(['order_id' => $delivery->order_id, 'addr
         <div class="card-body p-3 small">
             <div class="row">
                 <div class="col-6"><?= Yii::t('app', 'Order') ?>: <strong><?= Html::encode($delivery->order?->order_number ?? '') ?></strong></div>
-                <div class="col-6"><?= Yii::t('app', 'Fee') ?>: <strong><?= number_format((float) $delivery->fee, 2) ?> <?= Html::encode($delivery->currency ?? 'USD') ?></strong></div>
+                <div class="col-6"><?= Yii::t('app', 'Fee') ?>:
+                    <strong>
+                        <?php if (($delivery->currency ?? 'USD') === 'USD'): ?>
+                            <?= MoneyDisplayWidget::widget(['amount' => (float) $delivery->fee]) ?>
+                        <?php else: ?>
+                            <?= number_format((float) $delivery->fee, 0) ?> <?= Html::encode($delivery->currency) ?>
+                        <?php endif; ?>
+                    </strong>
+                </div>
             </div>
             <?php foreach ($items as $item): ?>
                 <div class="d-flex justify-content-between border-top py-2 mt-1">
@@ -196,16 +207,31 @@ $dropoff = OrderAddress::find()->where(['order_id' => $delivery->order_id, 'addr
         </div>
     <?php endif; ?>
 
-    <!-- Status history -->
+    <!-- Status history (shared timeline widget) -->
     <div class="job-card">
         <div class="card-header p-3 fw-bold"><?= Yii::t('app', 'Status history') ?></div>
         <div class="card-body p-3">
-            <?php foreach ($history as $h): ?>
-                <div class="d-flex justify-content-between small border-bottom py-2">
-                    <span><?= Html::encode(Delivery::STATUS_MAP[(int) $h->new_status] ?? Yii::t('app', 'Unknown')) ?></span>
-                    <span class="text-muted"><?= Yii::$app->formatter->asDatetime($h->changed_at) ?></span>
-                </div>
-            <?php endforeach; ?>
+            <?php
+            $tlSteps = [];
+            foreach ($history as $h) {
+                $tlSteps[] = [
+                    'label' => Delivery::STATUS_MAP[(int) $h->new_status] ?? Yii::t('app', 'Unknown'),
+                    'at' => $h->changed_at,
+                    'status' => (int) $h->new_status,
+                ];
+            }
+            if ($history === [] || (int) end($history)->new_status !== (int) $delivery->status) {
+                $tlSteps[] = [
+                    'label' => Delivery::STATUS_MAP[(int) $delivery->status] ?? Yii::t('app', 'Unknown'),
+                    'at' => $delivery->updated_at ?? $delivery->created_at,
+                    'status' => (int) $delivery->status,
+                ];
+            }
+            ?>
+            <?= TrackingTimelineWidget::widget([
+                'steps' => $tlSteps,
+                'title' => Yii::t('app', 'Status timeline'),
+            ]) ?>
         </div>
     </div>
 </div>

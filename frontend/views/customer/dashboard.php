@@ -8,7 +8,9 @@ declare(strict_types=1);
 /** @var bool $isGuest */
 
 use common\models\Order;
-use common\models\Delivery;
+use common\widgets\EmptyStateWidget;
+use common\widgets\MoneyDisplayWidget;
+use common\widgets\StatusBadgeWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -43,9 +45,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
                     <div class="font-mono-tabular fw-bold small"><?= Html::encode($guestOrder->order_number) ?></div>
                     <div class="small text-muted"><?= Html::encode($guestOrder->tracking_number) ?></div>
-                    <div class="badge text-bg-<?= in_array((int) ($guestOrder->delivery?->status ?? 0), [Delivery::STATUS_DELIVERED], true) ? 'success' : 'primary' ?>">
+                    <div class="badge <?= StatusBadgeWidget::orderStatusClass((int) $guestOrder->status) ?>">
                         <?= Html::encode(Order::STATUS_MAP[(int) $guestOrder->status] ?? '?') ?>
-                    </badge>
+                    </div>
                 </div>
             </div>
         <?php endif; ?>
@@ -56,10 +58,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="font-mono-tabular fw-bold small mb-1"><?= Html::encode($order->order_number) ?></div>
                     <div class="small text-muted mb-2"><?= Html::encode($order->tracking_number) ?></div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                        <span class="badge text-bg-<?= in_array((int) ($order->delivery?->status ?? 0), [Delivery::STATUS_DELIVERED], true) ? 'success' : 'primary' ?>">
+                        <span class="badge <?= StatusBadgeWidget::orderStatusClass((int) $order->status) ?>">
                             <?= Html::encode(Order::STATUS_MAP[(int) $order->status] ?? '?') ?>
                         </span>
-                        <span class="text-dark fw-medium"><?= Yii::$app->formatter->asCurrency((float) $order->total_amount, $order->currency) ?></span>
+                        <span class="text-dark fw-medium font-mono-tabular">
+                            <?php if (($order->currency ?? 'USD') === 'USD'): ?>
+                                <?= MoneyDisplayWidget::widget(['amount' => (float) $order->total_amount]) ?>
+                            <?php else: ?>
+                                <?= Yii::$app->formatter->asCurrency((float) $order->total_amount, $order->currency) ?>
+                            <?php endif; ?>
+                        </span>
                     </div>
                     <div class="mt-auto">
                         <a class="btn btn-outline-primary btn-sm w-100" href="<?= Url::to(['/customer/view', 'id' => $order->id]) ?>">
@@ -71,9 +79,12 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php endforeach; ?>
 
         <?php if ($orders === [] && $guestOrder === null): ?>
-            <div class="col-12 text-center text-muted py-4">
-                <i class="bi bi-inbox fs-1 mb-2 opacity-25"></i>
-                <p class="mb-0"><?= Yii::t('app', 'No orders yet.') ?></p>
+            <div class="col-12">
+                <?= EmptyStateWidget::widget([
+                    'icon' => 'bi-inbox',
+                    'message' => Yii::t('app', 'No orders yet.'),
+                    'hint' => $isGuest ? Yii::t('app', 'Log in to see all of your past orders.') : null,
+                ]) ?>
             </div>
         <?php endif; ?>
     </div>

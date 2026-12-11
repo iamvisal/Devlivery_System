@@ -112,6 +112,7 @@ class OrderController extends Controller
                 $model->delivery_fee = (float) ($post['Order']['delivery_fee'] ?? 0);
                 $model->discount_amount = (float) ($post['Order']['discount_amount'] ?? 0);
                 $model->total_amount = (float) ($post['Order']['total_amount'] ?? 0);
+                $model->payment_responsibility = $post['Order']['payment_responsibility'] ?? Order::PAYMENT_RESPONSIBILITY_SENDER;
                 $model->notes = $post['Order']['notes'] ?? null;
                 $model->order_number = $this->generateOrderNumber();
                 $model->tracking_number = $this->generateTrackingNumber();

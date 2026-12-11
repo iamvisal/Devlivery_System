@@ -26,12 +26,19 @@ use yii\web\UnauthorizedHttpException;
  *        Server-side HMAC-SHA512 purchase hash for the PayWay Checkout 2.0
  *        modal (checkout2-0.js). The `PayWayApiKey` never leaves the server.
  *        Body: {delivery_id, amount, currency, order_reference}
+ *   POST /api/v1/payway/initiate
+ *        Create a pending ABA PayWay Link / Bakong KHQR payment for a delivery
+ *        and return the KHQR string, ABA Mobile deeplink and expiry.
+ *        Body: {delivery_id, amount, currency, method}
+ *   GET  /api/v1/payway/status?tran_id=...  or  POST /api/v1/payway/status
+ *        Poll payment status (idempotent). Returns isPaid + settlement result.
  *   POST /api/v1/payway/callback   webhook pushback from ABA PayWay
  *   GET  /api/v1/payway/callback   webhook verification (GET challenge)
  *   POST /api/v1/payway/verify     multi-layer verification for one payment
  *   POST /api/v1/payway/refund     RSA-encrypted merchant_auth refund
  *
  * All mutating actions require a bearer token (authenticated staff/driver).
+ * Status polling is open so the checkout frontend can poll without a token.
  */
 class PaywayController extends Controller
 {
@@ -55,6 +62,8 @@ class PaywayController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => [
                     'prepare-checkout' => ['post'],
+                    'initiate' => ['post'],
+                    'status' => ['get', 'post'],
                     'callback' => ['post', 'get'],
                     'verify' => ['post'],
                     'refund' => ['post'],
@@ -115,6 +124,126 @@ class PaywayController extends Controller
             'orderReference' => $orderReference,
             'deliveryId' => $deliveryId,
             'paymentLink' => Yii::createObject(PayWayGatewayService::class)->paymentLink(),
+        ];
+    }
+
+    /**
+     * Create a pending ABA PayWay Link / Bakong KHQR payment for a delivery.
+     *
+     * Returns the KHQR string, ABA Mobile deeplink, expiry and amount so the
+     * frontend can render the scannable QR and start the 15-minute countdown.
+     *
+     * @return array ['ok'=>bool, 'payment_id'=>int, 'khqr_string'=>string|null,
+     *   'khqr_md5'=>string|null, 'aba_deeplink'=>string|null,
+     *   'qr_expires_at'=>string|null, 'amount'=>float, 'method'=>string]
+     * @throws UnauthorizedHttpException when no bearer token
+     * @throws BadRequestHttpException when the body is invalid
+     * @throws NotFoundHttpException when delivery not found
+     */
+    public function actionInitiate(): array
+    {
+        $this->requireDriver();
+
+        $body = Yii::$app->request->getBodyParams();
+        $deliveryId = (int) ($body['delivery_id'] ?? 0);
+        $amount = (float) ($body['amount'] ?? 0);
+        $currency = (string) ($body['currency'] ?? PaymentService::CURRENCY_USD);
+        $method = (string) ($body['method'] ?? PaymentService::METHOD_PAYWAY_LINK);
+
+        if ($deliveryId <= 0) {
+            throw new BadRequestHttpException('delivery_id is required.');
+        }
+        $delivery = Delivery::findOne($deliveryId);
+        if ($delivery === null) {
+            throw new NotFoundHttpException('Delivery not found.');
+        }
+        if ($amount <= 0) {
+            throw new BadRequestHttpException('amount must be greater than 0.');
+        }
+        if ($currency !== PaymentService::CURRENCY_USD) {
+            throw new BadRequestHttpException('PayWay Link requires USD.');
+        }
+        if (!in_array($method, [PaymentService::METHOD_PAYWAY_LINK, PaymentService::METHOD_BAKONG_KHQR], true)) {
+            throw new BadRequestHttpException('Invalid payment method: ' . $method);
+        }
+
+        // A paid payment already exists — return it instead of duplicating.
+        $existing = $delivery->payment;
+        if ($existing !== null && $existing->status === Payment::STATUS_PAID) {
+            return [
+                'ok' => true,
+                'payment_id' => (int) $existing->id,
+                'khqr_string' => $existing->khqr_string,
+                'khqr_md5' => $existing->khqr_md5,
+                'aba_deeplink' => $existing->aba_deeplink,
+                'qr_expires_at' => $existing->qr_expires_at,
+                'amount' => (float) $existing->amount,
+                'method' => $existing->payment_method,
+                'already_paid' => true,
+            ];
+        }
+
+        $payment = $this->paymentService->createPayment(
+            $delivery,
+            $method,
+            $amount,
+            $currency,
+            Yii::$app->user->getId(false) ?? 0
+        );
+
+        return [
+            'ok' => true,
+            'payment_id' => (int) $payment->id,
+            'khqr_string' => $payment->khqr_string,
+            'khqr_md5' => $payment->khqr_md5,
+            'aba_deeplink' => $payment->aba_deeplink,
+            'qr_expires_at' => $payment->qr_expires_at,
+            'amount' => (float) $payment->amount,
+            'method' => $payment->payment_method,
+            'already_paid' => false,
+        ];
+    }
+
+    /**
+     * Poll payment status (idempotent).
+     *
+     * Accepts `tran_id` (PayWay transaction id) or `payment_id`. Runs
+     * multi-layer verification and returns whether the payment is paid, plus
+     * the settled delivery status.
+     *
+     * @return array ['ok'=>bool, 'payment_id'=>int|null, 'isPaid'=>bool,
+     *   'verified'=>bool, 'status'=>int, 'method'=>string, 'layers'=>array]
+     * @throws NotFoundHttpException when neither tran_id nor payment_id matches
+     */
+    public function actionStatus(): array
+    {
+        $request = Yii::$app->request;
+        $tranId = (string) ($request->get('tran_id') ?? $request->post('tran_id') ?? '');
+        $paymentId = (int) ($request->get('payment_id') ?? $request->post('payment_id') ?? 0);
+
+        $payment = null;
+        if ($tranId !== '') {
+            $payment = Payment::find()->where(['payway_tran_id' => $tranId])->one();
+        }
+        if ($payment === null && $paymentId > 0) {
+            $payment = Payment::findOne($paymentId);
+        }
+        if ($payment === null) {
+            throw new NotFoundHttpException('Payment not found.');
+        }
+
+        $result = $this->paymentService->verifyPayment($payment);
+
+        return [
+            'ok' => true,
+            'payment_id' => (int) $payment->id,
+            'delivery_id' => (int) $payment->delivery_id,
+            'tran_id' => (string) ($payment->payway_tran_id ?? ''),
+            'isPaid' => $result['paid'],
+            'verified' => $result['verified'],
+            'status' => $payment->status,
+            'method' => $payment->payment_method,
+            'layers' => $result['layers'],
         ];
     }
 

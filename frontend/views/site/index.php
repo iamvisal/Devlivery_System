@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 use common\models\DeliveryZone;
 use common\models\PricingRule;
+use common\widgets\MoneyDisplayWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -125,12 +126,22 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                     </h2>
                     <div class="row g-3 mb-4">
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_sender_name"><?= Yii::t('app', 'Sender name') ?></label>
-                            <input type="text" class="form-control" id="senderName" name="sender_name" placeholder="e.g. Dara Sok" required value="Sreyneath Chan">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'sender_name', 'value' => 'Sreyneath Chan',
+                                'type' => 'text', 'label' => Yii::t('app', 'Sender name'),
+                                'icon' => 'bi-person', 'placeholder' => Yii::t('app', 'e.g. Dara Sok'),
+                                'required' => true,
+                                'options' => ['id' => 'senderName'],
+                            ]) ?>
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_sender_phone"><?= Yii::t('app', 'Sender phone') ?></label>
-                            <input type="tel" class="form-control font-mono" id="senderPhone" name="sender_phone" placeholder="012 345 678" required value="012 884 920">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'sender_phone', 'value' => '012 884 920',
+                                'type' => 'tel', 'label' => Yii::t('app', 'Sender phone'),
+                                'icon' => 'bi-telephone', 'placeholder' => Yii::t('app', '012 345 678'),
+                                'required' => true,
+                                'options' => ['id' => 'senderPhone', 'class' => 'form-control font-mono'],
+                            ]) ?>
                         </div>
                         <div class="col-sm-5">
                             <label class="form-label small fw-semibold" data-i18n="lbl_pickup_khan"><?= Yii::t('app', 'Pickup Khan') ?></label>
@@ -143,8 +154,13 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                             </select>
                         </div>
                         <div class="col-sm-7">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_pickup_street"><?= Yii::t('app', 'Street & building') ?></label>
-                            <input type="text" class="form-control" id="pickupStreet" name="pickup_street" placeholder="St. 278, House #12" required value="St. 302 #18">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'pickup_street', 'value' => 'St. 302 #18',
+                                'type' => 'text', 'label' => Yii::t('app', 'Street & building'),
+                                'icon' => 'bi-geo-alt', 'placeholder' => Yii::t('app', 'St. 278, House #12'),
+                                'required' => true,
+                                'options' => ['id' => 'pickupStreet'],
+                            ]) ?>
                         </div>
                     </div>
 
@@ -155,12 +171,22 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                     </h2>
                     <div class="row g-3 mb-4">
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_recipient_name"><?= Yii::t('app', 'Recipient name') ?></label>
-                            <input type="text" class="form-control" id="recipientName" name="recipient_name" placeholder="e.g. Bopha Lim" required value="Bopha Lim">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'recipient_name', 'value' => 'Bopha Lim',
+                                'type' => 'text', 'label' => Yii::t('app', 'Recipient name'),
+                                'icon' => 'bi-person', 'placeholder' => Yii::t('app', 'e.g. Bopha Lim'),
+                                'required' => true,
+                                'options' => ['id' => 'recipientName'],
+                            ]) ?>
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_recipient_phone"><?= Yii::t('app', 'Recipient phone') ?></label>
-                            <input type="tel" class="form-control font-mono" id="recipientPhone" name="recipient_phone" placeholder="098 765 432" required value="098 441 209">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'recipient_phone', 'value' => '098 441 209',
+                                'type' => 'tel', 'label' => Yii::t('app', 'Recipient phone'),
+                                'icon' => 'bi-telephone', 'placeholder' => Yii::t('app', '098 765 432'),
+                                'required' => true,
+                                'options' => ['id' => 'recipientPhone', 'class' => 'form-control font-mono'],
+                            ]) ?>
                         </div>
                         <div class="col-sm-5">
                             <label class="form-label small fw-semibold" data-i18n="lbl_dropoff_khan"><?= Yii::t('app', 'Drop-off Khan') ?></label>
@@ -173,8 +199,13 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                             </select>
                         </div>
                         <div class="col-sm-7">
-                            <label class="form-label small fw-semibold" data-i18n="lbl_dropoff_street"><?= Yii::t('app', 'Street & landmark') ?></label>
-                            <input type="text" class="form-control" id="dropoffStreet" name="dropoff_street" placeholder="St. 315, Near TK Avenue" required value="St. 315 #45">
+                            <?= \common\widgets\FormInputWidget::widget([
+                                'name' => 'dropoff_street', 'value' => 'St. 315 #45',
+                                'type' => 'text', 'label' => Yii::t('app', 'Street & landmark'),
+                                'icon' => 'bi-geo-alt', 'placeholder' => Yii::t('app', 'St. 315, Near TK Avenue'),
+                                'required' => true,
+                                'options' => ['id' => 'dropoffStreet'],
+                            ]) ?>
                         </div>
                     </div>
 
@@ -237,11 +268,12 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
                     <!-- COD Amount Input -->
                     <div id="codAmountWrap" class="mb-3 d-none">
-                        <label class="form-label small fw-semibold" data-i18n="lbl_cod_amount"><?= Yii::t('app', 'COD amount to collect from recipient (USD)') ?></label>
-                        <div class="input-group">
-                            <span class="input-group-text font-mono">$</span>
-                            <input type="number" step="0.50" min="0" class="form-control font-mono" id="codAmountInput" name="cod_amount" value="25.00">
-                        </div>
+                        <?= \common\widgets\FormInputWidget::widget([
+                            'name' => 'cod_amount', 'value' => '25.00',
+                            'type' => 'number', 'label' => Yii::t('app', 'COD amount to collect from recipient (USD)'),
+                            'suffix' => 'USD',
+                            'options' => ['id' => 'codAmountInput', 'step' => '0.50', 'min' => '0', 'class' => 'form-control font-mono'],
+                        ]) ?>
                     </div>
 
                     <!-- Live Fee Calculator Bar & Submit -->
@@ -250,8 +282,10 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                         <div>
                             <div class="small text-muted" data-i18n="lbl_est_fee"><?= Yii::t('app', 'Estimated delivery fee') ?></div>
                             <div class="d-flex align-items-baseline gap-2">
-                                <span class="fs-4 fw-bold font-mono" id="liveFeeDisplay">$2.25</span>
-                                <span class="small text-muted font-mono" id="liveFeeSub">(9,225 ៛)</span>
+                                <?= MoneyDisplayWidget::widget([
+                                    'amount' => 2.25,
+                                    'htmlOptions' => ['id' => 'liveFeeDisplay', 'class' => 'fs-4 fw-bold'],
+                                ]) ?>
                             </div>
                         </div>
                         <button type="submit" class="btn kd-btn-teal px-4 py-2" data-i18n="btn_book_delivery">
@@ -293,57 +327,12 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
     </div>
 </section>
 
-<!-- Bakong KHQR / ABA PayWay Payment Modal -->
-<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
-        <div class="modal-content border-0 rounded-4 overflow-hidden shadow">
-            <div class="p-3 text-white d-flex align-items-center justify-content-between" id="payModalHeader" style="background: var(--kd-red);">
-                <div class="fw-bold d-flex align-items-center gap-2">
-                    <i class="bi bi-qr-code"></i>
-                    <span id="payModalTitle" data-i18n="pay_bakong_khqr"><?= Yii::t('app', 'Bakong KHQR Payment') ?></span>
-                </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
-            </div>
-            <div class="modal-body text-center p-4">
-                <div class="small text-muted mb-1">KampuDelivery Co., Ltd.</div>
-                <div class="fs-3 fw-bold font-mono mb-3" id="payModalAmount">$2.25</div>
-                <div class="d-inline-block p-3 border rounded-3 bg-white mb-3">
-                    <svg width="160" height="160" viewBox="0 0 160 160" aria-label="KHQR Code">
-                        <rect width="160" height="160" fill="#FFFFFF"/>
-                        <g fill="#0F172A">
-                            <rect x="10" y="10" width="38" height="38" rx="4"/>
-                            <rect x="16" y="16" width="26" height="26" fill="#FFFFFF"/>
-                            <rect x="22" y="22" width="14" height="14"/>
-                            <rect x="112" y="10" width="38" height="38" rx="4"/>
-                            <rect x="118" y="16" width="26" height="26" fill="#FFFFFF"/>
-                            <rect x="124" y="22" width="14" height="14"/>
-                            <rect x="10" y="112" width="38" height="38" rx="4"/>
-                            <rect x="16" y="118" width="26" height="26" fill="#FFFFFF"/>
-                            <rect x="22" y="124" width="14" height="14"/>
-                            <rect x="58" y="12" width="10" height="10"/><rect x="76" y="12" width="10" height="10"/><rect x="94" y="22" width="10" height="10"/>
-                            <rect x="58" y="34" width="10" height="10"/><rect x="84" y="34" width="10" height="10"/>
-                            <rect x="12" y="58" width="10" height="10"/><rect x="34" y="68" width="10" height="10"/><rect x="58" y="58" width="10" height="10"/>
-                            <rect x="112" y="58" width="10" height="10"/><rect x="136" y="68" width="10" height="10"/>
-                            <rect x="12" y="88" width="10" height="10"/><rect x="34" y="88" width="10" height="10"/><rect x="112" y="88" width="10" height="10"/>
-                            <rect x="136" y="96" width="10" height="10"/><rect x="58" y="114" width="10" height="10"/><rect x="84" y="114" width="10" height="10"/>
-                            <rect x="112" y="114" width="14" height="14"/><rect x="134" y="134" width="14" height="14"/><rect x="68" y="136" width="14" height="14"/>
-                        </g>
-                        <circle cx="80" cy="80" r="16" fill="#DC2626"/>
-                        <text x="80" y="85" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Plus Jakarta Sans">$</text>
-                    </svg>
-                </div>
-                <div class="small text-muted mb-3">
-                    <?= Yii::t('app', 'Scan with ABA Mobile, Acleda, or any Bakong app.') ?>
-                    <br><span class="font-mono" id="payModalOrderCode">KMP-2026-XXXX</span>
-                </div>
-                <button type="button" class="btn kd-btn-teal w-100 py-2" onclick="kampu.confirmDigitalPayment()">
-                    <i class="bi bi-check-circle me-1"></i>
-                    <span data-i18n="btn_simulate_paid"><?= Yii::t('app', 'Simulate Payment Paid') ?></span>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- Bakong KHQR / ABA PayWay Payment Modal (shared PaywayModalWidget) -->
+<?= \common\widgets\PaywayModalWidget::widget([
+    'amountUsd' => '$2.25',
+    'orderCode' => 'KMP-2026-XXXX',
+    'confirmLabel' => Yii::t('app', 'Simulate Payment Paid'),
+]) ?>
 
 <!-- Toast Container -->
 <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1090;"></div>
@@ -477,8 +466,13 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
     kampu.updateFeeEstimate = function () {
         const fee = kampu.calculateFeeUsd();
-        document.getElementById('liveFeeDisplay').textContent = formatMoney(fee);
-        document.getElementById('liveFeeSub').textContent = formatAltMoney(fee);
+        const root = document.getElementById('liveFeeDisplay');
+        const usdText = '$' + Number(fee).toFixed(2);
+        const khrText = Math.round(fee * KHR_RATE).toLocaleString('en-US') + ' ៛';
+        root.dataset.usd = usdText;
+        root.dataset.khr = khrText;
+        root.querySelector('.kd-money-base').textContent = usdText;
+        root.querySelector('.kd-money-alt').textContent = khrText;
     };
 
     kampu.showToast = function (message, type = 'teal') {

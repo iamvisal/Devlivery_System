@@ -11,9 +11,12 @@ use common\models\DeliveryProof;
 use common\models\DeliveryReturn;
 use common\models\DeliveryStatusHistory;
 use common\models\Driver;
+use common\models\Order;
 use common\models\OrderItem;
+use common\models\Payment;
 use common\services\DeliveryService;
 use common\services\TrackingService;
+use yii\db\Expression;
 use Yii;
 use yii\base\InvalidCallException;
 use yii\base\NotSupportedException;
@@ -67,6 +70,9 @@ class DriverController extends Controller
 
     /**
      * The driver's job board: active jobs + recently finished ones.
+     *
+     * Optimized: item count, order/customer and payment data are batched
+     * into a handful of queries instead of one query per delivery row (N+1).
      */
     public function actionDashboard()
     {
@@ -93,6 +99,47 @@ class DriverController extends Controller
             ->orderBy(['d.id' => SORT_ASC])
             ->all();
 
+        // --- Batch load order-level data (avoids N+1 in the view) ---
+        $orderIds = [];
+        foreach ($active as $d) {
+            $oid = (int) $d->order_id;
+            if ($oid > 0 && !in_array($oid, $orderIds, true)) {
+                $orderIds[] = $oid;
+            }
+        }
+
+        // Item count per order_id: one GROUP BY query instead of one COUNT per delivery.
+        $itemCounts = [];
+        if ($orderIds !== []) {
+            foreach (
+                OrderItem::find()
+                    ->select(['order_id', new Expression('COUNT(*) AS cnt')])
+                    ->groupBy('order_id')
+                    ->where(['in', 'order_id', $orderIds])
+                    ->asArray()
+                    ->all() as $row
+            ) {
+                $itemCounts[(int) $row['order_id']] = (int) $row['cnt'];
+            }
+        }
+
+        // Orders + customers batched (with eager loading on the customer relation).
+        $ordersById = [];
+        if ($orderIds !== []) {
+            foreach (Order::find()->where(['id' => $orderIds])->with('customer')->all() as $o) {
+                $ordersById[(int) $o->id] = $o;
+            }
+        }
+
+        // Payments per delivery_id: one query instead of one per delivery.
+        $deliveryIds = array_map(fn ($d) => (int) $d->id, $active);
+        $paymentsByDelivery = [];
+        if ($deliveryIds !== []) {
+            foreach (Payment::find()->where(['in', 'delivery_id', $deliveryIds])->indexBy('delivery_id')->all() as $p) {
+                $paymentsByDelivery[(int) $p->delivery_id] = $p;
+            }
+        }
+
         $recent = Delivery::find()
             ->alias('d')
             ->where(['in', 'd.status', Delivery::TERMINAL_STATUSES])
@@ -104,6 +151,9 @@ class DriverController extends Controller
             'driver' => $driver,
             'active' => $active,
             'recent' => $recent,
+            'itemCounts' => $itemCounts,
+            'ordersById' => $ordersById,
+            'paymentsByDelivery' => $paymentsByDelivery,
         ]);
     }
 

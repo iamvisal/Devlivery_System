@@ -31,6 +31,8 @@ $config = [
                 'customer/verify-otp' => 'customer-auth/verify-otp',
                 'customer/logout' => 'customer-auth/logout',
                 'customer/unlock' => 'customer-auth/unlock',
+                // Guest tracking verification (no auth: tracking + sender + recipient phone).
+                'track/guest-verify' => 'track/guest-verify',
                 // Customer dashboard/orders (CustomerController).
                 'customer' => 'customer/dashboard',
                 'customer/orders' => 'customer/orders',

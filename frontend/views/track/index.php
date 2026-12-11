@@ -14,10 +14,16 @@ declare(strict_types=1);
 /** @var string $wsUrl */
 /** @var bool $isGuestAuthorized   session holds a guest grant for this order */
 /** @var bool $isCustomerAuthorized logged-in customer owns this order */
+/** @var bool $isAuthorized        guest or customer is authorized for this order */
+/** @var string|null $guestError   guest verification error message */
 
 use common\models\Delivery;
+use common\models\Order;
 use common\models\OrderAddress;
 use common\models\OrderItem;
+use common\widgets\EmptyStateWidget;
+use common\widgets\StatusBadgeWidget;
+use common\widgets\TrackingTimelineWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -31,16 +37,6 @@ $fmt = static function (?string $utc): string {
     return $dt !== null
         ? $dt->setTimezone(new \DateTimeZone(Yii::$app->timeZone))->format('M j, Y H:i')
         : $utc;
-};
-
-$badgeColor = static function (?int $status): string {
-    return match (true) {
-        $status === Delivery::STATUS_DELIVERED => 'success',
-        in_array($status, [Delivery::STATUS_FAILED, Delivery::STATUS_CANCELLED], true) => 'danger',
-        in_array($status, [Delivery::STATUS_IN_TRANSIT, Delivery::STATUS_ARRIVED], true) => 'warning',
-        in_array($status, [Delivery::STATUS_ASSIGNED, Delivery::STATUS_ACCEPTED, Delivery::STATUS_GOING_TO_PICKUP, Delivery::STATUS_PICKED_UP], true) => 'primary',
-        default => 'secondary',
-    };
 };
 
 // Authorized view: guest (via token) or registered customer (order owner).
@@ -60,21 +56,86 @@ $showLiveDriver = false;
 ?>
 <div class="kd-panel p-4 mb-4">
     <div class="row align-items-center g-3">
-        <div class="col-lg-6">
+        <div class="col-lg-8">
             <h1 class="h4 fw-bold mb-1" data-i18n="cust_hero_title"><?= Yii::t('app', 'Track your Phnom Penh delivery') ?></h1>
             <p class="text-muted mb-0 small" data-i18n="cust_hero_sub"><?= Yii::t('app', 'Enter your waybill tracking number for real-time status updates and Proof of Delivery.') ?></p>
         </div>
-        <div class="col-lg-6">
-            <div class="input-group">
-                <span class="input-group-text bg-white"><i class="bi bi-upc-scan text-muted"></i></span>
-                <input type="text" id="customerTrackInput" class="form-control font-mono-tabular fw-semibold"
-                       value="<?= Html::encode($term) ?>" placeholder="e.g. TRK-8842K" required />
-                <button class="btn btn-primary px-4" type="button" onclick="kampuTrackParcel()">
-                    <span data-i18n="btn_track"><?= Yii::t('app', 'Track parcel') ?></span>
-                </button>
-            </div>
+        <div class="col-lg-4">
+            <?php if (Yii::$app->user->isGuest): ?>
+                <span class="badge text-bg-info small" data-i18n="track_guest_mode"><?= Yii::t('app', 'Guest mode') ?></span>
+            <?php else: ?>
+                <span class="badge text-bg-success small" data-i18n="track_logged_in"><?= Yii::t('app', 'Signed in') ?></span>
+            <?php endif; ?>
         </div>
     </div>
+
+    <?php if (Yii::$app->user->isGuest): ?>
+        <!-- Guest Tracking form: tracking number + sender + recipient phone. -->
+        <form id="guestTrackForm" class="row g-3 mt-3" novalidate>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold" data-i18n="lbl_tracking">
+                    <?= Yii::t('app', 'Tracking number') ?>
+                </label>
+                <input type="text" name="tracking_number" id="guestTrackInput"
+                       class="form-control font-mono-tabular fw-semibold"
+                       value="<?= Html::encode($term) ?>" placeholder="e.g. TRK-8842K" required />
+                <div class="invalid-feedback"><?= Yii::t('app', 'Enter your tracking number.') ?></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold" data-i18n="lbl_sender_phone">
+                    <?= Yii::t('app', 'Sender phone') ?>
+                </label>
+                <input type="tel" name="sender_phone" id="guestSenderPhone"
+                       class="form-control font-mono-tabular"
+                       placeholder="e.g. +855 10 123 456" required />
+                <div class="invalid-feedback"><?= Yii::t('app', 'Enter the sender phone on the order.') ?></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold" data-i18n="lbl_recipient_phone">
+                    <?= Yii::t('app', 'Recipient phone') ?>
+                </label>
+                <input type="tel" name="recipient_phone" id="guestRecipientPhone"
+                       class="form-control font-mono-tabular"
+                       placeholder="e.g. +855 10 987 654" required />
+                <div class="invalid-feedback"><?= Yii::t('app', 'Enter the recipient phone on the order.') ?></div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary px-4" id="guestTrackBtn">
+                    <span data-i18n="btn_verify_track"><?= Yii::t('app', 'Verify &amp; track') ?></span>
+                </button>
+                <?php if ($guestError !== null): ?>
+                    <div class="mt-2 alert alert-danger small" id="guestTrackError">
+                        <?= Html::encode($guestError) ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </form>
+
+        <div class="mt-3">
+            <p class="small text-muted" data-i18n="track_guest_note">
+                <?= Yii::t('app', 'Don\'t have an account? Enter your tracking number plus the sender and recipient phone numbers from your order confirmation.') ?>
+            </p>
+            <a class="btn btn-outline-primary btn-sm mt-2" href="<?= Url::to(['/site/login']) ?>">
+                <span data-i18n="btn_signin"><?= Yii::t('app', 'Sign in') ?></span>
+            </a>
+        </div>
+    <?php else: ?>
+        <!-- Login Tracking form: tracking number only (auth required). -->
+        <form id="loginTrackForm" class="input-group mt-3" novalidate>
+            <span class="input-group-text bg-white"><i class="bi bi-upc-scan text-muted"></i></span>
+            <input type="text" id="customerTrackInput" name="tracking_number"
+                   class="form-control font-mono-tabular fw-semibold"
+                   value="<?= Html::encode($term) ?>" placeholder="e.g. TRK-8842K" required />
+            <button class="btn btn-primary px-4" type="button" onclick="kampuTrackParcel()">
+                <span data-i18n="btn_track"><?= Yii::t('app', 'Track parcel') ?></span>
+            </button>
+        </form>
+        <div class="mt-2">
+            <p class="small text-muted" data-i18n="track_login_note">
+                <?= Yii::t('app', 'Signed in — enter your tracking number to see deliveries linked to your account.') ?>
+            </p>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php if ($rateLimited): ?>
@@ -82,10 +143,15 @@ $showLiveDriver = false;
         <?= Yii::t('app', 'Too many lookups from your connection — please wait a moment and try again.') ?>
     </div>
 <?php elseif ($term !== '' && $notFound): ?>
-    <div class="alert alert-secondary text-center">
-        <?= Yii::t('app', 'No delivery found') ?> <strong><?= Html::encode($term) ?></strong>.
-        <?= Yii::t('app', 'Double-check the tracking number (or use your delivery code).') ?>
-    </div>
+    <?= EmptyStateWidget::widget([
+        'icon' => 'bi-upc-scan',
+        'message' => Yii::t('app', 'No delivery found') . ' ' . Html::encode($term),
+        'hint' => Yii::t('app', 'Double-check the tracking number (or use your delivery code).'),
+        'action' => [
+            'label' => Yii::t('app', 'Track a parcel'),
+            'url' => Url::to(['/track']),
+        ],
+    ]) ?>
 <?php endif; ?>
 
 <?php if ($delivery !== null && !$rateLimited): ?>
@@ -118,8 +184,18 @@ $showLiveDriver = false;
                             else $payBadge .= ' kd-pay-cod';
                             ?>
                             <span class="<?= $payBadge ?>"><?= Html::encode(ucfirst($paymentMethod)) ?></span>
+                            <?php if ($order !== null): ?>
+                                <span class="badge text-bg-secondary small">
+                                    <i class="bi bi-currency-dollar me-1"></i><?= Yii::t('app', 'Pays') ?>: <?= Html::encode(Order::PAYMENT_RESPONSIBILITY_MAP[$order->payment_responsibility] ?? 'Sender') ?>
+                                </span>
+                            <?php endif; ?>
                         <?php else: ?>
                             <span class="kd-pay-badge">COD</span>
+                            <?php if ($order !== null): ?>
+                                <span class="badge text-bg-secondary small">
+                                    <i class="bi bi-currency-dollar me-1"></i><?= Yii::t('app', 'Pays') ?>: <?= Html::encode(Order::PAYMENT_RESPONSIBILITY_MAP[$order->payment_responsibility] ?? 'Sender') ?>
+                                </span>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -127,9 +203,7 @@ $showLiveDriver = false;
             <div class="p-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="small text-muted"><?= Yii::t('app', 'Status') ?></span>
-                    <span class="badge text-bg-<?= $badgeColor((int) $delivery->status) ?> fs-6" id="track-status-badge">
-                        <?= Html::encode(Delivery::STATUS_MAP[(int) $delivery->status] ?? '?') ?>
-                    </span>
+                    <?= StatusBadgeWidget::widget(['status' => (int) $delivery->status, 'htmlOptions' => ['id' => 'track-status-badge']]) ?>
                 </div>
 
                 <div class="row text-center my-3 small">
@@ -204,15 +278,9 @@ $showLiveDriver = false;
 
                 <div class="mb-3">
                     <div class="fw-semibold small mb-2" data-i18n="col_status"><?= Yii::t('app', 'Status audit trail') ?></div>
-                    <div class="kd-timeline mb-3">
-                        <?php foreach ($timeline as $row): ?>
-                            <div class="kd-timeline-item completed">
-                                <span class="kd-timeline-dot"></span>
-                                <div class="small fw-semibold text-capitalize"><?= Html::encode($row['label']) ?></div>
-                                <div class="small text-muted"><?= Html::encode($row['at']) ?></div>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
+                    <?= TrackingTimelineWidget::widget([
+                        'steps' => TrackingTimelineWidget::fromDelivery($delivery),
+                    ]) ?>
                 </div>
 
                 <?php if ($items !== []): ?>
@@ -239,13 +307,10 @@ $showLiveDriver = false;
                     ]) ?>
                 </p>
                 <?php if (Yii::$app->user->isGuest): ?>
-                    <p class="text-muted small mb-3"><?= Yii::t('app', 'Unlock this order with your guest link, or sign in if the order belongs to your account.') ?></p>
+                    <p class="text-muted small mb-3"><?= Yii::t('app', 'Use the guest tracking form above with your tracking number and both phone numbers, or sign in if the order belongs to your account.') ?></p>
                     <div class="d-grid gap-2">
                         <a class="btn btn-primary w-100" href="<?= Url::to(['/site/login']) ?>">
                             <?= Yii::t('app', 'Sign in') ?>
-                        </a>
-                        <a class="btn btn-outline-primary w-100" href="<?= Url::to(['/customer/register']) ?>">
-                            <?= Yii::t('app', 'Create account') ?>
                         </a>
                     </div>
                 <?php else: ?>
@@ -281,7 +346,7 @@ $showLiveDriver = false;
         var SHOW_LIVE_DRIVER = <?= $showLiveDriver ? 'true' : 'false' ?>;
         var DELIVERY_STATUS = <?= $delivery !== null ? (int) $delivery->status : 'null' ?>;
 
-        var map = null, pin = null, routeLine = null;
+        var map = null, pin = null;
 
         function note(text) {
             var el = document.getElementById('track-live-note');
@@ -290,6 +355,27 @@ $showLiveDriver = false;
         function etaText(text) {
             var el = document.getElementById('track-eta');
             if (el) { el.textContent = text; }
+        }
+
+        /** Draw (or redraw) the OSRM road-snapped route: Pickup -> [driver if live] -> Dropoff. */
+        function drawRouteNow() {
+            if (!map || !window.liveMap) return;
+            var waypoints = [];
+            if (PICKUP) waypoints.push(PICKUP);
+            if (SHOW_LIVE_DRIVER && LIVE && LIVE.latitude != null && LIVE.longitude != null) {
+                waypoints.push([LIVE.latitude, LIVE.longitude]);
+            }
+            if (DROPOFF) waypoints.push(DROPOFF);
+
+            if (waypoints.length >= 2) {
+                liveMap.drawRoute('track-live-map', waypoints).then(function (info) {
+                    if (info.fallback) {
+                        etaText('Route (straight-line, OSRM unavailable): ' + info.distanceKm + ' km');
+                    } else {
+                        etaText('ETA ' + info.etaMin + ' min · ' + info.distanceKm + ' km');
+                    }
+                });
+            }
         }
 
         function initMap() {
@@ -310,17 +396,7 @@ $showLiveDriver = false;
             }
 
             // Draw route + ETA (pickup -> [driver if live] -> dropoff)
-            var waypoints = [];
-            if (PICKUP) waypoints.push(PICKUP);
-            if (SHOW_LIVE_DRIVER && LIVE && LIVE.latitude != null) waypoints.push([LIVE.latitude, LIVE.longitude]);
-            if (DROPOFF) waypoints.push(DROPOFF);
-
-            if (waypoints.length >= 2) {
-                liveMap.drawRoute('track-live-map', waypoints).then(function (info) {
-                    etaText(info.fallback ? 'Route (straight-line, OSRM unavailable): ' + info.distanceKm + ' km'
-                                          : 'ETA ' + info.etaMin + ' min · ' + info.distanceKm + ' km');
-                });
-            }
+            drawRouteNow();
 
             // Live driver pin (only while active in-transit state).
             if (SHOW_LIVE_DRIVER && LIVE) {
@@ -339,6 +415,8 @@ $showLiveDriver = false;
 
             if (ev.type === 'driver-location' && ev.location) {
                 var p = [ev.location.latitude, ev.location.longitude];
+                LIVE.latitude = p[0];
+                LIVE.longitude = p[1];
                 if (SHOW_LIVE_DRIVER) {
                     if (pin) {
                         pin.setLatLng(p);
@@ -348,18 +426,28 @@ $showLiveDriver = false;
                             { driverCode: ev.driver_code, online: true });
                     }
                 }
+                // Redraw the road-snapped route so the line follows the driver's new position.
+                drawRouteNow();
                 var when = new Date(ev.location.received_at.replace(' ', 'T') + 'Z').toLocaleTimeString();
                 note('Driver last seen at ' + when + ' · updates live.');
-                etaText('Driver moving · updates live.');
             }
 
             if (ev.type === 'delivery-status') {
                 var terminal = [100, 110, 120, 130];
                 var b = document.getElementById('track-status-badge');
                 if (b) {
-                    var color = ev.status === 100 ? 'success' : (terminal.indexOf(ev.status) !== -1 ? 'danger' : 'primary');
-                    b.textContent = ev.status_label || ('status ' + ev.status);
-                    b.className = 'badge text-bg-' + color + ' fs-6';
+                    var KD_CLASS = { 10: 'kd-status-pending', 20: 'kd-status-confirmed', 30: 'kd-status-ready_for_dispatch', 40: 'kd-status-assigned', 50: 'kd-status-accepted', 60: 'kd-status-going_to_pickup', 70: 'kd-status-picked_up', 80: 'kd-status-in_transit', 90: 'kd-status-arrived', 100: 'kd-status-delivered', 110: 'kd-status-failed', 120: 'kd-status-returned', 130: 'kd-status-cancelled' };
+                    b.className = 'kd-status ' + (KD_CLASS[ev.status] || 'kd-status-pending');
+                    var label = ev.status_label || ('status ' + ev.status);
+                    var replaced = false;
+                    for (var i = b.childNodes.length - 1; i >= 0; i--) {
+                        if (b.childNodes[i].nodeType === 3) {
+                            b.childNodes[i].nodeValue = label;
+                            replaced = true;
+                            break;
+                        }
+                    }
+                    if (!replaced) { b.appendChild(document.createTextNode(label)); }
                 }
                 if (terminal.indexOf(ev.status) !== -1) {
                     note('This delivery is finished — live tracking closed.');
@@ -414,6 +502,8 @@ $showLiveDriver = false;
                 if (!data || !data.live) return;
                 var loc = data.live;
                 var p = [loc.latitude, loc.longitude];
+                LIVE.latitude = p[0];
+                LIVE.longitude = p[1];
                 if (SHOW_LIVE_DRIVER) {
                     if (pin) {
                         pin.setLatLng(p);
@@ -423,9 +513,10 @@ $showLiveDriver = false;
                             { driverCode: loc.driverCode, online: true });
                     }
                 }
+                // Redraw the road-snapped route so the line follows the driver's new position.
+                drawRouteNow();
                 var when = new Date(loc.last_seen_at).toLocaleTimeString();
                 note('Driver last seen at ' + when + ' · polling (WebSocket unavailable).');
-                etaText('Driver moving · updates via polling.');
             }).catch(function () {
                 // Silent fail — polling is best-effort.
             });
@@ -447,5 +538,76 @@ $showLiveDriver = false;
         url.searchParams.set('t', code);
         window.location.href = url.toString();
     };
+})();
+</script>
+
+<script>
+/* Guest tracking form: submit tracking + sender + recipient phone via AJAX. */
+(function () {
+    'use strict';
+    const form = document.getElementById('guestTrackForm');
+    if (!form) return;
+
+    const btn     = document.getElementById('guestTrackBtn');
+    const errorEl = document.getElementById('guestTrackError');
+    const inputs  = form.querySelectorAll('input');
+
+    function setLoading(loading) {
+        if (btn) {
+            btn.disabled = loading;
+            btn.textContent = loading
+                ? <?= json_encode(Yii::t('app', 'Verifying…')) ?>
+                : <?= json_encode(Yii::t('app', 'Verify & track')) ?>;
+        }
+        inputs.forEach(i => i.disabled = loading);
+        if (errorEl) errorEl.style.display = 'none';
+        inputs.forEach(i => i.classList.remove('is-invalid'));
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        setLoading(true);
+
+        const formData = new FormData(form);
+
+        fetch('<?= Url::to(['/track/guest-verify']) ?>', {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                '<?= Yii::$app->request->csrfParam ?>': '<?= Yii::$app->request->getCsrfToken() ?>',
+            },
+            body: formData,
+        })
+        .then(function (resp) {
+            if (!resp.ok) {
+                return resp.json().then(function (json) {
+                    throw new Error(json.error || 'Verification failed.');
+                });
+            }
+            return resp.json();
+        })
+        .then(function (data) {
+            if (data.success && data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                throw new Error(data.error || 'Verification failed.');
+            }
+        })
+        .catch(function (err) {
+            setLoading(false);
+            if (errorEl) {
+                errorEl.textContent = err.message;
+                errorEl.style.display = 'block';
+            }
+            // Shake inputs on failure.
+            inputs.forEach(i => {
+                i.classList.add('is-invalid');
+                i.classList.remove('is-invalid');
+                void i.offsetWidth; // force reflow
+                i.classList.add('is-invalid');
+            });
+        });
+    });
 })();
 </script>

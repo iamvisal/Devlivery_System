@@ -6,6 +6,7 @@ declare(strict_types=1);
 /** @var common\models\Driver $driver */
 /** @var common\models\Delivery $delivery */
 
+use common\widgets\SignaturePadWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -14,15 +15,7 @@ $this->title = 'Proof of delivery — ' . $delivery->delivery_code;
 <style>
     .driver-wrap { max-width: 540px; margin: 0 auto; }
     .job-card { border: 1px solid var(--bs-border-color); border-radius: .9rem; margin-bottom: 1rem; }
-    #signatureCanvas {
-        width: 100%;
-        height: 160px;
-        background: #fff;
-        border: 2px dashed var(--bs-border-color);
-        border-radius: .5rem;
-        touch-action: none;
-        cursor: crosshair;
-    }
+    /* Signature pad dimensions live in shared kampu-ui.css (.kd-signature-pad). */
 </style>
 <div class="driver-wrap">
     <a class="small text-decoration-none" href="<?= Url::toRoute('driver/job', ['id' => $delivery->id]) ?>">&larr; Back to job</a>
@@ -51,7 +44,14 @@ $this->title = 'Proof of delivery — ' . $delivery->delivery_code;
             </button>
         </div>
         <div class="card-body p-3">
-            <canvas id="signatureCanvas"></canvas>
+            <?= SignaturePadWidget::widget([
+                'canvasId' => 'signatureCanvas',
+                'inputName' => 'signature',
+                'formSelector' => '.proof-form',
+                'clearButtonId' => 'sig-clear',
+                'width' => 400,
+                'height' => 165,
+            ]) ?>
             <div class="small text-muted"><?= Yii::t('app', 'Sign above with your finger or mouse. Optional but recommended.') ?></div>
         </div>
     </div>
@@ -80,14 +80,7 @@ $this->title = 'Proof of delivery — ' . $delivery->delivery_code;
 <script>
 /* Driver proof page JS — uses shared kampudispatch-shared.js signature pad. */
 (function () {
-    window.kampu.initSignatureCanvas('signatureCanvas');
-    window.kampu.attachSignatureToForm('.proof-form', 'signatureCanvas', 'signature');
-
-    document.getElementById('sig-clear').addEventListener('click', function () {
-        window.kampu.clearSignaturePad('signatureCanvas');
-    });
-
-    // --- Auto location for the proof ---
+    // Auto location for the proof.
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(function (pos) {
             var lat = document.querySelector('input[name="proof[latitude]"]');

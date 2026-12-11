@@ -6,6 +6,7 @@ declare(strict_types=1);
 /** @var string $content */
 
 use backend\assets\AppAsset;
+use common\widgets\TopbarWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 use yii\helpers\Url;
@@ -73,9 +74,9 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
 <body class="kd-admin-body d-flex flex-column min-vh-100">
 <?php $this->beginBody() ?>
 
-<?= $this->render('_topbar', [
+<?= TopbarWidget::widget([
     'portal' => 'admin',
-    'brand' => Yii::t('app', 'KampuDelivery'),
+    'brand' => Yii::t('app', 'visal Delivery'),
     'showSidebarToggle' => true,
     'sidebarTarget' => '#adminOffcanvas',
 ]) ?>
@@ -172,7 +173,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
 <?php if (!Yii::$app->user->isGuest): ?>
 <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminOffcanvas" style="width:260px;background:var(--kd-navy) !important;">
     <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
-        <h5 class="offcanvas-title fw-bold"><?= Yii::t('app', 'KampuDelivery Admin') ?></h5>
+        <h5 class="offcanvas-title fw-bold"><?= Yii::t('app', 'visal Delivery Admin') ?></h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">

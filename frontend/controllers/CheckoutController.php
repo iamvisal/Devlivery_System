@@ -86,6 +86,7 @@ class CheckoutController extends Controller
         $methods = [
             PaymentService::METHOD_COD => 'Cash on Delivery',
             PaymentService::METHOD_BAKONG_KHQR => 'Bakong KHQR',
+            PaymentService::METHOD_PAYWAY_LINK => 'ABA PayWay Link',
         ];
 
         $defaultAmount = (float) ($order ? $order->total_amount : $delivery->fee);
@@ -97,6 +98,12 @@ class CheckoutController extends Controller
         $khqrMd5 = null;
         $abaDeeplink = null;
         $qrExpiresAt = null;
+        $paywayQrString = null;
+        $paywayQrImage = null;
+        $paywayDeeplink = null;
+        $paywayLink = null;
+        $paywayExpiresAt = null;
+        $paywayAmountUsd = null;
 
         if ($payment !== null && $payment->status === Payment::STATUS_PENDING) {
             if ($payment->payment_method === PaymentService::METHOD_BAKONG_KHQR) {
@@ -104,6 +111,13 @@ class CheckoutController extends Controller
                 $khqrMd5 = $payment->khqr_md5;
                 $abaDeeplink = $payment->aba_deeplink;
                 $qrExpiresAt = $payment->qr_expires_at;
+            } elseif ($payment->payment_method === PaymentService::METHOD_PAYWAY_LINK) {
+                $paywayQrString = $payment->khqr_string;
+                $paywayQrImage = null;
+                $paywayDeeplink = $payment->aba_deeplink;
+                $paywayLink = $payment->aba_deeplink;
+                $paywayExpiresAt = $payment->qr_expires_at;
+                $paywayAmountUsd = $payment->amount;
             }
         }
 
@@ -119,6 +133,12 @@ class CheckoutController extends Controller
             'khqrMd5' => $khqrMd5,
             'abaDeeplink' => $abaDeeplink,
             'qrExpiresAt' => $qrExpiresAt,
+            'paywayQrString' => $paywayQrString,
+            'paywayQrImage' => $paywayQrImage,
+            'paywayDeeplink' => $paywayDeeplink,
+            'paywayLink' => $paywayLink,
+            'paywayExpiresAt' => $paywayExpiresAt,
+            'paywayAmountUsd' => $paywayAmountUsd,
         ]);
     }
 
@@ -158,6 +178,12 @@ class CheckoutController extends Controller
                 $result['khqr_md5'] = $payment->khqr_md5;
                 $result['aba_deeplink'] = $payment->aba_deeplink;
                 $result['qr_expires_at'] = $payment->qr_expires_at;
+            } elseif ($payment->payment_method === PaymentService::METHOD_PAYWAY_LINK) {
+                $result['khqr_string'] = $payment->khqr_string;
+                $result['khqr_md5'] = $payment->khqr_md5;
+                $result['aba_deeplink'] = $payment->aba_deeplink;
+                $result['qr_expires_at'] = $payment->qr_expires_at;
+                $result['amount'] = $payment->amount;
             }
 
             return $result;

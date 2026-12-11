@@ -252,16 +252,19 @@ class DeliveryService extends Component
                 throw new InvalidCallException('This driver is already assigned to the delivery.');
             }
 
-            // The new driver must not be on any *other* delivery right now.
-            $other = DeliveryAssignment::find()
+            // Capacity: a driver may hold up to max_active_deliveries active
+            // assignments at once. Count current active assignments on *other*
+            // deliveries (this delivery's own row is closed/replaced below).
+            $otherActive = DeliveryAssignment::find()
                 ->where(['driver_id' => $driverId, 'status' => DeliveryAssignment::STATUS_ACTIVE])
                 ->andWhere(['<>', 'delivery_id', $deliveryId])
-                ->one();
-            if ($other !== null) {
+                ->count('id');
+            if (!$driver->canAcceptMoreDeliveries($otherActive + 1)) {
                 throw new InvalidCallException(sprintf(
-                    'Driver %s is already on delivery #%d.',
+                    'Driver %s is at capacity (%d / %d active deliveries).',
                     $driver->driver_code,
-                    $other->delivery_id
+                    $driver->getActiveDeliveryCount(),
+                    $driver->getEffectiveCapacity()
                 ));
             }
 
@@ -317,8 +320,127 @@ class DeliveryService extends Component
     }
 
     /**
-     * Driver: accept the job. `assigned` -> `accepted`; driver goes on-delivery.
+     * Batch-assign multiple deliveries to a single driver in one database
+     * transaction.
+     *
+     * Each delivery is assigned through the same locked, audited path as
+     * [[assignDriver()]] (FOR UPDATE row lock, assignment-row close/reopen,
+     * delivery_status_history audit log, live-tracking event). The whole
+     * batch succeeds or rolls back together, so a dispatcher can safely
+     * assign a route of 1 or many deliveries/items to one driver at once.
+     *
+     * Capacity is enforced per driver across the batch: if any delivery
+     * cannot be assigned (driver inactive, at capacity, or delivery not in
+     * an assignable status) the entire transaction is rolled back and an
+     * [[InvalidCallException]] is thrown naming the offending delivery.
+     *
+     * @param int[] $deliveryIds
+     * @return Delivery[] the assigned deliveries, keyed by delivery id
+     * @throws InvalidCallException when any delivery/driver fails validation
      */
+    public function assignMultipleDeliveries(array $deliveryIds, int $driverId, int $assignedBy, ?string $note = null): array
+    {
+        if ($deliveryIds === []) {
+            return [];
+        }
+
+        $driver = Driver::find()->where(['id' => $driverId, 'status' => Driver::STATUS_ACTIVE])->one();
+        if ($driver === null) {
+            throw new InvalidCallException("Driver #{$driverId} not found or inactive.");
+        }
+
+        $results = [];
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            foreach ($deliveryIds as $deliveryId) {
+                $deliveryId = (int) $deliveryId;
+                $delivery = $this->lockDelivery($deliveryId);
+
+                if (!in_array((int) $delivery->status, self::ASSIGNABLE_STATUSES, true)) {
+                    throw new InvalidCallException(sprintf(
+                        'Delivery #%d is %s; cannot batch-assign.',
+                        $deliveryId,
+                        Delivery::STATUS_MAP[$delivery->status] ?? '?'
+                    ));
+                }
+
+                // Close any current active assignment on this delivery.
+                $active = DeliveryAssignment::find()
+                    ->where(['delivery_id' => $deliveryId, 'status' => DeliveryAssignment::STATUS_ACTIVE])
+                    ->one();
+                if ($active !== null && (int) $active->driver_id === $driverId) {
+                    throw new InvalidCallException('Driver is already assigned to delivery #' . $deliveryId . '.');
+                }
+                if ($active !== null) {
+                    $previousDriverId = (int) $active->driver_id;
+                    $active->status = DeliveryAssignment::STATUS_REASSIGNED;
+                    $active->unassigned_at = $this->now();
+                    if (!$active->save(false)) {
+                        throw new InvalidCallException('Could not close previous assignment: ' . json_encode($active->getErrors()));
+                    }
+                    $previous = Driver::findOne($previousDriverId);
+                    if ($previous !== null && (int) $previous->availability !== Driver::AVAILABILITY_UNAVAILABLE) {
+                        $previous->availability = Driver::AVAILABILITY_AVAILABLE;
+                        $previous->save(false);
+                    }
+                }
+
+                // Capacity check across the whole batch (counts assignments
+                // already created earlier in this transaction).
+                $otherActive = DeliveryAssignment::find()
+                    ->where(['driver_id' => $driverId, 'status' => DeliveryAssignment::STATUS_ACTIVE])
+                    ->andWhere(['<>', 'delivery_id', $deliveryId])
+                    ->count('id');
+                if (!$driver->canAcceptMoreDeliveries($otherActive + 1)) {
+                    throw new InvalidCallException(sprintf(
+                        'Driver %s is at capacity (%d / %d); cannot assign delivery #%d.',
+                        $driver->driver_code,
+                        $driver->getActiveDeliveryCount(),
+                        $driver->getEffectiveCapacity(),
+                        $deliveryId
+                    ));
+                }
+
+                $row = new DeliveryAssignment();
+                $row->delivery_id = $deliveryId;
+                $row->driver_id = $driverId;
+                $row->vehicle_id = null;
+                $row->assigned_by = $assignedBy;
+                $row->assigned_at = $this->now();
+                $row->status = DeliveryAssignment::STATUS_ACTIVE;
+                if (!$row->save(false)) {
+                    throw new InvalidCallException('Assignment save failed: ' . json_encode($row->getErrors()));
+                }
+
+                $delivery->status = Delivery::STATUS_ASSIGNED;
+                $this->saveDelivery($delivery);
+
+                $driver->availability = Driver::AVAILABILITY_ON_DELIVERY;
+                $driver->save(false);
+
+                $this->logStatus(
+                    $delivery,
+                    Delivery::STATUS_ASSIGNED,
+                    $driverId,
+                    'Batch-assigned to ' . $driver->driver_code . ($note !== null ? ' (' . $note . ')' : '')
+                );
+
+                $results[$deliveryId] = $delivery;
+            }
+
+            $tx->commit();
+        } catch (\Throwable $e) {
+            $tx->rollBack();
+            throw $e;
+        }
+
+        foreach ($results as $delivery) {
+            $this->emitStatusEvent($delivery);
+        }
+
+        return $results;
+    }
+
     public function acceptJob(int $deliveryId, int $driverId): Delivery
     {
         $tx = Yii::$app->db->beginTransaction();
@@ -557,10 +679,12 @@ class DeliveryService extends Component
     }
 
     /**
-     * Generic admin transition (confirm / ready-for-dispatch) with the
-     * shared lock + transition + history pattern.
+     * Advance a delivery to a new status inside a transaction, with row
+     * locking and transition validation. Public so other services (e.g.
+     * [[PaymentService]]) can advance delivery status through this state
+     * machine instead of bypassing it.
      */
-    private function lockedTransition(int $deliveryId, int $to, int $byUserId, ?string $note): Delivery
+    public function lockedTransition(int $deliveryId, int $to, int $byUserId, ?string $note): Delivery
     {
         $tx = Yii::$app->db->beginTransaction();
         try {
@@ -657,7 +781,11 @@ class DeliveryService extends Component
      * after a successful transition. Best-effort: a downed WebSocket
      * server must never fail the delivery transition itself.
      */
-    private function emitStatusEvent(Delivery $delivery): void
+    /**
+     * Emit the delivery status change event (WebSocket push, listeners).
+     * Public so PaymentService can notify listeners after settling a payment.
+     */
+    public function emitStatusEvent(Delivery $delivery): void
     {
         try {
             $this->tracking()->broadcastDelivery($delivery);
