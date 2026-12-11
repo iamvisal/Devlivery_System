@@ -21,8 +21,7 @@ foreach ($drivers as $d) {
 
 $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_HEAD]);
 ?>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+npNHjT+kijJmr0BD1fzOqjwIIfs5bc=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
     #track-map { height: calc(100vh - 170px); min-height: 480px; border-radius: .75rem; border: 1px solid var(--bs-border-color); }
     .track-side { width: 400px; flex-shrink: 0; }
@@ -41,7 +40,7 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
 <div class="d-flex gap-3" style="align-items: flex-start">
     <div class="flex-grow-1" style="min-width: 0">
         <div class="d-flex justify-content-between align-items-center mb-2">
-            <h1 class="h4 fw-bold mb-0">Live tracking</h1>
+            <h2 class="h4 fw-bold mb-0">Live tracking</h2>
             <span class="badge text-bg-light border ws-state" id="ws-state">connecting&hellip;</span>
         </div>
         <div id="track-map" aria-label="Dispatcher live map"></div>
@@ -101,8 +100,7 @@ $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_H
     </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV4lvTmcZB=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
     'use strict';

@@ -5,10 +5,19 @@
    Assign Driver modal, and KHQR modal handler.
    ========================================================================== */
 
-/** Exchange rate USD -> KHR (matches backend config KHR_RATE = 4100). */
-const KHR_RATE = 4100;
+/** USD -> KHR exchange rate.
+ *  KHR_RATE is declared ONCE at the top level of kampudispatch-admin.js, which is
+ *  loaded before this file (see AppAsset). Do NOT re-declare `const KHR_RATE` here:
+ *  a second top-level `const KHR_RATE` in the shared global scope throws
+ *  "Identifier 'KHR_RATE' has already been declared" and aborts this whole file,
+ *  which is what left `kampuDeliveryAdmin` undefined on /admin/dispatch.
+ *  If a page ever loads only this file, fall back to a window-level constant so
+ *  the bare `KHR_RATE` references below still resolve. */
+if (typeof KHR_RATE === "undefined") { window.KHR_RATE = 4100; }
 
-/** Admin application state. */
+/** Admin application state. `renderDispatch` is exposed here so inline page
+ *  scripts (which resolve the global `kampuDeliveryAdmin` lexical binding, not
+ *  the `window.kampuDeliveryAdmin` API object) can re-render the queue. */
 const kampuDeliveryAdmin = {
   portal: 'admin',
   lang: 'en',
@@ -19,6 +28,7 @@ const kampuDeliveryAdmin = {
   ordersRaw: [],
   selectedOrderForAssign: null,
   selectedDriverForAssign: null,
+  renderDispatch: function () { return renderAdminDispatch(); },
 };
 
 /** Translation keys for en/km (mirrors common/messages/km-KH/app.php keys). */

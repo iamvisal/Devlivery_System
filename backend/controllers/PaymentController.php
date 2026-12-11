@@ -70,7 +70,6 @@ class PaymentController extends Controller
         $query = Payment::find()
             ->alias('p')
             ->joinWith('delivery d')
-            ->joinWith('order o')
             ->orderBy(['p.created_at' => SORT_DESC]);
 
         $method = (string) Yii::$app->request->get('method', '');
@@ -85,7 +84,6 @@ class PaymentController extends Controller
         $provider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => ['pageSize' => 25],
-            'sort' => ['defaultOrder' => ['p.created_at' => SORT_DESC]],
         ]);
 
         return $this->render('index', [

@@ -4,8 +4,15 @@
    modal, POD signature pad, booking form handler, tracking panel.
    ========================================================================== */
 
-/** Exchange rate USD -> KHR (matches backend config KHR_RATE = 4100). */
-const KHR_RATE = 4100;
+/** USD -> KHR exchange rate.
+ *  KHR_RATE is declared ONCE at the top level of kampudispatch-shared.js, which is
+ *  loaded before this file (see frontend AppAsset). Do NOT re-declare
+ *  `const KHR_RATE` here: a second top-level `const KHR_RATE` in the shared
+ *  global scope throws "Identifier 'KHR_RATE' has already been declared" and
+ *  aborts this whole file, breaking the customer portal UI.
+ *  If a page ever loads only this file, fall back to a window-level constant so
+ *  the bare `KHR_RATE` references below still resolve. */
+if (typeof KHR_RATE === "undefined") { window.KHR_RATE = 4100; }
 
 /** Application state shared across customer portal views. */
 const kampuDelivery = {

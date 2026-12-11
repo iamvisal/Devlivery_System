@@ -121,13 +121,23 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <?php if (!Yii::$app->user->isGuest): ?>
+                <?php
+                // Per-page heading: use the view's $this->title when it is set
+                // (every admin view sets one); fall back to the dispatch default.
+                // The dispatch-specific subtitle is opt-in via a view param so it
+                // no longer bleeds onto every admin page.
+                $pageTitle = trim((string) $this->title) !== '' ? $this->title : Yii::t('app', 'Dispatch Operations Center');
+                $showPageSubtitle = !empty($this->params['showPageSubtitle']);
+                ?>
                 <div>
                     <h1 class="h4 fw-bold mb-0" id="adminPageTitle">
-                        <?= Yii::t('app', 'Dispatch Operations Center') ?>
+                        <?= Html::encode($pageTitle) ?>
                     </h1>
+                    <?php if ($showPageSubtitle): ?>
                     <p class="text-muted small mb-0" id="adminPageSubtitle">
                         <?= Yii::t('app', 'Assign pending deliveries, monitor fleet status, and track COD reconciliation.') ?>
                     </p>
+                    <?php endif; ?>
                 </div>
                 <?php endif; ?>
             </div>

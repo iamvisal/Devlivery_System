@@ -21,6 +21,8 @@ $jsObj   = $portal === 'admin' ? 'kampuAdmin' : 'kampu';
 $brand   = $brand ?? ($portal === 'admin' ? Yii::t('app', 'KampuDelivery') : Yii::t('app', 'visal Delivery'));
 $showSidebarToggle = $showSidebarToggle ?? false;
 $sidebarTarget     = $sidebarTarget ?? null;
+// Admin topbar is dark navy (#0F1C2E) -> white text; customer topbar is light -> dark text.
+$topbarTextClass = $portal === 'admin' ? 'text-white' : 'text-dark';
 ?>
 <!-- =========================================================================
      SHARED TOPOBAR (Customer + Admin Portal)
@@ -41,7 +43,7 @@ $sidebarTarget     = $sidebarTarget ?? null;
                 <?php endif; ?>
 
                 <a href="<?= $portal === 'admin' ? '#' : \yii\helpers\Url::to(['/site/index']) ?>"
-                   class="d-flex align-items-center gap-2 text-decoration-none text-dark"
+                   class="d-flex align-items-center gap-2 text-decoration-none <?= $topbarTextClass ?>"
                    <?= $portal === 'admin' ? 'onclick="return false;"' : '' ?>>
                     <span class="kd-brand-mark">
                         <i class="bi bi-box-seam-fill accent-dot"></i>
@@ -71,7 +73,7 @@ $sidebarTarget     = $sidebarTarget ?? null;
                 <div class="kd-user-pill" id="topbarUserPill">
                     <div class="d-none d-md-flex align-items-center gap-2">
                         <i class="bi bi-person-circle text-secondary"></i>
-                        <span class="fw-semibold text-dark" style="font-size:0.82rem;" id="topbarUserName">
+                        <span class="fw-semibold <?= $topbarTextClass ?>" style="font-size:0.82rem;" id="topbarUserName">
                             <?= !$isGuest ? \yii\helpers\Html::encode((string) (Yii::$app->user->identity->username ?? 'Guest')) : ($portal === 'admin' ? 'Admin' : 'Guest Visitor') ?>
                         </span>
                         <span class="kd-role-badge" id="topbarUserRole">

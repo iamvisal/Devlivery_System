@@ -65,14 +65,13 @@ foreach ($queue as $row) {
 }
 
 $this->title = Yii::t('app', 'Dispatch Center');
+// Show the dispatch-specific subtitle in the shared layout header (opt-in,
+// so no other admin page shows it). The view no longer renders its own H1:
+// the layout renders one per-page H1 from $this->title, and the section
+// switcher JS (kampuDeliveryAdmin) rewrites that single #adminPageTitle.
+$this->params['showPageSubtitle'] = true;
 ?>
 <div id="adminView-dispatch">
-<h1 class="h5 fw-bold mb-0" id="adminPageTitle" style="margin-top: 0.25rem;">
-    <?= Yii::t('app', 'Dispatch Center') ?>
-</h1>
-<div class="small text-muted" id="adminPageSubtitle">
-    <?= Html::encode(Yii::$app->params['company']['name'] ?? 'visal Delivery') ?> &middot; <?= Yii::t('app', 'Live Yii2 MVC Queue') ?>
-</div>
 
 <?php if (Yii::$app->session->hasFlash('success')): ?>
     <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
@@ -95,7 +94,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
         <div class="kd-metric-sub"><?= Yii::t('app', 'Awaiting driver dispatch') ?></div>    </div>
     <div class="kd-metric-cell">
         <div class="kd-metric-label" data-i18n="kpi_transit"><?= Yii::t('app', 'Active in-transit') ?></div>
-        <div class="kd-metric-value font-mono-tabular text-primary" id="kpiActive"><?= (int) $activeCount ?></div>
+        <div class="kd-metric-value font-mono-tabular" style="color: var(--kd-cobalt);" id="kpiActive"><?= (int) $activeCount ?></div>
         <div class="kd-metric-sub"><?= Yii::t('app', 'Assigned, picked up, or en route') ?></div>
     </div>
     <div class="kd-metric-cell">

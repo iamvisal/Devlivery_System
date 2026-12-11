@@ -250,7 +250,7 @@ $showLiveDriver = false;
                     </div>
                 <?php else: ?>
                     <p class="text-muted small mb-3"><?= Yii::t('app', 'This order is not linked to your account.') ?></p>
-                    <a class="btn btn-outline-primary w-100" href="<?= Url::to(['/site/logout']) ?>?<?= \yii\helpers\Html::csrfParam() ?>=<?= \yii\helpers\Html::csrfToken() ?>">
+                    <a class="btn btn-outline-primary w-100" href="<?= Url::to(['/site/logout']) ?>?<?= Yii::$app->request->csrfParam ?>=<?= Yii::$app->request->getCsrfToken() ?>">
                         <?= Yii::t('app', 'Sign in as another customer') ?>
                     </a>
                 <?php endif; ?>
@@ -261,10 +261,8 @@ $showLiveDriver = false;
 
 <?php if ($showMap && $isAuthorized): ?>
     <?php $this->registerJsFile('@web/js/live-map.js', ['position' => \yii\web\View::POS_HEAD]); ?>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+npNHjT+kijJmr0BD1fzOqjwIIfs5bc=" crossorigin="">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV4lvTmcZB=" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
     (function () {
         'use strict';

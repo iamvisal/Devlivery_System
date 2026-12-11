@@ -14,6 +14,7 @@ use common\models\OrderAddress;
 use common\models\OrderItem;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
+use yii\helpers\Url;
 use yii\web\View;
 use yii\widgets\Pjax;
 
@@ -21,6 +22,16 @@ AppAsset::register($this);
 $this->title = 'Create Order';
 $this->params['breadcrumbs'][] = ['label' => 'Orders', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
+
+// Absolute AJAX URLs (relative ones like 'order/zones-json' double the
+// controller segment under the /admin mount: /admin/order/order/zones-json -> 404).
+$this->registerJs(
+    'window.KD_ORDER_AJAX = ' . \yii\helpers\Json::encode([
+        'zones' => Url::toRoute(['order/zones-json']),
+        'pricePreview' => Url::toRoute(['order/price-preview']),
+    ]) . ';',
+    View::POS_BEGIN
+);
 
 // Register the price-preview AJAX handler
 $this->registerJs(<<<'JS'
@@ -41,7 +52,7 @@ $this->registerJs(<<<'JS'
         const weight = $weightInput.val();
         const currency = $currencyInput.val();
         if (!zoneId) return;
-        $.post('price-preview', { zone_id: zoneId, distance_km: distance, weight_kg: weight, currency: currency })
+        $.post(window.KD_ORDER_AJAX.pricePreview, { zone_id: zoneId, distance_km: distance, weight_kg: weight, currency: currency })
             .done(function (res) {
                 if (res.success) {
                     $previewAmount.text(res.data.currency + ' ' + res.data.total.toFixed(2));
@@ -286,7 +297,7 @@ $this->registerJs(<<<'JS'
     const $zones = $('#zone-select');
 
     function loadZones() {
-        $.get('order/zones-json').done(function (res) {
+        $.get(window.KD_ORDER_AJAX.zones).done(function (res) {
             $zones.empty().append('<option value="">Select zone</option>');
             res.zones.forEach(function (z) {
                 $zones.append('<option value="' + z.id + '" data-currency="' + z.currency + '">' + z.zone_code + ' — ' + z.name + '</option>');
