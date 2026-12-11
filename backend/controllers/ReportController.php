@@ -64,7 +64,6 @@ class ReportController extends Controller
         $query = Payment::find()
             ->alias('p')
             ->joinWith('delivery d')
-            ->joinWith('order o')
             ->andWhere(['between', 'p.created_at', $range['from'], $range['to']])
             ->orderBy(['p.created_at' => SORT_DESC]);
 

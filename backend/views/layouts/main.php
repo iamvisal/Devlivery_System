@@ -12,6 +12,45 @@ use yii\helpers\Url;
 
 AppAsset::register($this);
 
+// Admin sidebar sections → real module pages (tabs navigate, auto-highlight active).
+$adminSections = [
+    'dispatch'   => ['label' => 'Dispatch Queue', 'icon' => 'bi-kanban',    'route' => 'dispatch/index'],
+    'map'        => ['label' => 'Live Fleet Map', 'icon' => 'bi-map',      'route' => 'tracking/index'],
+    'orders'     => ['label' => 'Orders', 'icon' => 'bi-box-seam',         'route' => 'order/index'],
+    'drivers'    => ['label' => 'Drivers', 'icon' => 'bi-scooter',         'route' => 'driver/index'],
+    'warehouses' => ['label' => 'Warehouses', 'icon' => 'bi-building',     'route' => 'delivery-zone/index'],
+    'payments'   => ['label' => 'COD & Payments', 'icon' => 'bi-cash-stack', 'route' => 'report/payments'],
+];
+$ctrlId = Yii::$app->controller ? Yii::$app->controller->id : '';
+$activeSection = null;
+switch ($ctrlId) {
+    case 'site':
+    case 'dispatch':
+    case 'dashboard':
+        $activeSection = 'dispatch';
+        break;
+    case 'tracking':
+        $activeSection = 'map';
+        break;
+    case 'order':
+        $activeSection = 'orders';
+        break;
+    case 'driver':
+    case 'vehicle':
+        $activeSection = 'drivers';
+        break;
+    case 'delivery-zone':
+    case 'pricing-rule':
+        $activeSection = 'warehouses';
+        break;
+    case 'report':
+    case 'payment':
+    case 'driver-cash-collection':
+    case 'payway-setting':
+        $activeSection = 'payments';
+        break;
+}
+
 // Register Google Fonts (Plus Jakarta Sans, Kantumruy Pro, JetBrains Mono)
 $this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
 $this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous']);
@@ -54,30 +93,13 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
             <div class="text-secondary" style="font-size:0.75rem;">Yii2 RBAC · Super Admin</div>
         </div>
         <nav class="flex-grow-1" id="adminSidebarNav">
-            <a class="kd-sidebar-link active" onclick="kampuAdmin.setAdminSection('dispatch', this); return false;">
-                <i class="bi bi-kanban"></i>
-                <span data-i18n="side_dispatch"><?= Yii::t('app', 'Dispatch Queue') ?></span>
-            </a>
-            <a class="kd-sidebar-link" onclick="kampuAdmin.setAdminSection('map', this); return false;">
-                <i class="bi bi-map"></i>
-                <span data-i18n="side_map"><?= Yii::t('app', 'Live Fleet Map') ?></span>
-            </a>
-            <a class="kd-sidebar-link" onclick="kampuAdmin.setAdminSection('orders', this); return false;">
-                <i class="bi bi-box-seam"></i>
-                <span data-i18n="side_orders"><?= Yii::t('app', 'Orders') ?></span>
-            </a>
-            <a class="kd-sidebar-link" onclick="kampuAdmin.setAdminSection('drivers', this); return false;">
-                <i class="bi bi-scooter"></i>
-                <span data-i18n="side_drivers"><?= Yii::t('app', 'Drivers') ?></span>
-            </a>
-            <a class="kd-sidebar-link" onclick="kampuAdmin.setAdminSection('warehouses', this); return false;">
-                <i class="bi bi-building"></i>
-                <span data-i18n="side_warehouses"><?= Yii::t('app', 'Warehouses') ?></span>
-            </a>
-            <a class="kd-sidebar-link" onclick="kampuAdmin.setAdminSection('payments', this); return false;">
-                <i class="bi bi-cash-stack"></i>
-                <span data-i18n="side_payments"><?= Yii::t('app', 'COD & Payments') ?></span>
-            </a>
+            <?php foreach ($adminSections as $sectionKey => $section): ?>
+                <a href="<?= Url::toRoute($section['route']) ?>"
+                   class="kd-sidebar-link<?= $activeSection === $sectionKey ? ' active' : '' ?>">
+                    <i class="bi <?= $section['icon'] ?>"></i>
+                    <span data-i18n="side_<?= $sectionKey ?>"><?= Yii::t('app', $section['label']) ?></span>
+                </a>
+            <?php endforeach; ?>
         </nav>
         <div class="p-2 rounded-3 mt-auto" style="background: var(--kd-navy-muted); font-size:0.78rem;">
             <div class="d-flex align-items-center gap-2 text-white mb-1">
@@ -134,12 +156,13 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
-        <a href="#" class="kd-sidebar-link active" data-bs-dismiss="offcanvas"><i class="bi bi-kanban"></i> <?= Yii::t('app', 'Dispatch Queue') ?></a>
-        <a href="#" class="kd-sidebar-link" data-bs-dismiss="offcanvas"><i class="bi bi-map"></i> <?= Yii::t('app', 'Live Fleet Map') ?></a>
-        <a href="#" class="kd-sidebar-link" data-bs-dismiss="offcanvas"><i class="bi bi-box-seam"></i> <?= Yii::t('app', 'Orders') ?></a>
-        <a href="#" class="kd-sidebar-link" data-bs-dismiss="offcanvas"><i class="bi bi-scooter"></i> <?= Yii::t('app', 'Drivers') ?></a>
-        <a href="#" class="kd-sidebar-link" data-bs-dismiss="offcanvas"><i class="bi bi-building"></i> <?= Yii::t('app', 'Warehouses') ?></a>
-        <a href="#" class="kd-sidebar-link" data-bs-dismiss="offcanvas"><i class="bi bi-cash-stack"></i> <?= Yii::t('app', 'COD & Payments') ?></a>
+        <?php foreach ($adminSections as $sectionKey => $section): ?>
+            <a href="<?= Url::toRoute($section['route']) ?>"
+               class="kd-sidebar-link<?= $activeSection === $sectionKey ? ' active' : '' ?>" data-bs-dismiss="offcanvas">
+                <i class="bi <?= $section['icon'] ?>"></i>
+                <?= Yii::t('app', $section['label']) ?>
+            </a>
+        <?php endforeach; ?>
     </div>
 </div>
 <?php endif; ?>
