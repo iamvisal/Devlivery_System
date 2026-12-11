@@ -10,9 +10,13 @@ use common\models\DeliveryStatusHistory;
 use common\models\Driver;
 use common\models\Order;
 use common\models\OrderItem;
+use common\services\GuestAccessService;
 use Yii;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
+use yii\web\ForbiddenHttpException;
+use yii\web\NotFoundHttpException;
+use yii\web\Response;
 
 /**
  * Public customer tracking (Step 5).
@@ -76,6 +80,28 @@ class TrackController extends Controller
 
         $live = $delivery !== null ? $this->buildLiveState($delivery) : null;
 
+        // AJAX live-location polling endpoint: returns JSON for map fallback.
+        if (Yii::$app->request->get('_live') === '1' && Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return [
+                'live' => $live,
+                'delivery_code' => $delivery !== null ? $delivery->delivery_code : null,
+                'status' => $delivery !== null ? (int) $delivery->status : null,
+            ];
+        }
+
+        // Guest authorization: does the session hold a valid guest grant for this order?
+        $guestAccess = Yii::createObject(GuestAccessService::class);
+        $isGuestAuthorized = $order !== null && $guestAccess->sessionAuthorizes((int) $order->id);
+
+        // Registered customer authorization: does the logged-in user own this order?
+        $isCustomerAuthorized = false;
+        if (!$isGuestAuthorized && $order !== null && !Yii::$app->user->isGuest) {
+            $userId = (int) Yii::$app->user->id;
+            $customer = \common\models\Customer::find()->where(['user_id' => $userId])->one();
+            $isCustomerAuthorized = $customer !== null && (int) $order->customer_id === (int) $customer->id;
+        }
+
         if ($rateLimited) {
             Yii::$app->response->statusCode = 429;
         }
@@ -90,6 +116,8 @@ class TrackController extends Controller
             'items' => $order !== null ? OrderItem::find()->where(['order_id' => $order->id])->all() : [],
             'live' => $live,
             'wsUrl' => (string) (Yii::$app->params['tracking']['wsClientUrl'] ?? ''),
+            'isGuestAuthorized' => $isGuestAuthorized,
+            'isCustomerAuthorized' => $isCustomerAuthorized,
         ]);
     }
 

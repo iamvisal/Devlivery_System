@@ -6,12 +6,13 @@ namespace common\models;
 
 use Yii;
 use yii\base\Model;
+use common\models\AuditLog;
 
 /**
  * Login form.
  *
  * Shared by the frontend (driver / customer) and backend (staff) tiers;
- * both authenticate against the same `{{%user}}` table.
+ * both authenticate against the same `{{%users}}` table.
  */
 class LoginForm extends Model
 {
@@ -63,13 +64,44 @@ class LoginForm extends Model
 
     /**
      * Logs in the user and returns whether it is successful.
+     * Records last_login_at (UTC) and writes a login audit event.
      */
     public function login(): bool
     {
-        if ($this->validate()) {
-            return Yii::$app->user->login($this->user, $this->rememberMe ? 3600 * 24 * 30 : 0);
+        if (!$this->validate()) {
+            return false;
         }
-        return false;
+
+        $user = $this->user;
+        if ($user === null) {
+            return false;
+        }
+
+        $loggedIn = Yii::$app->user->login($user, $this->rememberMe ? 3600 * 24 * 30 : 0);
+        if (!$loggedIn) {
+            return false;
+        }
+
+        // Update last_login_at in UTC.
+        $user->last_login_at = gmdate('Y-m-d H:i:s');
+        $user->save(false);
+
+        // Audit log entry.
+        try {
+            $log = new AuditLog();
+            $log->user_id = $user->id;
+            $log->action = 'login';
+            $log->entity_type = 'user';
+            $log->entity_id = (string) $user->id;
+            $log->ip_address = Yii::$app->request->getUserIP();
+            $log->user_agent = Yii::$app->request->getUserAgent();
+            $log->changes = null;
+            $log->save(false);
+        } catch (\Throwable $e) {
+            // Never block a successful login because of audit logging.
+        }
+
+        return true;
     }
 
     /**
@@ -78,5 +110,15 @@ class LoginForm extends Model
     public function getUser(): ?User
     {
         return $this->user;
+    }
+
+    /** @inheritdoc */
+    public function attributeLabels(): array
+    {
+        return [
+            'username' => Yii::t('app', 'Username or email'),
+            'password' => Yii::t('app', 'Password'),
+            'rememberMe' => Yii::t('app', 'Remember me'),
+        ];
     }
 }

@@ -7,6 +7,8 @@ namespace backend\controllers;
 use common\models\Delivery;
 use common\models\DeliveryAssignment;
 use common\models\Driver;
+use common\models\Payment;
+use common\models\OrderAddress;
 use common\models\Vehicle;
 use common\services\DeliveryService;
 use Yii;
@@ -17,6 +19,7 @@ use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
+use yii\web\Response;
 
 /**
  * Admin dispatch center (Step 4).
@@ -65,7 +68,7 @@ class DispatchController extends Controller
             ->asArray()
             ->all();
 
-        // Attach the order/customer/fee + active driver to each queue row.
+        // Attach the order/customer/fee + active driver + payment method to each queue row.
         foreach ($queue as &$row) {
             $row['status_label'] = Delivery::STATUS_MAP[$row['status']] ?? '?';
             $delivery = Delivery::find()->select(
@@ -81,7 +84,36 @@ class DispatchController extends Controller
                 ->where(['d.id' => $row['id']])
                 ->asArray()
                 ->one();
+
+            // Pickup / dropoff addresses for route display.
+            $pickupAddr = \common\models\OrderAddress::find()
+                ->where(['order_id' => $delivery['order_id'] ?? null, 'address_type' => \common\models\OrderAddress::TYPE_PICKUP])
+                ->one();
+            $dropoffAddr = \common\models\OrderAddress::find()
+                ->where(['order_id' => $delivery['order_id'] ?? null, 'address_type' => \common\models\OrderAddress::TYPE_DELIVERY])
+                ->one();
+
+            $row['pickup_address'] = $pickupAddr !== null ? ($pickupAddr->address_text . ', ' . $pickupAddr->district . ', ' . $pickupAddr->province) : '—';
+            $row['dropoff_address'] = $dropoffAddr !== null ? ($dropoffAddr->address_text . ', ' . $dropoffAddr->district . ', ' . $dropoffAddr->province) : '—';
+
             $row['order'] = $delivery;
+
+            // Payment method for the badge (from the order's payment record).
+            $row['payment_method'] = null;
+            if (!empty($delivery['id'])) {
+                $payment = \common\models\Payment::find()->where(['delivery_id' => $delivery['id']])->one();
+                $row['payment_method'] = $payment !== null ? $payment->payment_method : null;
+            }
+
+            // Map coords (from pickup/dropoff addresses) for the mini-map pins.
+            $row['x'] = 180; $row['y'] = 110;
+            $pickupAddr = \common\models\OrderAddress::find()
+                ->where(['order_id' => $delivery['order_id'], 'address_type' => \common\models\OrderAddress::TYPE_PICKUP])
+                ->one();
+            if ($pickupAddr !== null && $pickupAddr->latitude !== null && $pickupAddr->longitude !== null) {
+                $row['x'] = 100 + (float) $pickupAddr->longitude * 0.8;
+                $row['y'] = 100 + (float) $pickupAddr->latitude * 0.8;
+            }
         }
         unset($row);
 
@@ -134,13 +166,23 @@ class DispatchController extends Controller
         $post = Yii::$app->request->post('dispatch', []);
         $deliveryId = (int) ($post['delivery_id'] ?? 0);
         $driverId = (int) ($post['driver_id'] ?? 0);
-        $vehicleId = $post['vehicle_id'] !== '' && $post['vehicle_id'] !== null ? (int) $post['vehicle_id'] : null;
+        $vehicleId = ($post['vehicle_id'] ?? '') !== '' && ($post['vehicle_id'] ?? null) !== null ? (int) $post['vehicle_id'] : null;
 
-        $this->runService(
-            fn (DeliveryService $svc) => $svc->assignDriver($deliveryId, $driverId, $vehicleId, (int) Yii::$app->user->id),
-            $deliveryId,
-            'Delivery assigned.'
-        );
+        $ok = false;
+        try {
+            Yii::createObject(DeliveryService::class)->assignDriver($deliveryId, $driverId, $vehicleId, (int) Yii::$app->user->id);
+            $ok = true;
+            $msg = 'Delivery assigned.';
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $msg = $e->getMessage();
+        }
+
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return ['ok' => $ok, 'message' => $msg];
+        }
+
+        Yii::$app->session->setFlash($ok ? 'success' : 'error', $msg);
 
         return $this->redirect(['index', 'id' => $deliveryId]);
     }
@@ -150,11 +192,21 @@ class DispatchController extends Controller
      */
     public function actionConfirm(int $id)
     {
-        $this->runService(
-            fn (DeliveryService $svc) => $svc->confirmDelivery($id, (int) Yii::$app->user->id, 'Confirmed by dispatcher'),
-            $id,
-            'Delivery confirmed.'
-        );
+        $ok = false;
+        try {
+            Yii::createObject(DeliveryService::class)->confirmDelivery($id, (int) Yii::$app->user->id, 'Confirmed by dispatcher');
+            $ok = true;
+            $msg = 'Delivery confirmed.';
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $msg = $e->getMessage();
+        }
+
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return ['ok' => $ok, 'message' => $msg];
+        }
+
+        Yii::$app->session->setFlash($ok ? 'success' : 'error', $msg);
 
         return $this->redirect(['index', 'id' => $id]);
     }
@@ -164,11 +216,21 @@ class DispatchController extends Controller
      */
     public function actionReady(int $id)
     {
-        $this->runService(
-            fn (DeliveryService $svc) => $svc->markReadyForDispatch($id, (int) Yii::$app->user->id, 'Ready for dispatch'),
-            $id,
-            'Delivery marked ready for dispatch.'
-        );
+        $ok = false;
+        try {
+            Yii::createObject(DeliveryService::class)->markReadyForDispatch($id, (int) Yii::$app->user->id, 'Ready for dispatch');
+            $ok = true;
+            $msg = 'Delivery marked ready for dispatch.';
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $msg = $e->getMessage();
+        }
+
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return ['ok' => $ok, 'message' => $msg];
+        }
+
+        Yii::$app->session->setFlash($ok ? 'success' : 'error', $msg);
 
         return $this->redirect(['index', 'id' => $id]);
     }
@@ -179,11 +241,21 @@ class DispatchController extends Controller
     public function actionCancel(int $id)
     {
         $note = Yii::$app->request->post('note');
-        $this->runService(
-            fn (DeliveryService $svc) => $svc->cancelDelivery($id, (int) Yii::$app->user->id, $note ?: 'Cancelled by dispatcher'),
-            $id,
-            'Delivery cancelled.'
-        );
+        $ok = false;
+        try {
+            Yii::createObject(DeliveryService::class)->cancelDelivery($id, (int) Yii::$app->user->id, $note ?: 'Cancelled by dispatcher');
+            $ok = true;
+            $msg = 'Delivery cancelled.';
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $msg = $e->getMessage();
+        }
+
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return ['ok' => $ok, 'message' => $msg];
+        }
+
+        Yii::$app->session->setFlash($ok ? 'success' : 'error', $msg);
 
         return $this->redirect(['index']);
     }
@@ -195,17 +267,27 @@ class DispatchController extends Controller
     {
         $post = Yii::$app->request->post('return', []);
         $reason = (int) ($post['reason'] ?? 10);
-        $this->runService(
-            fn (DeliveryService $svc) => $svc->markReturned(
+        $ok = false;
+        try {
+            Yii::createObject(DeliveryService::class)->markReturned(
                 $id,
                 (int) Yii::$app->user->id,
                 $reason,
                 $post['reason_note'] ?? null,
                 $post['returned_to'] ?? null
-            ),
-            $id,
-            'Delivery returned to sender.'
-        );
+            );
+            $ok = true;
+            $msg = 'Delivery returned to sender.';
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $msg = $e->getMessage();
+        }
+
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return ['ok' => $ok, 'message' => $msg];
+        }
+
+        Yii::$app->session->setFlash($ok ? 'success' : 'error', $msg);
 
         return $this->redirect(['index']);
     }

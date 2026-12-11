@@ -9,7 +9,7 @@ $commonParamsLocal = require dirname(__DIR__, 2) . '/common/config/params-local.
 $config = [
     'id' => 'advanced-backend',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', 'languageSelector'],
     'controllerNamespace' => 'backend\controllers',
     'components' => [
         'request' => [
@@ -17,6 +17,9 @@ $config = [
             'cookieValidationKey' => 'b7-b4ckend-c0kie-v41d-3j6h-5g8f2a1c',
             'csrfParam' => '_csrf-backend',
             'enableCsrfValidation' => true,
+        ],
+        'languageSelector' => [
+            'class' => \common\components\LanguageSelector::class,
         ],
         'urlManager' => [
             'enablePrettyUrl' => true,

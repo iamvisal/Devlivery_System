@@ -1,0 +1,332 @@
+/* =========================================================================
+   KampuDelivery — Frontend (Customer Portal) Design Tokens & Components
+   Extracted from kampudelivery_modern_ui_prototype.html
+   NOTE: Shared component rules (.kd-panel, .kd-table, .kd-dot, .kd-filter-pill,
+   .kd-timeline base, @keyframes pulseMarker, .map-pulse, signature canvas,
+   footer) are defined in kampudispatch-frontend.css (loaded first). This file
+   adds only delivery-specific design tokens and unique components.
+   ========================================================================= */
+
+:root {
+  --kd-bg: #F7F8FA;
+  --kd-surface: #FFFFFF;
+  --kd-border: #E2E8F0;
+  --kd-navy: #0F172A;
+  --kd-navy-muted: #1E293B;
+  --kd-text: #0F172A;
+  --kd-text-muted: #64748B;
+  --kd-teal: #0D9488;
+  --kd-teal-hover: #0F766E;
+  --kd-teal-soft: #F0FDFA;
+  --kd-amber: #F59E0B;
+  --kd-amber-soft: #FFFBEB;
+  --kd-green: #16A34A;
+  --kd-green-soft: #F0FDF4;
+  --kd-red: #DC2626;
+  --kd-red-soft: #FEF2F2;
+  --kd-radius: 12px;
+  --kd-topbar-h: 64px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  background-color: var(--kd-bg);
+  color: var(--kd-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Topbar (64px) — Customer portal navbar */
+.kd-topbar {
+  height: var(--kd-topbar-h);
+  background-color: var(--kd-surface);
+  border-bottom: 1px solid var(--kd-border);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.kd-brand-mark {
+  width: 34px;
+  height: 34px;
+  background-color: var(--kd-navy);
+  color: #FFFFFF;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.kd-brand-mark .accent-dot {
+  color: var(--kd-teal);
+}
+
+/* Portal Switcher Pills (lang/currency/mode) */
+.kd-portal-switcher {
+  background-color: var(--kd-bg);
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  padding: 3px;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.kd-portal-btn {
+  border: 0;
+  background: transparent;
+  color: var(--kd-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kd-portal-btn:hover {
+  color: var(--kd-text);
+}
+
+.kd-portal-btn.active {
+  background-color: var(--kd-surface);
+  color: var(--kd-teal);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Compact Toggle Pills (Lang / Currency) */
+.kd-toggle-group {
+  background-color: var(--kd-bg);
+  border: 1px solid var(--kd-border);
+  border-radius: 8px;
+  padding: 2px;
+  display: inline-flex;
+}
+
+.kd-toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--kd-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kd-toggle-btn.active {
+  background-color: var(--kd-navy);
+  color: #FFFFFF;
+}
+
+/* User Profile Pill in Topbar */
+.kd-user-pill {
+  background-color: var(--kd-bg);
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  padding: 4px 6px 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kd-role-badge {
+  background-color: var(--kd-teal-soft);
+  color: var(--kd-teal);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Surfaces & Cards */
+.kd-card {
+  background-color: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.kd-btn-teal {
+  background-color: var(--kd-teal);
+  border-color: var(--kd-teal);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9px;
+  transition: background-color 0.15s ease;
+}
+
+.kd-btn-teal:hover,
+.kd-btn-teal:focus {
+  background-color: var(--kd-teal-hover);
+  border-color: var(--kd-teal-hover);
+  color: #FFFFFF;
+}
+
+.kd-btn-outline {
+  background-color: var(--kd-surface);
+  border: 1px solid var(--kd-border);
+  color: var(--kd-text);
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.kd-btn-outline:hover {
+  background-color: var(--kd-bg);
+  border-color: #CBD5E1;
+  color: var(--kd-text);
+}
+
+/* Focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--kd-teal) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.form-control, .form-select {
+  border-color: var(--kd-border);
+  border-radius: 9px;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--kd-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* Selectable Option Cards (Package / Payment) */
+.kd-option-card {
+  border: 1px solid var(--kd-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background-color: var(--kd-surface);
+}
+
+.kd-option-card:hover {
+  border-color: #94A3B8;
+}
+
+.kd-option-card.selected {
+  border-color: var(--kd-teal);
+  background-color: var(--kd-teal-soft);
+  box-shadow: 0 0 0 1px var(--kd-teal);
+}
+
+/* Status Badges (delivery theme) */
+.kd-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kd-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-pending { background: #F1F5F9; color: #334155; }
+.status-pending .kd-status-dot { background: #64748B; }
+
+.status-assigned, .status-accepted { background: #EFF6FF; color: #1D4ED8; }
+.status-assigned .kd-status-dot, .status-accepted .kd-status-dot { background: #2563EB; }
+
+.status-picked_up, .status-in_transit { background: var(--kd-amber-soft); color: #B45309; }
+.status-picked_up .kd-status-dot, .status-in_transit .kd-status-dot { background: var(--kd-amber); }
+
+.status-delivered { background: var(--kd-green-soft); color: #15803D; }
+.status-delivered .kd-status-dot { background: var(--kd-green); }
+
+.status-failed, .status-cancelled { background: var(--kd-red-soft); color: #B91C1C; }
+.status-failed .kd-status-dot, .status-cancelled .kd-status-dot { background: var(--kd-red); }
+
+/* Tracking Timeline (delivery theme: .kd-timeline-step) */
+.kd-timeline {
+  position: relative;
+  padding-left: 26px;
+}
+
+.kd-timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--kd-border);
+}
+
+.kd-timeline-step {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.kd-timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.kd-timeline-marker {
+  position: absolute;
+  left: -26px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kd-surface);
+  border: 2px solid var(--kd-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: transparent;
+}
+
+.kd-timeline-step.done .kd-timeline-marker {
+  background: var(--kd-teal);
+  border-color: var(--kd-teal);
+  color: #FFFFFF;
+}
+
+.kd-timeline-step.current .kd-timeline-marker {
+  background: var(--kd-amber);
+  border-color: var(--kd-amber);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+
+/* Responsive Mobile Table Tweaks */
+@media (max-width: 767.98px) {
+  .kd-topbar {
+    height: auto;
+    min-height: var(--kd-topbar-h);
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .kd-portal-btn span.portal-path {
+    display: none;
+  }
+}

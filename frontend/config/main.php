@@ -24,7 +24,30 @@ $config = [
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
-            'rules' => [],
+            'rules' => [
+                // Customer auth endpoints (CustomerAuthController).
+                'customer/login' => 'customer-auth/login',
+                'customer/register' => 'customer-auth/register',
+                'customer/verify-otp' => 'customer-auth/verify-otp',
+                'customer/logout' => 'customer-auth/logout',
+                'customer/unlock' => 'customer-auth/unlock',
+                // Customer dashboard/orders (CustomerController).
+                'customer' => 'customer/dashboard',
+                'customer/orders' => 'customer/orders',
+                'customer/view/<id:\d+>' => 'customer/view',
+                // Driver endpoints with path-parameter actions (default \w+ rule does not match <id> suffixes).
+                'driver/job/<id:\d+>' => 'driver/job',
+                'driver/accept/<id:\d+>' => 'driver/accept',
+                'driver/status/<id:\d+>' => 'driver/status',
+                'driver/attempt/<id:\d+>' => 'driver/attempt',
+                'driver/proof/<id:\d+>' => 'driver/proof',
+                'driver/return/<id:\d+>' => 'driver/return',
+                'driver/proof-submit/<id:\d+>' => 'driver/proof-submit',
+                'driver/proof-file/<id:\d+>' => 'driver/proof-file',
+                // Driver endpoints without path params.
+                'driver/dashboard' => 'driver/dashboard',
+                'driver/gps' => 'driver/gps',
+            ],
         ],
         // Own session/CSRF cookie so admin and driver logins never collide on :8080.
         'session' => [

@@ -21,6 +21,10 @@ $config = [
             'class' => \yii\caching\FileCache::class,
             'cachePath' => '@console/runtime/cache',
         ],
+        'authManager' => [
+            'class' => \yii\rbac\DbManager::class,
+            'cache' => 'cache',
+        ],
         'log' => [
             'targets' => [
                 [

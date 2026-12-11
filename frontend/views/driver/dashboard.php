@@ -8,6 +8,7 @@ declare(strict_types=1);
 /** @var common\models\Delivery[] $recent */
 
 use common\models\Delivery;
+use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -25,219 +26,271 @@ $statusColor = static function (int $status): string {
         default => 'secondary',
     };
 };
+
 ?>
-<div class="kd-mobile-frame" style="max-width: 100%; border: none; box-shadow: none; background: transparent;">
-    <!-- Mobile Header -->
-    <div class="kd-mobile-header">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <div class="d-flex align-items-center gap-2">
-                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center fw-bold"
-                     style="width: 38px; height: 38px; font-size: 0.9rem;">
-                    <?= strtoupper(substr(Html::encode($driver->driver_code), 0, 1)) ?>
-                </div>
-                <div>
-                    <div class="fw-semibold" style="font-size: 0.95rem;">
-                        <?= Html::encode($driver->user?->profile?->full_name ?? $driver->driver_code) ?>
-                    </div>
-                    <div class="font-mono-tabular text-secondary" style="font-size: 0.74rem; color: #94A3B8 !important;">
-                        <?= Html::encode($driver->license_number ?? '') ?> ·
-                        <?php
-                        $driverVehicle = \common\models\DriverVehicle::find()
-                            ->where(['driver_id' => $driver->id])
-                            ->one();
-                        $vehicle = $driverVehicle !== null ? \common\models\Vehicle::findOne($driverVehicle->vehicle_id) : null;
-                        ?>
-                        <?= Html::encode($vehicle?->plate_number ?? '') ?>
-                    </div>
-                </div>
-            </div>
-            <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
-                <input class="form-check-input" type="checkbox" role="switch" id="driverOnlineSwitch"
-                       checked onchange="kampuDriverToggleOnline(this.checked)"
-                       style="width: 2.6em; height: 1.35em; cursor: pointer;">
-                <label class="form-check-label small fw-semibold" for="driverOnlineSwitch"
-                       id="driverOnlineLabel" style="color: #34D399;">
-                    <?= Yii::t('app', 'Online') ?>
-                </label>
+<!-- =========================================================================
+     DRIVER MOBILE PORTAL — Matches prototype Portal 3 design tokens.
+     ========================================================================= -->
+<section id="portal-driver" class="py-4">
+    <div class="container-xl px-3 px-lg-4">
+
+        <!-- Desktop Frame Width Toggle -->
+        <div class="d-none d-md-flex justify-content-center mb-3">
+            <div class="kd-toggle-group">
+                <button type="button" class="kd-toggle-btn active" id="driverMobileViewBtn" onclick="kampuDriver.toggleDriverWidth(false)">
+                    <i class="bi bi-phone me-1"></i>
+                    <span data-i18n="drv_mobile_view"><?= Yii::t('app', 'Mobile frame') ?></span>
+                </button>
+                <button type="button" class="kd-toggle-btn" id="driverWideViewBtn" onclick="kampuDriver.toggleDriverWidth(true)">
+                    <i class="bi bi-tablet-landscape me-1"></i>
+                    <span data-i18n="drv_wide_view"><?= Yii::t('app', 'Expanded view') ?></span>
+                </button>
             </div>
         </div>
 
-        <!-- Driver Earnings & COD Summary -->
-        <div class="row g-2 text-center">
-            <div class="col-6">
-                <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
-                    <div class="small" style="color: #94A3B8; font-size: 0.72rem;" data-i18n="driver_earnings">
-                        <?= Yii::t('app', "Today's earnings") ?>
-                    </div>
-                    <div class="fw-bold font-mono-tabular" id="driverEarningsVal">$0.00</div>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="p-2 rounded" style="background: rgba(255,255,255,0.08);">
-                    <div class="small" style="color: #94A3B8; font-size: 0.72rem;" data-i18n="driver_cod">
-                        <?= Yii::t('app', 'COD cash in hand') ?>
-                    </div>
-                    <div class="fw-bold font-mono-tabular text-warning" id="driverCodVal">$0.00</div>
-                </div>
-            </div>
-        </div>
-    </div>
+        <div class="kd-driver-frame" id="driverFrame">
 
-    <!-- Mobile Body -->
-    <div class="p-3" id="driverJobContainer">
-        <?php $gpsActive = $active !== []; ?>
-        <?php $gpsTitle = 'Live GPS'; ?>
-        <?php require __DIR__ . '/_gps.php'; ?>
-
-        <?php if ($active === []): ?>
-            <div class="kd-panel p-4 text-center">
-                <div style="font-size: 2rem">&#128236;</div>
-                <div class="fw-semibold mt-2"><?= Yii::t('app', 'No active jobs') ?></div>
-                <p class="small text-muted mb-3">
-                    <?= Yii::t('app', 'New dispatches will appear here. Open Admin Dispatch to assign a job.') ?>
-                </p>
-            </div>
-        <?php endif; ?>
-
-        <?php foreach ($active as $delivery): ?>
-            <?php $status = (int) $delivery->status; ?>
-            <div class="kd-panel p-3 mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small fw-semibold text-muted"><?= Yii::t('app', 'Active Job') ?></span>
-                    <span class="badge text-bg-<?= $statusColor($status) ?> fs-6">
-                        <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
-                    </span>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-start pb-2 mb-2 border-bottom">
-                    <div>
-                        <div class="font-mono-tabular fw-bold fs-6"><?= Html::encode($delivery->delivery_code) ?></div>
-                        <div class="small text-muted">
-                            <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+            <!-- Driver Header Card -->
+            <div class="kd-card p-3 mb-3"
+                 style="background: var(--kd-navy); color: #FFFFFF; border-color: var(--kd-navy);">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                             style="width:42px;height:42px;background:var(--kd-teal);color:#fff;">
+                            <?= strtoupper(substr(Html::encode($driver->driver_code), 0, 1)) ?>
+                        </div>
+                        <div>
+                            <div class="fw-bold" style="font-size:0.95rem;">
+                                <?= Html::encode($driver->user?->profile?->full_name ?? $driver->driver_code) ?>
+                            </div>
+                            <div class="small text-secondary font-mono">
+                                <?= Html::encode($driver->license_number ?? '') ?>
+                            </div>
                         </div>
                     </div>
-                    <div class="text-end">
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="driverOnlineSwitch" checked
+                               onchange="kampuDriver.toggleDriverOnline(this.checked)"
+                               style="width:2.6em;height:1.35em;cursor:pointer;">
+                        <label class="form-check-label small fw-semibold ms-1" for="driverOnlineSwitch"
+                               id="driverOnlineLabel">
+                            <?= Yii::t('app', 'Online') ?>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Earnings & COD Summary -->
+                <div class="row g-2">
+                    <div class="col-6">
+                        <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.08);">
+                            <div class="small text-secondary" style="font-size:0.75rem;" data-i18n="drv_earnings">
+                                <?= Yii::t("app", "Today's earnings") ?>
+                            </div>
+                            <div class="fw-bold font-mono fs-6" id="driverEarningsVal">$0.00</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2 rounded-3" style="background: rgba(245,158,11,0.16);">
+                            <div class="small" style="font-size:0.75rem; color:#FCD34D;" data-i18n="drv_cod">
+                                <?= Yii::t('app', 'COD cash collected') ?>
+                            </div>
+                            <div class="fw-bold font-mono fs-6 text-warning" id="driverCodVal">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Jobs Header -->
+            <div class="d-flex align-items-center justify-content-between mb-2 px-1">
+                <h2 class="h6 fw-bold mb-0" data-i18n="drv_assigned_jobs"><?= Yii::t('app', 'Assigned jobs') ?></h2>
+                <span class="badge rounded-pill text-bg-dark font-mono" id="driverJobCountBadge">
+                    <?= count($active) ?>
+                </span>
+            </div>
+
+            <!-- Driver Job Cards List -->
+            <div class="d-flex flex-column gap-3" id="driverJobsContainer">
+                <?php $gpsActive = $active !== []; ?>
+                <?php $gpsTitle = 'Live GPS'; ?>
+                <?php require __DIR__ . '/_gps.php'; ?>
+
+                <?php if ($active === []): ?>
+                    <div class="kd-card p-4 text-center text-muted small">
+                        <div style="font-size: 2rem;">&#128236;</div>
+                        <div class="fw-semibold mt-2"><?= Yii::t('app', 'No active jobs') ?></div>
+                        <p class="small mb-3">
+                            <?= Yii::t('app', 'New dispatches will appear here. Open Admin Dispatch to assign a job.') ?>
+                        </p>
+                    </div>
+                <?php endif; ?>
+
+                <?php foreach ($active as $delivery): ?>
+                    <?php $status = (int) $delivery->status; ?>
+                    <div class="kd-card p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="font-mono fw-bold"><?= Html::encode($delivery->delivery_code) ?></span>
+                            <span class="kd-status status-<?= match (true) {
+                                $status === Delivery::STATUS_ASSIGNED => 'assigned',
+                                $status === Delivery::STATUS_ACCEPTED => 'accepted',
+                                $status === Delivery::STATUS_PICKED_UP => 'picked_up',
+                                $status === Delivery::STATUS_IN_TRANSIT => 'in_transit',
+                                $status === Delivery::STATUS_DELIVERED => 'delivered',
+                                $status === Delivery::STATUS_FAILED => 'failed',
+                                default => 'pending',
+                            } ?>">
+                                <span class="kd-status-dot"></span>
+                                <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                            </span>
+                        </div>
+
+                        <div class="small mb-2">
+                            <div class="d-flex gap-2 mb-1">
+                                <i class="bi bi-circle-fill text-dark mt-1" style="font-size:0.55rem;"></i>
+                                <div><strong><?= Yii::t('app', 'Pickup') ?>:</strong>
+                                    <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <i class="bi bi-geo-alt-fill mt-1" style="color:var(--kd-teal);font-size:0.8rem;"></i>
+                                <div><strong><?= Yii::t('app', 'Drop-off') ?>:</strong>
+                                    <?= Html::encode($delivery->order?->customer?->name ?? '') ?>
+                                </div>
+                            </div>
+                        </div>
+
                         <?php
                         $payment = $delivery->payment;
                         $paymentMethod = $payment !== null ? $payment->payment_method : 'cod';
                         $paymentAmount = $payment !== null ? (float) $payment->amount : (float) ($delivery->fee ?? 0);
+                        $codUsd = ($paymentMethod === 'cod') ? $paymentAmount : 0;
                         ?>
-                        <?php if ($paymentMethod === 'cod'): ?>
-                            <div class="small text-muted"><?= Yii::t('app', 'Collect COD') ?></div>
-                            <div class="font-mono-tabular fw-bold text-danger">
-                                <?= number_format($paymentAmount, 2) ?> <?= Html::encode($delivery->currency ?? 'USD') ?>
+                        <?php if ($codUsd > 0): ?>
+                            <div class="p-2 rounded-3 mb-3 small fw-semibold d-flex align-items-center justify-content-between"
+                                 style="background:var(--kd-amber-soft);color:#B45309;border:1px solid rgba(245,158,11,0.3);">
+                                <span><i class="bi bi-cash-coin me-1"></i><?= Yii::t('app', 'Collect COD') ?></span>
+                                <span class="font-mono"><?= number_format($codUsd, 2) ?> USD</span>
                             </div>
-                        <?php else: ?>
-                            <span class="kd-badge kd-badge-delivered">
-                                <?= Yii::t('app', 'Paid') ?> via <?= Html::encode(ucfirst($paymentMethod)) ?>
-                            </span>
                         <?php endif; ?>
-                    </div>
-                </div>
 
-                <div class="mb-2 p-2 rounded border" style="background: var(--kd-canvas);">
-                    <div class="small text-muted"><i class="bi bi-record-circle text-primary me-1"></i><?= Yii::t('app', 'Pickup') ?></div>
-                    <div class="fw-semibold small">
-                        <?php
-                        $pickup = \common\models\OrderAddress::find()
-                            ->where(['order_id' => $delivery->order_id, 'address_type' => \common\models\OrderAddress::TYPE_PICKUP])
-                            ->one();
-                        ?>
-                        <?= Html::encode($pickup?->address_text ?? '—') ?>
+                        <div class="d-flex gap-2">
+                            <a href="tel:<?= Html::encode($delivery->order?->customer?->phone ?? '') ?>"
+                               class="btn kd-btn-outline btn-sm px-3 py-2"
+                               onclick="kampuDriver.showToast('Calling ...'); return false;">
+                                <i class="bi bi-telephone"></i>
+                            </a>
+                            <?php
+                            $nextAction = [
+                                Delivery::STATUS_ASSIGNED => ['label' => 'Accept Job', 'next' => Delivery::STATUS_ACCEPTED, 'icon' => 'bi-check-lg'],
+                                Delivery::STATUS_ACCEPTED => ['label' => 'Mark Picked Up', 'next' => Delivery::STATUS_PICKED_UP, 'icon' => 'bi-box-arrow-up'],
+                                Delivery::STATUS_PICKED_UP => ['label' => 'Start Transit', 'next' => Delivery::STATUS_IN_TRANSIT, 'icon' => 'bi-scooter'],
+                                Delivery::STATUS_IN_TRANSIT => ['label' => 'Complete Delivery / POD', 'next' => 'pod', 'icon' => 'bi-pen'],
+                            ];
+                            if (isset($nextAction[$status])): ?>
+                                <?php if ($nextAction[$status]['next'] === 'pod'): ?>
+                                    <button type="button" class="btn kd-btn-teal flex-grow-1 py-2"
+                                            onclick="kampuDriver.openPodModal(<?= (int) $delivery->id ?>, '<?= Html::encode($delivery->delivery_code) ?>')">
+                                        <i class="bi bi-pen me-1"></i>
+                                        <?= Yii::t('app', 'Complete Delivery') ?>
+                                    </button>
+                                <?php else: ?>
+                                    <?php ActiveForm::begin([
+                                        'method' => 'post',
+                                        'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => $nextAction[$status]['next']]),
+                                        'options' => ['class' => 'd-inline'],
+                                    ]); ?>
+                                    <button class="btn kd-btn-teal flex-grow-1 py-2" type="submit">
+                                        <i class="bi <?= $nextAction[$status]['icon'] ?> me-1"></i>
+                                        <?= Yii::t('app', $nextAction[$status]['label']) ?>
+                                    </button>
+                                    <?php ActiveForm::end(); ?>
+                                <?php endif; ?>
+                            <?php elseif ($status === Delivery::STATUS_ARRIVED): ?>
+                                <a class="btn kd-btn-teal flex-grow-1 py-2"
+                                   href="<?= Url::toRoute(['driver/proof', 'id' => $delivery->id]) ?>">
+                                    <i class="bi bi-pen me-1"></i>
+                                    <?= Yii::t('app', 'Complete delivery') ?>
+                                </a>
+                            <?php else: ?>
+                                <div class="flex-grow-1 text-center py-2 rounded-3 small fw-semibold"
+                                     style="background:var(--kd-green-soft);color:var(--kd-green);">
+                                    <i class="bi bi-patch-check-fill me-1"></i>
+                                    <?= Yii::t('app', 'Delivered') ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                </div>
+                <?php endforeach; ?>
 
-                <div class="mb-3 p-2 rounded border" style="background: var(--kd-canvas);">
-                    <div class="small text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i><?= Yii::t('app', 'Dropoff') ?></div>
-                    <div class="fw-semibold small">
-                        <?php
-                        $dropoff = \common\models\OrderAddress::find()
-                            ->where(['order_id' => $delivery->order_id, 'address_type' => \common\models\OrderAddress::TYPE_DELIVERY])
-                            ->one();
-                        ?>
-                        <?= Html::encode($dropoff?->address_text ?? '—') ?>
-                    </div>
-                    <div class="small text-muted font-mono-tabular mt-1">
-                        <?= Html::encode($delivery->order?->customer?->phone ?? '') ?>
-                    </div>
-                </div>
-
-                <div class="d-flex gap-2 mb-3">
-                    <button class="btn btn-sm btn-default-waybill flex-fill"
-                            onclick="kampu.toast('<?= Yii::t('app', 'Calling') ?> ...')">
-                        <i class="bi bi-telephone me-1"></i><?= Yii::t('app', 'Call') ?>
-                    </button>
-                    <button class="btn btn-sm btn-default-waybill flex-fill"
-                            onclick="kampu.toast('<?= Yii::t('app', 'Opening navigation') ?>...')">
-                        <i class="bi bi-compass me-1"></i><?= Yii::t('app', 'Navigate') ?>
-                    </button>
-                </div>
-
-                <!-- Primary Lifecycle Stepper Action -->
-                <?php if ($status === Delivery::STATUS_ASSIGNED): ?>
-                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/accept', 'id' => $delivery->id])]); ?>
-                    <button class="btn btn-success w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
-                        &#10003; <?= Yii::t('app', 'Accept this job') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
-                <?php elseif ($status === Delivery::STATUS_ACCEPTED): ?>
-                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_GOING_TO_PICKUP])]); ?>
-                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
-                        &#128708; <?= Yii::t('app', 'Heading to pickup') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
-                <?php elseif ($status === Delivery::STATUS_GOING_TO_PICKUP): ?>
-                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_PICKED_UP])]); ?>
-                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
-                        &#128230; <?= Yii::t('app', 'Mark picked up') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
-                <?php elseif ($status === Delivery::STATUS_PICKED_UP): ?>
-                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_IN_TRANSIT])]); ?>
-                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
-                        &#128661; <?= Yii::t('app', 'Start transit') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
-                <?php elseif ($status === Delivery::STATUS_IN_TRANSIT): ?>
-                    <?php \yii\bootstrap5\ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => Delivery::STATUS_ARRIVED])]); ?>
-                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2 job-btn" type="submit">
-                        &#128205; <?= Yii::t('app', 'Arrived at customer') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                    <?php \yii\bootstrap5\ActiveForm::end(); ?>
-                <?php elseif ($status === Delivery::STATUS_ARRIVED): ?>
-                    <a class="btn btn-success w-100 py-2 fw-semibold mb-2 job-btn"
-                       href="<?= Url::toRoute(['driver/proof', 'id' => $delivery->id]) ?>">
-                        &#128247; <?= Yii::t('app', 'Complete delivery') ?> <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
-                    <a class="btn btn-outline-danger w-100 job-btn mb-3"
-                       href="<?= Url::toRoute(['driver/attempt', 'id' => $delivery->id]) ?>">
-                        <?= Yii::t('app', 'Report failed attempt') ?>
-                    </a>
+                <?php if ($recent !== []): ?>
+                    <h2 class="h6 fw-bold text-muted text-uppercase mt-4 mb-2"
+                        data-i18n="drv_recent"><?= Yii::t('app', 'Recently finished') ?></h2>
+                    <?php foreach ($recent as $delivery): ?>
+                        <?php $status = (int) $delivery->status; ?>
+                        <div class="border rounded-3 d-flex align-items-center gap-2 p-3 mb-2">
+                            <span class="flex-grow-1 small">
+                                <?= Html::encode($delivery->delivery_code) ?>
+                                <span class="badge bg-<?= $statusColor($status) ?> ms-1">
+                                    <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
+                                </span>
+                            </span>
+                            <a class="btn btn-sm btn-outline-secondary" href="<?= Url::toRoute(['driver/job', 'id' => $delivery->id]) ?>">
+                                <?= Yii::t('app', 'View') ?>
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
                 <?php endif; ?>
-                <button class="btn btn-sm btn-outline-danger w-100"
-                        onclick="kampu.toast('<?= Yii::t('app', 'Failed attempt logged') ?>.')">
-                    <?= Yii::t('app', 'Report failed attempt') ?>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POD Modal (Signature Pad + Photo) -->
+<div class="modal fade" id="podModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" data-i18n="pod_title"><?= Yii::t('app', 'Proof of Delivery (POD)') ?></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
+            </div>
+            <div class="modal-body">
+                <div class="small text-muted mb-3">
+                    <?= Yii::t('app', 'Order') ?> <strong class="font-mono text-dark" id="podOrderCode">KMP-XXXX</strong>
+                </div>
+
+                <!-- Photo Upload -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold" data-i18n="pod_photo"><?= Yii::t('app', 'Delivery photo') ?></label>
+                    <input type="file" class="form-control form-control-sm" id="podPhotoInput" accept="image/*"
+                           onchange="kampuDriver.previewPodPhoto(event)">
+                    <div id="podPhotoPreviewWrap" class="mt-2 d-none">
+                        <img id="podPhotoPreview" alt="POD Preview" class="img-fluid rounded-3 border"
+                             style="max-height:130px; object-fit:cover;">
+                    </div>
+                </div>
+
+                <!-- Signature Pad -->
+                <div class="mb-2">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label class="form-label small fw-semibold mb-0" data-i18n="pod_signature"><?= Yii::t('app', 'Recipient signature') ?></label>
+                        <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 text-danger"
+                                onclick="kampuDriver.clearSignaturePad()">
+                            <?= Yii::t('app', 'Clear') ?>
+                        </button>
+                    </div>
+                    <canvas id="podSignatureCanvas"></canvas>
+                    <div class="form-text"><?= Yii::t('app', 'Sign with mouse or finger inside the box.') ?></div>
+                </div>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn kd-btn-outline" data-bs-dismiss="modal">
+                    <?= Yii::t('app', 'Cancel') ?>
+                </button>
+                <button type="button" class="btn kd-btn-teal" onclick="kampuDriver.submitPodDelivery()">
+                    <i class="bi bi-check2-circle me-1"></i>
+                    <span data-i18n="pod_confirm"><?= Yii::t('app', 'Confirm Delivery') ?></span>
                 </button>
             </div>
-        <?php endforeach; ?>
-
-        <?php if ($recent !== []): ?>
-            <h2 class="h6 fw-bold text-muted text-uppercase mt-4 mb-2"><?= Yii::t('app', 'Recently finished') ?></h2>
-            <?php foreach ($recent as $delivery): ?>
-                <?php $status = (int) $delivery->status; ?>
-                <div class="border rounded-3 d-flex align-items-center gap-2 p-3 mb-2">
-                    <span class="flex-grow-1 small">
-                        <?= Html::encode($delivery->delivery_code) ?>
-                        <span class="badge bg-<?= $statusColor($status) ?> ms-1">
-                            <?= Html::encode(Delivery::STATUS_MAP[$status] ?? '?') ?>
-                        </span>
-                    </span>
-                    <a class="btn btn-sm btn-outline-secondary" href="<?= Url::toRoute(['driver/job', 'id' => $delivery->id]) ?>">
-                        <?= Yii::t('app', 'View') ?>
-                    </a>
-                </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
+        </div>
     </div>
 </div>
 
@@ -246,13 +299,190 @@ $statusColor = static function (int $status): string {
 </style>
 
 <script>
-/* Driver dashboard JS — online toggle (local UI only; backend endpoint wired in a later step). */
+/* Driver portal page JS — prototype behavior wired to Yii2 endpoints. */
 (function () {
-    window.kampuDriverToggleOnline = function (isOnline) {
+    const KHR_RATE = 4100;
+
+    const kampuDriver = {
+        lang: 'en',
+        currency: 'USD',
+        driverOnline: true,
+        podOrderId: null,
+        podHasSignature: false,
+    };
+
+    function t(key) {
+        const map = {
+            'drv_mobile_view': '<?= Yii::t('app', 'Mobile frame') ?>',
+            'drv_wide_view': '<?= Yii::t('app', 'Expanded view') ?>',
+            'drv_earnings': '<?= Yii::t("app", "Today's earnings") ?>',
+            'drv_cod': '<?= Yii::t('app', 'COD cash collected') ?>',
+            'drv_assigned_jobs': '<?= Yii::t('app', 'Assigned jobs') ?>',
+            'drv_recent': '<?= Yii::t('app', 'Recently finished') ?>',
+            'pod_title': '<?= Yii::t('app', 'Proof of Delivery (POD)') ?>',
+            'pod_photo': '<?= Yii::t('app', 'Delivery photo') ?>',
+            'pod_signature': '<?= Yii::t('app', 'Recipient signature') ?>',
+            'pod_confirm': '<?= Yii::t('app', 'Confirm Delivery') ?>',
+            'accept_job': '<?= Yii::t('app', 'Accept Job') ?>',
+            'mark_picked_up': '<?= Yii::t('app', 'Mark Picked Up') ?>',
+            'start_transit': '<?= Yii::t('app', 'Start Transit') ?>',
+            'complete_delivery': '<?= Yii::t('app', 'Complete Delivery') ?>',
+        };
+        return map[key] || key;
+    }
+
+    function formatMoney(usd) {
+        if (kampuDriver.currency === 'KHR') {
+            const khr = Math.round(usd * KHR_RATE);
+            return khr.toLocaleString('en-US') + ' ៛';
+        }
+        return '$' + Number(usd).toFixed(2);
+    }
+
+    kampuDriver.toggleDriverWidth = function (expanded) {
+        document.getElementById('driverFrame').classList.toggle('expanded', expanded);
+        document.getElementById('driverMobileViewBtn').classList.toggle('active', !expanded);
+        document.getElementById('driverWideViewBtn').classList.toggle('active', expanded);
+    };
+
+    kampuDriver.toggleDriverOnline = function (isOnline) {
+        kampuDriver.driverOnline = isOnline;
         const label = document.getElementById('driverOnlineLabel');
         label.textContent = isOnline ? '<?= Yii::t('app', 'Online') ?>' : '<?= Yii::t('app', 'Offline') ?>';
         label.style.color = isOnline ? '#34D399' : '#94A3B8';
-        kampu.toast('Driver availability set to ' + (isOnline ? 'online' : 'offline') + '.');
+        kampuDriver.showToast(isOnline ? '<?= Yii::t('app', 'Driver online') ?>' : '<?= Yii::t('app', 'Driver offline') ?>');
     };
+
+    kampuDriver.showToast = function (message, type = 'teal') {
+        const container = document.getElementById('toastContainer') ||
+            (() => { const c = document.createElement('div'); c.id = 'toastContainer'; c.className = 'toast-container position-fixed bottom-0 end-0 p-3'; c.style.zIndex = 1090; document.body.appendChild(c); return c; })();
+        const bg = type === 'danger' ? 'text-bg-danger' : (type === 'warning' ? 'text-bg-warning' : 'text-bg-dark');
+        const el = document.createElement('div');
+        el.className = `toast align-items-center ${bg} border-0 rounded-3`;
+        el.setAttribute('role', 'alert');
+        el.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body small fw-semibold">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>`;
+        container.appendChild(el);
+        const toast = new bootstrap.Toast(el, { delay: 3200 });
+        toast.show();
+        el.addEventListener('hidden.bs.toast', () => el.remove());
+    };
+
+    kampuDriver.openPodModal = function (orderId, orderCode) {
+        kampuDriver.podOrderId = orderId;
+        kampuDriver.podHasSignature = false;
+        document.getElementById('podOrderCode').textContent = orderCode;
+        document.getElementById('podPhotoInput').value = '';
+        document.getElementById('podPhotoPreviewWrap').classList.add('d-none');
+        const modalEl = document.getElementById('podModal');
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+        modalEl.addEventListener('shown.bs.modal', kampuDriver.initSignatureCanvas, { once: true });
+    };
+
+    /* HTML5 Canvas Signature Pad */
+    let sigCanvas, sigCtx, isDrawing = false;
+
+    kampuDriver.initSignatureCanvas = function () {
+        sigCanvas = document.getElementById('podSignatureCanvas');
+        const rect = sigCanvas.getBoundingClientRect();
+        sigCanvas.width = rect.width;
+        sigCanvas.height = rect.height;
+        sigCtx = sigCanvas.getContext('2d');
+        sigCtx.lineWidth = 2.4;
+        sigCtx.lineCap = 'round';
+        sigCtx.strokeStyle = '#0F172A';
+        kampuDriver.podHasSignature = false;
+
+        const getPos = (e) => {
+            const r = sigCanvas.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+
+        sigCanvas.onpointerdown = (e) => {
+            isDrawing = true;
+            kampuDriver.podHasSignature = true;
+            sigCanvas.setPointerCapture(e.pointerId);
+            const p = getPos(e);
+            sigCtx.beginPath();
+            sigCtx.moveTo(p.x, p.y);
+        };
+        sigCanvas.onpointermove = (e) => {
+            if (!isDrawing) return;
+            const p = getPos(e);
+            sigCtx.lineTo(p.x, p.y);
+            sigCtx.stroke();
+        };
+        sigCanvas.onpointerup = () => { isDrawing = false; };
+        sigCanvas.onpointercancel = () => { isDrawing = false; };
+    };
+
+    kampuDriver.clearSignaturePad = function () {
+        if (sigCtx && sigCanvas) {
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            kampuDriver.podHasSignature = false;
+        }
+    };
+
+    kampuDriver.previewPodPhoto = function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            document.getElementById('podPhotoPreview').src = ev.target.result;
+            document.getElementById('podPhotoPreviewWrap').classList.remove('d-none');
+        };
+        reader.readAsDataURL(file);
+    };
+
+    kampuDriver.submitPodDelivery = function () {
+        if (!kampuDriver.podHasSignature) {
+            kampuDriver.showToast('<?= Yii::t('app', 'Please capture the recipient signature first.') ?>', 'warning');
+            return;
+        }
+        const deliveryId = kampuDriver.podOrderId;
+        const sigData = sigCanvas.toDataURL('image/png');
+
+        const formData = new FormData();
+        formData.append('<?= Yii::$app->request->csrfParam ?>', '<?= Yii::$app->request->csrfToken ?>');
+        formData.append('signature', sigData);
+        formData.append('photo', document.getElementById('podPhotoInput').files[0] || '');
+
+        // Latitude/longitude optional; try geolocation if available.
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (pos) {
+                formData.append('proof[latitude]', pos.coords.latitude.toFixed(7));
+                formData.append('proof[longitude]', pos.coords.longitude.toFixed(7));
+                kampuDriver.doSubmitPod(deliveryId, formData);
+            }, function () {
+                kampuDriver.doSubmitPod(deliveryId, formData);
+            });
+        } else {
+            kampuDriver.doSubmitPod(deliveryId, formData);
+        }
+    };
+
+    kampuDriver.doSubmitPod = function (deliveryId, formData) {
+        fetch('<?= Url::toRoute(['driver/proof-submit', 'id' => 0]) ?>'.replace('/0', '/' + deliveryId), {
+            method: 'POST',
+            body: formData,
+        }).then(async (resp) => {
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || !data.ok) throw new Error(data.error || 'Server error');
+            bootstrap.Modal.getInstance(document.getElementById('podModal')).hide();
+            kampuDriver.showToast(data.message || '<?= Yii::t('app', 'Delivery confirmed with POD signature!') ?>');
+            location.reload();
+        }).catch((err) => {
+            kampuDriver.showToast(err.message || '<?= Yii::t('app', 'Failed to submit POD.') ?>', 'danger');
+            console.error(err);
+        });
+    };
+
+    window.kampuDriver = kampuDriver;
+
+    document.addEventListener('DOMContentLoaded', () => {});
 })();
 </script>

@@ -45,7 +45,7 @@ class DriverCashCollectionController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['reconcileDriverCash'],
                     ],
                 ],
             ],

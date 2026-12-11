@@ -15,8 +15,8 @@ use yii\bootstrap5\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Payments Report';
-$this->params['breadcrumbs'][] = ['label' => 'Reports', 'url' => ['index']];
+$this->title = Yii::t('app', 'Payments Report');
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Reports'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 
 $fromDate = substr($range['from'], 0, 10);

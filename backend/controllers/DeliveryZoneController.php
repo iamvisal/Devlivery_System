@@ -30,7 +30,7 @@ class DeliveryZoneController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['manageOrders'],
                     ],
                 ],
             ],

@@ -78,4 +78,12 @@ class UserProfile extends ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * Relation: driver (the driver profile linked to this user, if any).
+     */
+    public function getDriver()
+    {
+        return $this->hasOne(Driver::class, ['user_id' => 'id']);
+    }
+
 }

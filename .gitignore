@@ -44,6 +44,7 @@ tests/_support/_generated
 /api/runtime/*
 /common/runtime/*
 /console/runtime/*
+/common/console/runtime/*
 !*/assets/.gitkeep
 !*/runtime/.gitkeep
 
@@ -52,3 +53,38 @@ tests/_support/_generated
 /storage/signatures/*
 /storage/documents/*
 !/storage/*/.gitkeep
+
+# Node dependencies (websocket dev server)
+websocket/server/node_modules/
+
+# Root-level asset publish cache
+/assets/
+
+# One-off debug / curl capture artifacts (dev-only, not shipped)
+/admin*.html
+/customerlogin.html
+/ddash.html
+/driver*.html
+/apilogin_form.txt
+/apilogin_out.txt
+/cadminauth*.txt
+/cadmindash.txt
+/cdriver*.txt
+/cjob.txt
+/cproof.txt
+/cookies.txt
+/cookies-admin.txt
+/drvapi.txt
+/jsonlogin.txt
+/AUDIT_REPORT.html
+
+# One-off probe / fix scripts
+/probe_*.php
+/fix_number_format.php
+/check_runtime_alias.php
+/add_timestamp_behaviors.php
+
+# Server + test client scratch
+/server.err
+/server.out
+/websocket/server/test-client.js

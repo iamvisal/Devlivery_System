@@ -203,11 +203,13 @@ body.lang-km {
   color: #FFFFFF;
 }
 
-/* Admin Layout: Sidebar + Workspace */
+/* Admin Layout: Sidebar + Workspace — flex row so sidebar and workspace sit side-by-side;
+   footer sits below because body is flex-column with min-vh-100 */
 .kd-admin-shell {
   display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 54px);
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
 }
 
 .kd-sidebar {

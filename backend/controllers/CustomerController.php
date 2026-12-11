@@ -33,7 +33,7 @@ class CustomerController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['manageCustomers'],
                     ],
                 ],
             ],

@@ -1,0 +1,112 @@
+/* =========================================================================
+   KampuDelivery — Backend (Admin Dispatch Portal) Design Tokens & Components
+   Extracted from kampudelivery_modern_ui_prototype.html
+   Admin shell, dark navy sidebar, offcanvas drawer, sidebar links,
+   driver frame width toggle, footer.
+   ========================================================================= */
+
+:root {
+  --kd-bg: #F7F8FA;
+  --kd-surface: #FFFFFF;
+  --kd-border: #E2E8F0;
+  --kd-navy: #0F172A;
+  --kd-navy-muted: #1E293B;
+  --kd-text: #0F172A;
+  --kd-text-muted: #64748B;
+  --kd-teal: #0D9488;
+  --kd-teal-hover: #0F766E;
+  --kd-teal-soft: #F0FDFA;
+  --kd-amber: #F59E0B;
+  --kd-amber-soft: #FFFBEB;
+  --kd-green: #16A34A;
+  --kd-green-soft: #F0FDF4;
+  --kd-red: #DC2626;
+  --kd-red-soft: #FEF2F2;
+  --kd-radius: 12px;
+  --kd-topbar-h: 64px;
+}
+
+body.kd-admin-body {
+  font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+  background-color: var(--kd-bg);
+  color: var(--kd-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Admin Layout: Sidebar + Workspace — flex row so sidebar and workspace sit side-by-side;
+   footer sits below because body is flex-column with min-vh-100 */
+.kd-admin-shell {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Desktop Left Sidebar (248px Dark Navy) */
+.kd-sidebar {
+  width: 248px;
+  background-color: var(--kd-navy);
+  color: #CBD5E1;
+  flex-shrink: 0;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kd-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #94A3B8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+  transition: all 0.15s ease;
+}
+
+.kd-sidebar-link:hover {
+  background-color: var(--kd-navy-muted);
+  color: #FFFFFF;
+}
+
+.kd-sidebar-link.active {
+  background-color: var(--kd-teal);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Driver Mobile Frame */
+.kd-driver-frame {
+  max-width: 460px;
+  margin: 0 auto;
+  transition: max-width 0.2s ease;
+}
+
+.kd-driver-frame.expanded {
+  max-width: 960px;
+}
+
+/* Footer */
+.kd-footer {
+  background-color: var(--kd-surface);
+  border-top: 1px solid var(--kd-border);
+  font-size: 0.82rem;
+  color: var(--kd-text-muted);
+}
+
+/* SVG Map Animations */
+@keyframes pulseMarker {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseMarker 2s infinite;
+}

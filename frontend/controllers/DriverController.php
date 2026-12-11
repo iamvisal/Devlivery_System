@@ -22,6 +22,7 @@ use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\web\UploadedFile;
 
 /**
  * Driver mobile web (Step 4) + browser GPS ingestion (Step 5).
@@ -45,7 +46,7 @@ class DriverController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['driver'],
                     ],
                 ],
             ],
@@ -56,6 +57,7 @@ class DriverController extends Controller
                     'status' => ['post'],
                     'attempt' => ['post'],
                     'proof' => ['post'],
+                    'proof-submit' => ['post'],
                     'return' => ['post'],
                     'gps' => ['post'],
                 ],
@@ -251,6 +253,65 @@ class DriverController extends Controller
         );
 
         return $this->redirect(['job', 'id' => $id]);
+    }
+
+    /**
+     * AJAX Proof of Delivery submission from the driver dashboard POD
+     * modal (canvas signature + optional photo). Validates CSRF and
+     * runs through DeliveryService::captureProof().
+     */
+    public function actionProofSubmit(int $id)
+    {
+        $driver = $this->requireDriver();
+        $delivery = $this->findOwnedJob($id, $driver);
+
+        $response = Yii::$app->response;
+        $response->format = Response::FORMAT_JSON;
+
+        $photo = UploadedFile::getInstanceByName('photo');
+        $signatureData = Yii::$app->request->post('signature', null);
+        $post = Yii::$app->request->post('proof', []);
+
+        $latitude = isset($post['latitude']) && $post['latitude'] !== '' ? (float) $post['latitude'] : null;
+        $longitude = isset($post['longitude']) && $post['longitude'] !== '' ? (float) $post['longitude'] : null;
+
+        if ($photo === null || !$photo instanceof UploadedFile) {
+            $response->statusCode = 400;
+            return ['ok' => false, 'error' => 'A delivery photo is required.'];
+        }
+
+        // Convert base64 signature data URL to an UploadedFile if present.
+        $signatureFile = null;
+        if ($signatureData !== null && str_starts_with($signatureData, 'data:')) {
+            $parts = explode(';', $signatureData, 2);
+            $mime = str_replace('data:', '', $parts[0] ?? 'image/png');
+            $base64 = explode(',', $signatureData, 2)[1] ?? '';
+            $tempFile = tempnam(sys_get_temp_dir(), 'sig_') . '.png';
+            if (file_put_contents($tempFile, base64_decode($base64)) !== false) {
+                $signatureFile = new UploadedFile([
+                    'tempName' => $tempFile,
+                    'name' => 'signature.png',
+                    'type' => $mime,
+                    'size' => filesize($tempFile),
+                    'error' => UPLOAD_ERR_OK,
+                ]);
+            }
+        }
+
+        try {
+            Yii::createObject(DeliveryService::class)->captureProof(
+                $id,
+                $driver->id,
+                $photo,
+                $signatureFile,
+                $latitude,
+                $longitude
+            );
+            return ['ok' => true, 'message' => 'Delivery completed — POD captured.'];
+        } catch (InvalidCallException | NotSupportedException $e) {
+            $response->statusCode = 400;
+            return ['ok' => false, 'error' => $e->getMessage()];
+        }
     }
 
     /**

@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace common\models;
 
 use yii\db\ActiveRecord;
+use yii\db\Expression;
 use Yii;
 use yii\web\IdentityInterface;
 use yii\behaviors\TimestampBehavior;
+use yii\rbac\ManagerInterface;
 
 /**
  * This is the model class for table `{{%users}}`.
@@ -18,7 +20,14 @@ class User extends ActiveRecord implements IdentityInterface
 {
     const STATUS_DISABLED = 0;
     const STATUS_ACTIVE = 10;
-    const STATUS_MAP = [0 => "Disabled", 10 => "Active"];
+    const STATUS_INACTIVE = 20;
+    const STATUS_SUSPENDED = 30;
+    const STATUS_MAP = [
+        self::STATUS_DISABLED => "Disabled",
+        self::STATUS_ACTIVE   => "Active",
+        self::STATUS_INACTIVE => "Inactive",
+        self::STATUS_SUSPENDED => "Suspended",
+    ];
 
     /** @inheritdoc */
     public static function tableName(): string
@@ -109,12 +118,77 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      *
-     * Step 3 wires this to `{{%user_sessions}}` (sha256 token hash, unrevoked,
-     * unexpired) for API Bearer tokens.
+     * Resolves an API Bearer token against `{{%user_sessions}}`: token is
+     * sha256-hashed, must be unrevoked (`revoked_at IS NULL`) and unexpired
+     * (`expires_at > UTC_TIMESTAMP()`).
      */
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        return null;
+        if (!is_string($token) || $token === '') {
+            return null;
+        }
+
+        $session = UserSession::find()
+            ->where(['token_hash' => hash('sha256', $token)])
+            ->andWhere(['is', 'revoked_at', new \yii\db\Expression('NULL')])
+            ->andWhere(['>', 'expires_at', new \yii\db\Expression('UTC_TIMESTAMP()')])
+            ->one();
+
+        if ($session === null) {
+            return null;
+        }
+
+        return static::findIdentity($session->user_id);
+    }
+
+    /**
+     * Returns the human-readable RBAC role name of this user, or null when no
+     * role is assigned.
+     */
+    public function getRoleName(): ?string
+    {
+        $auth = Yii::$app->get('authManager', false);
+        if ($auth === null || !$auth instanceof \yii\rbac\ManagerInterface) {
+            return null;
+        }
+
+        $assignments = $auth->getAssignments((int) $this->id);
+        if ($assignments === []) {
+            return null;
+        }
+
+        // Return the role with the highest precedence (super_admin first).
+        $precedence = [
+            'super_admin' => 5,
+            'dispatcher'  => 4,
+            'accountant'  => 3,
+            'driver'      => 2,
+            'customer'    => 1,
+        ];
+        $best = null;
+        $bestRank = -1;
+        foreach ($assignments as $roleName => $assignment) {
+            $rank = $precedence[$roleName] ?? 0;
+            if ($rank > $bestRank) {
+                $bestRank = $rank;
+                $best = $roleName;
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * Returns true when this user holds the given RBAC role.
+     */
+    public function hasRole(string $role): bool
+    {
+        $auth = Yii::$app->get('authManager', false);
+        if ($auth === null || !$auth instanceof \yii\rbac\ManagerInterface) {
+            return false;
+        }
+
+        return $auth->getAssignment($role, (int) $this->id) !== null;
     }
 
     /**
@@ -171,6 +245,14 @@ class User extends ActiveRecord implements IdentityInterface
     public static function generatePasswordHash(string $password): string
     {
         return password_hash($password, PASSWORD_BCRYPT);
+    }
+
+    /**
+     * Sets the password hash from a plain password.
+     */
+    public function setPassword(string $password): void
+    {
+        $this->password_hash = self::generatePasswordHash($password);
     }
 
     /**

@@ -28,7 +28,7 @@ class VehicleController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['dispatchDeliveries'],
                     ],
                 ],
             ],

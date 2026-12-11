@@ -43,7 +43,7 @@ class PaywaySettingController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
+                        'roles' => ['managePaywaySettings'],
                     ],
                 ],
             ],

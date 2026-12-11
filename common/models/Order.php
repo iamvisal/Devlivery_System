@@ -43,6 +43,12 @@ class Order extends ActiveRecord
             ['tracking_number', 'required'],
             ['tracking_number', 'string', 'max' => 30],
             ['tracking_number', 'unique'],
+            // idempotency_key is nullable and unique — used by guest bookings to
+            // prevent duplicate order creation on retry (page refresh, etc.).
+            ['idempotency_key', 'string', 'max' => 64],
+            ['idempotency_key', 'unique', 'filter' => function ($query) {
+                $query->andWhere(['not', ['idempotency_key' => null]]);
+            }],
             ['customer_id', 'integer'],
             ['customer_id', 'required'],
             ['customer_id', 'exist', 'targetClass' => Customer::class, 'targetAttribute' => ['id']],
@@ -55,9 +61,8 @@ class Order extends ActiveRecord
             ['currency', 'trim'],
             ['currency', 'string', 'max' => 3],
             ['currency', 'in', 'range' => ['USD','KHR']],
+            // created_by is nullable for guest bookings (no linked user).
             ['created_by', 'integer'],
-            ['created_by', 'required'],
-            ['created_by', 'exist', 'targetClass' => User::class, 'targetAttribute' => ['id']],
             ['created_at', 'safe'],
             ['updated_at', 'safe']
         ];
@@ -70,6 +75,7 @@ class Order extends ActiveRecord
             'id' => 'Id',
             'order_number' => 'Order Number',
             'tracking_number' => 'Tracking Number',
+            'idempotency_key' => 'Idempotency Key',
             'customer_id' => 'Customer Id',
             'status' => 'Status',
             'notes' => 'Notes',

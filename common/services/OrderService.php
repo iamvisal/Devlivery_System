@@ -20,6 +20,10 @@ use yii\db\Transaction;
  * Encapsulates the transactional creation of an order together with its
  * address snapshots (pickup/delivery), line items, status history and the
  * ready-for-dispatch Delivery record.
+ *
+ * Supports both registered-user orders (created_by is a real user id) and
+ * guest bookings (created_by is null, idempotency_key prevents duplicates on
+ * retry).
  */
 class OrderService extends Component
 {
@@ -40,12 +44,17 @@ class OrderService extends Component
      * order is moved to `CONFIRMED` and a `Delivery` record (status
      * `PENDING`, i.e. ready for dispatch) is created automatically.
      *
+     * Idempotency: when `$idempotencyKey` is provided, an existing order with
+     * that key is returned (no duplicate created). This is used by guest
+     * bookings to survive page refresh / retry.
+     *
      * @param array $orderAttributes attributes for the Order model
      * @param array $addresses list of address snapshots with keys matching
      *        OrderAddress attributes (must include `address_type` = pickup/delivery)
      * @param array $items list of line items with keys matching OrderItem
      *        attributes (`product_name`, `quantity`, `unit_price`, `line_total`, `notes`)
-     * @param int $createdBy user ID creating the order
+     * @param int|null $createdBy user ID creating the order (nullable for guest bookings)
+     * @param string|null $idempotencyKey idempotency key (guest bookings)
      * @param bool $confirm whether to confirm the order and create a Delivery
      * @return Order the created order (refreshed from DB)
      * @throws Exception on validation or database failure
@@ -55,9 +64,18 @@ class OrderService extends Component
         array $orderAttributes,
         array $addresses,
         array $items,
-        int $createdBy,
+        ?int $createdBy = null,
+        ?string $idempotencyKey = null,
         bool $confirm = false
     ): Order {
+        // --- Idempotency: return existing order when key already used ---
+        if ($idempotencyKey !== null && $idempotencyKey !== '') {
+            $existing = Order::find()->where(['idempotency_key' => $idempotencyKey])->one();
+            if ($existing !== null) {
+                return Order::findOne($existing->id) ?? $existing;
+            }
+        }
+
         $transaction = Yii::$app->db->beginTransaction();
         try {
             // --- Order ---
@@ -67,6 +85,7 @@ class OrderService extends Component
             $order->currency = $orderAttributes['currency'] ?? 'USD';
             $order->status = Order::STATUS_PENDING;
             $order->created_by = $createdBy;
+            $order->idempotency_key = $idempotencyKey;
             $order->subtotal = $orderAttributes['subtotal'] ?? 0.0;
             $order->delivery_fee = $orderAttributes['delivery_fee'] ?? 0.0;
             $order->discount_amount = $orderAttributes['discount_amount'] ?? 0.0;
@@ -80,7 +99,7 @@ class OrderService extends Component
             }
 
             // --- Order status history (pending) ---
-            $this->logOrderStatus($order->id, null, Order::STATUS_PENDING, $createdBy, 'Order created');
+            $this->logOrderStatus((int) $order->id, null, Order::STATUS_PENDING, $createdBy, 'Order created');
 
             // --- Order addresses (pickup / delivery snapshots) ---
             foreach ($addresses as $idx => $addr) {
@@ -112,7 +131,7 @@ class OrderService extends Component
                     throw new Exception('Order confirm save failed: ' . json_encode($order->getErrors()));
                 }
                 $this->logOrderStatus(
-                    $order->id,
+                    (int) $order->id,
                     Order::STATUS_PENDING,
                     Order::STATUS_CONFIRMED,
                     $createdBy,
@@ -122,7 +141,7 @@ class OrderService extends Component
                 $delivery = new Delivery();
                 $delivery->order_id = $order->id;
                 $delivery->delivery_code = $this->generateDeliveryCode();
-                $delivery->status = Delivery::STATUS_PENDING;
+                $delivery->status = Delivery::STATUS_READY_FOR_DISPATCH; // confirmed -> ready for dispatch queue
                 $delivery->fee = (float) ($orderAttributes['delivery_fee'] ?? 0.0);
                 $delivery->currency = $order->currency;
                 $delivery->notes = $orderAttributes['notes'] ?? null;
@@ -177,7 +196,7 @@ class OrderService extends Component
         int $orderId,
         ?int $oldStatus,
         int $newStatus,
-        int $changedBy,
+        ?int $changedBy,
         ?string $note
     ): void {
         $history = new OrderStatusHistory();

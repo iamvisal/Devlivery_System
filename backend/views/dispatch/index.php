@@ -66,6 +66,7 @@ foreach ($queue as $row) {
 
 $this->title = Yii::t('app', 'Dispatch Center');
 ?>
+<div id="adminView-dispatch">
 <h1 class="h5 fw-bold mb-0" id="adminPageTitle" style="margin-top: 0.25rem;">
     <?= Yii::t('app', 'Dispatch Center') ?>
 </h1>
@@ -201,7 +202,7 @@ $this->title = Yii::t('app', 'Dispatch Center');
                                 </span>
                             </td>
                             <td class="text-end text-nowrap">
-                                <?php if ($status === Delivery::STATUS_PENDING || $status === Delivery::STATUS_FAILED): ?>
+                                <?php if ($status === Delivery::STATUS_READY_FOR_DISPATCH || $status === Delivery::STATUS_FAILED): ?>
                                     <button class="btn btn-sm btn-primary me-1"
                                             onclick="kampuAdminOpenAssignModal(<?= (int) $row['id'] ?>)">
                                         <?= Yii::t('app', 'Assign driver') ?>
@@ -354,7 +355,7 @@ function kampuFormatMoneyAdmin(float $usd): string
                 <div class="list-group" id="assignDriverList"></div>
             </div>
             <div class="modal-footer border-top">
-                <?php ActiveForm::begin([
+                <?php $form = ActiveForm::begin([
                     'id' => 'assign-driver-form',
                     'action' => Url::toRoute(['assign']),
                     'method' => 'post',
@@ -371,222 +372,31 @@ function kampuFormatMoneyAdmin(float $usd): string
 </div>
 
 <script>
-/* Admin dispatch page JS — bridges prototype UI to real Yii2 endpoints. */
-(function () {
-    const KHR_RATE = 4100;
-    const driversRaw = <?= json_encode(array_values($drivers ?? [])) ?>;
-    const ordersRaw = <?= json_encode(array_values($queue ?? [])) ?>;
+/* Admin dispatch page JS — delegates to unified kampuDeliveryAdmin module (kampudelivery-admin.js). */
+document.addEventListener('DOMContentLoaded', () => {
+    // Inject controller data into the unified state.
+    kampuDeliveryAdmin.driversRaw = <?= json_encode(array_values($drivers ?? [])) ?>;
+    kampuDeliveryAdmin.ordersRaw = <?= json_encode(array_values($queue ?? [])) ?>;
 
-    // Build driver lookup
-    const driverById = {};
-    driversRaw.forEach(d => { driverById[d.driver_id] = d; });
-
-    const pendingStatuses = [10, 20, 30, 40, 50, 60, 70, 80, 90];
-    const inTransitStatuses = [50, 60, 70, 80, 90];
-
-    function formatMoney(usd) {
-        return kampuAdmin.formatMoney(usd || 0);
-    }
-
-    function getStatusBadgeHtml(status) {
-        const map = {
-            10:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Pending') ?>' },
-            20:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Confirmed') ?>' },
-            30:  { cls: 'kd-badge-pending',   label: '<?= Yii::t('app', 'Ready for dispatch') ?>' },
-            40:  { cls: 'kd-badge-assigned',  label: '<?= Yii::t('app', 'Assigned') ?>' },
-            50:  { cls: 'kd-badge-assigned',  label: '<?= Yii::t('app', 'Accepted') ?>' },
-            60:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Going to pickup') ?>' },
-            70:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Picked up') ?>' },
-            80:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'In transit') ?>' },
-            90:  { cls: 'kd-badge-transit',   label: '<?= Yii::t('app', 'Arrived') ?>' },
-            100: { cls: 'kd-badge-delivered', label: '<?= Yii::t('app', 'Delivered') ?>' },
-            110: { cls: 'kd-badge-failed',    label: '<?= Yii::t('app', 'Failed') ?>' },
-        };
-        const item = map[status] || { cls: 'kd-badge-pending', label: status };
-        return `<span class="kd-badge ${item.cls}">${item.label}</span>`;
-    }
-
-    function getDriverById(id) {
-        return driverById[id] || null;
-    }
-
-    function renderAdminKPIs() {
-        const pending = ordersRaw.filter(o => o.status === 10).length;
-        const active = ordersRaw.filter(o => inTransitStatuses.includes(o.status) || o.status === 40 || o.status === 50).length;
-        const onlineDrivers = driversRaw.filter(d => !d.delivery_code).length;
-        const collectedUsd = ordersRaw.reduce((sum, o) => {
-            if (o.status === 100 || o.status === 20) return sum + (o.fee || 0);
-            return sum;
-        }, 0);
-
-        const kpiUnassigned = document.getElementById('kpiUnassigned');
-        const kpiActive = document.getElementById('kpiActive');
-        const kpiDrivers = document.getElementById('kpiDrivers');
-        const kpiCollected = document.getElementById('kpiCollected');
-        const sidebarBadge = document.getElementById('sidebarPendingBadge');
-        if (kpiUnassigned) kpiUnassigned.textContent = pending;
-        if (kpiActive) kpiActive.textContent = active;
-        if (kpiDrivers) kpiDrivers.textContent = onlineDrivers + ' / ' + driversRaw.length;
-        if (kpiCollected) kpiCollected.textContent = formatMoney(collectedUsd);
-        if (sidebarBadge) sidebarBadge.textContent = pending;
-    }
-
-    function renderAdminDispatch() {
-        renderAdminKPIs();
-        const input = document.getElementById('adminSearchInput');
-        const query = (input ? input.value : '').trim().toLowerCase();
-
-        // Filter pills
-        const activePill = document.querySelector('#statusFilterBar .kd-filter-pill.active');
-        const filter = activePill ? activePill.dataset.filter : 'all';
-
-        const filtered = ordersRaw.filter(o => {
-            const matchesQuery = !query ||
-                (o.delivery_code || '').toLowerCase().includes(query) ||
-                (o.customer_name || '').toLowerCase().includes(query);
-            if (!matchesQuery) return false;
-            if (filter === 'all') return true;
-            if (filter === 'pending') return o.status === 10;
-            if (filter === 'assigned') return o.status === 40;
-            if (filter === 'in_transit') return inTransitStatuses.includes(o.status);
-            if (filter === 'delivered') return o.status === 100;
-            if (filter === 'failed') return o.status === 110;
-            return true;
+    // Wire search input.
+    const searchInput = document.getElementById('adminSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            kampuDeliveryAdmin.renderDispatch();
         });
-
-        const tbody = document.getElementById('dispatchTableBody');
-        if (!filtered.length) {
-            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted"><?= Yii::t('app', 'No matching waybills found.') ?></td></tr>`;
-        } else {
-            tbody.innerHTML = filtered.map(o => {
-                const driver = getDriverById(o.driver_id);
-                let paymentBadge = '<span class="kd-pay-badge">COD</span>';
-                if (o.payment_method === 'bakong_khqr') {
-                    paymentBadge = '<span class="kd-pay-badge kd-pay-khqr">Bakong KHQR</span>';
-                }
-                return `
-                    <tr>
-                        <td>
-                            <div class="font-mono-tabular fw-semibold text-dark">${o.delivery_code}</div>
-                            <div class="small text-muted">${o.customer_name || '—'}</div>
-                        </td>
-                        <td>
-                            <div class="small fw-medium">${o.pickup_address || '—'}</div>
-                            <div class="small text-muted"><i class="bi bi-arrow-return-right me-1"></i>${o.dropoff_address || '—'}</div>
-                        </td>
-                        <td>
-                            <div class="font-mono-tabular fw-semibold">${formatMoney(o.fee)}</div>
-                            <div class="mt-1">${paymentBadge}</div>
-                        </td>
-                        <td>
-                            ${driver
-                                ? `<div class="small fw-medium">${driver.full_name || driver.driver_code}</div><div class="font-mono-tabular text-muted" style="font-size:0.74rem;">${driver.license_number || ''}</div>`
-                                : `<span class="small text-muted fst-italic"><?= Yii::t('app', 'Unassigned') ?></span>`}
-                        </td>
-                        <td>${getStatusBadgeHtml(o.status)}</td>
-                        <td class="text-end text-nowrap">
-                            ${(o.status === 10 || o.status === 110)
-                                ? `<button class="btn btn-sm btn-primary me-1" onclick="kampuAdminOpenAssignModal(${o.id})"><?= Yii::t('app', 'Assign driver') ?></button>`
-                                : ''}
-                            <a class="btn btn-sm btn-default-waybill" href="<?= Url::toRoute(['index']) ?>?id=${o.id}"><?= Yii::t('app', 'Details') ?></a>
-                        </td>
-                    </tr>`;
-            }).join('');
-        }
-
-        // Fleet panel
-        const fleetEl = document.getElementById('fleetListContainer');
-        if (fleetEl) {
-            fleetEl.innerHTML = driversRaw.map(d => `
-                <div class="list-group-item d-flex align-items-center justify-content-between py-2 px-3">
-                    <div>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="kd-dot ${d.delivery_code ? 'kd-dot-busy' : 'kd-dot-online'}"></span>
-                            <span class="fw-semibold small">${d.full_name || d.driver_code}</span>
-                            <span class="badge bg-light text-dark border" style="font-size:0.7rem;">${d.license_number || ''}</span>
-                        </div>
-                        <div class="small text-muted font-mono-tabular" style="font-size:0.74rem;">${d.license_number || ''} · ${d.delivery_code || '—'}</div>
-                    </div>
-                    <div class="text-end">
-                        <span class="badge ${d.delivery_code ? 'bg-primary-subtle text-primary' : 'bg-light text-muted'} font-mono-tabular">
-                            ${d.delivery_code ? '1 job' : '0 jobs'}
-                        </span>
-                    </div>
-                </div>`).join('');
-        }
-
-        // Mini-map pins
-        const pinsLayer = document.getElementById('mapPinsLayer');
-        if (pinsLayer) {
-            let pinsSvg = '';
-            driversRaw.forEach(d => {
-                if (d.delivery_code) return; // busy drivers shown as dots in fleet list
-                const color = '#0E8A5F';
-                pinsSvg += `<g class="kd-map-pin"><circle cx="${d.x || 180}" cy="${d.y || 110}" r="7" fill="${color}" stroke="#FFFFFF" stroke-width="2" /><title>${d.full_name || d.driver_code}</title></g>`;
-            });
-            ordersRaw.filter(o => o.status === 10).forEach(o => {
-                pinsSvg += `<g class="kd-map-pin" onclick="kampuAdminOpenAssignModal(${o.id})"><rect x="${(o.x || 180) - 6}" y="${(o.y || 110) - 6}" width="12" height="12" rx="3" fill="#C81E3A" stroke="#FFFFFF" stroke-width="2" /><title>Pending: ${o.delivery_code}</title></g>`;
-            });
-            pinsLayer.innerHTML = pinsSvg;
-        }
     }
 
-    // ---- Assign Driver Modal ----
-    let selectedOrderForAssign = null;
-    let selectedDriverForAssign = null;
-
-    window.kampuAdminOpenAssignModal = function (orderId) {
-        const order = ordersRaw.find(o => o.id === orderId);
-        if (!order) return;
-        selectedOrderForAssign = orderId;
-
-        const onlineDriver = driversRaw.find(d => !d.delivery_code);
-        selectedDriverForAssign = onlineDriver ? onlineDriver.driver_id : (driversRaw[0] ? driversRaw[0].driver_id : null);
-
-        document.getElementById('assignModalTrk').textContent = order.delivery_code;
-        document.getElementById('assignModalRoute').innerHTML = `
-            <div><strong><?= Yii::t('app', 'Pickup') ?>:</strong> ${order.pickup_address || '—'}</div>
-            <div><strong><?= Yii::t('app', 'Dropoff') ?>:</strong> ${order.dropoff_address || '—'}</div>`;
-
-        const list = document.getElementById('assignDriverList');
-        list.innerHTML = driversRaw.filter(d => !d.delivery_code).map(d => `
-            <label class="list-group-item d-flex align-items-center justify-content-between" style="cursor:pointer;">
-                <div class="d-flex align-items-center gap-2">
-                    <input class="form-check-input me-1" type="radio" name="assignDriverRadio" value="${d.driver_id}"
-                        ${d.driver_id === selectedDriverForAssign ? 'checked' : ''}
-                        onchange="selectedDriverForAssign = ${d.driver_id}">
-                    <div>
-                        <div class="fw-semibold small">${d.full_name || d.driver_code} <span class="text-muted fw-normal">(${d.license_number || ''})</span></div>
-                        <div class="font-mono-tabular text-muted" style="font-size:0.74rem;">${d.delivery_code || '—'}</div>
-                    </div>
-                </div>
-                <span class="badge bg-light text-dark border font-mono-tabular">${d.delivery_code ? '1 active' : '0 active'}</span>
-            </label>`).join('');
-
-        new bootstrap.Modal(document.getElementById('assignDriverModal')).show();
-    };
-
-    window.kampuAdminConfirmAssignment = function () {
-        if (!selectedOrderForAssign || !selectedDriverForAssign) return;
-        document.getElementById('assignDeliveryId').value = selectedOrderForAssign;
-        document.getElementById('assignDriverId').value = selectedDriverForAssign;
-        document.getElementById('assign-driver-form').requestSubmit();
-    };
-
-    // Expose for the layout-level language/currency toggles
-    window.kampuAdminRenderDispatch = renderAdminDispatch;
-
-    // Initial render
-    document.addEventListener('DOMContentLoaded', () => {
-        renderAdminDispatch();
-        // Filter pill click handling
-        document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(p => {
-            p.addEventListener('click', function () {
-                document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(x => x.classList.remove('active'));
-                this.classList.add('active');
-                renderAdminDispatch();
-            });
+    // Wire filter pills.
+    document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(p => {
+        p.addEventListener('click', function () {
+            document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(x => x.classList.remove('active'));
+            this.classList.add('active');
+            kampuDeliveryAdmin.renderDispatch();
         });
     });
-})();
+
+    // Initial render.
+    kampuDeliveryAdmin.renderDispatch();
+});
 </script>
+</div>

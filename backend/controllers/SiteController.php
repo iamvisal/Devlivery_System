@@ -53,7 +53,9 @@ class SiteController extends Controller
     }
 
     /**
-     * Staff login.
+     * Staff login. Only staff roles (super_admin, dispatcher, accountant)
+     * may sign into `/admin`. Drivers and customers are rejected with a
+     * translated error message.
      */
     public function actionLogin()
     {
@@ -63,6 +65,16 @@ class SiteController extends Controller
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
+            $user = $model->getUser();
+            $role = $user !== null ? $user->getRoleName() : null;
+            if (!in_array($role, ['super_admin', 'dispatcher', 'accountant'], true)) {
+                // Reject non-staff roles: driver/customer cannot sign into admin.
+                Yii::$app->user->logout();
+                $model->addError('password', Yii::t('app', 'Drivers and dispatchers are not allowed to sign in to the admin panel.'));
+                $model->password = '';
+                return $this->render('login', ['model' => $model]);
+            }
+
             return $this->redirect(['index']);
         }
 

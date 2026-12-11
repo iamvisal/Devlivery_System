@@ -716,7 +716,12 @@ class DeliveryService extends Component
         }
 
         if (!$file->saveAs(Yii::getAlias('@storage') . '/' . $relative)) {
-            throw new InvalidCallException('Could not store the ' . strtolower($label) . ' file.');
+            // move_uploaded_file() fails for UploadedFile objects created
+            // programmatically (e.g. base64 signature decoded to a temp file).
+            // Fall back to a plain copy so non-HTTP-uploaded files still work.
+            if (!@copy($file->tempName, Yii::getAlias('@storage') . '/' . $relative)) {
+                throw new InvalidCallException('Could not store the ' . strtolower($label) . ' file.');
+            }
         }
 
         return $relative;

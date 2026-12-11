@@ -16,9 +16,11 @@ class AppAsset extends AssetBundle
     public $css = [
         'css/site.css',
         'css/kampudispatch-admin.css',
+        'css/kampudelivery-admin.css',
     ];
     public $js = [
         'js/kampudispatch-admin.js',
+        'js/kampudelivery-admin.js',
     ];
     public $depends = [
         BootstrapAsset::class,
