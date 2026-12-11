@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <div class="col-md-4">
                 <?= $form->field($model, 'currency')->dropDownList(DeliveryZone::CURRENCIES, ['prompt' => 'Currency']) ?>
             </div>
-            <div class="col-md-4"><?= $form->field($model, 'min_per_kg')->textInput(['step' => 'any']) ?></div>
+            <div class="col-md-4"><?= $form->field($model, 'min_per_km')->textInput(['step' => 'any']) ?></div>
         </div>
         <div class="row">
             <div class="col-md-4">

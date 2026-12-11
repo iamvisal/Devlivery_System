@@ -18,6 +18,7 @@ class AppAsset extends AssetBundle
         'css/site.css',
         'css/kampudispatch-frontend.css',
         'css/kampudelivery-frontend.css',
+        'css/swiftroute-ui.css',
     ];
     public $js = [
         'js/kampudispatch-shared.js',

@@ -13,180 +13,144 @@ use yii\helpers\Url;
 
 AppAsset::register($this);
 
-// Admin sidebar sections → real module pages (tabs navigate, auto-highlight active).
+$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
+$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous']);
+$this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap']);
+$this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css']);
+$this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
+$this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js', ['position' => \yii\web\View::POS_END]);
+$this->registerCssFile('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+$this->registerJsFile('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', ['position' => \yii\web\View::POS_END]);
+$this->registerJs("try{if(window.lucide)lucide.createIcons();}catch(e){}(function(){var t=localStorage.getItem('sr-theme')||'light';document.documentElement.setAttribute('data-theme',t);document.body&&document.body.setAttribute('data-theme',t);var l=document.getElementById('sr-theme-label');if(l)l.textContent=t==='light'?'Dark Mode':'Light Mode';})();", \yii\web\View::POS_END);
+
 $adminSections = [
     'dispatch'   => ['label' => 'Dispatch Queue', 'icon' => 'bi-kanban',    'route' => 'dispatch/index'],
     'map'        => ['label' => 'Live Fleet Map', 'icon' => 'bi-map',      'route' => 'tracking/index'],
     'orders'     => ['label' => 'Orders', 'icon' => 'bi-box-seam',         'route' => 'order/index'],
     'drivers'    => ['label' => 'Drivers', 'icon' => 'bi-scooter',         'route' => 'driver/index'],
-    'warehouses' => ['label' => 'Warehouses', 'icon' => 'bi-building',     'route' => 'delivery-zone/index'],
+    'warehouses' => ['label' => 'Delivery Zones', 'icon' => 'bi-building',     'route' => 'delivery-zone/index'],
     'payments'   => ['label' => 'COD & Payments', 'icon' => 'bi-cash-stack', 'route' => 'report/payments'],
+    'reports'    => ['label' => 'Reports', 'icon' => 'bi-graph-up',        'route' => 'report/index'],
 ];
 $ctrlId = Yii::$app->controller ? Yii::$app->controller->id : '';
-$activeSection = null;
-switch ($ctrlId) {
-    case 'site':
-    case 'dispatch':
-    case 'dashboard':
-        $activeSection = 'dispatch';
-        break;
-    case 'tracking':
-        $activeSection = 'map';
-        break;
-    case 'order':
-        $activeSection = 'orders';
-        break;
-    case 'driver':
-    case 'vehicle':
-        $activeSection = 'drivers';
-        break;
-    case 'delivery-zone':
-    case 'pricing-rule':
-        $activeSection = 'warehouses';
-        break;
-    case 'report':
-    case 'payment':
-    case 'driver-cash-collection':
-    case 'payway-setting':
-        $activeSection = 'payments';
-        break;
-}
-
-// Register Google Fonts (Plus Jakarta Sans, Kantumruy Pro, JetBrains Mono)
-$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
-$this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous']);
-$this->registerLinkTag([
-    'rel' => 'stylesheet',
-    'href' => 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
-]);
-$this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css']);
+$pageTitle = $this->params['pageTitle'] ?? ($this->title !== '' ? $this->title : 'Operations Dashboard');
+$pageSubtitle = $this->params['pageSubtitle'] ?? 'Real-time Phnom Penh delivery operations.';
+$newOrderFormUrl = Url::to(['order/create']);
+$newOrderFormId = 'admin-new-order-form';
+$user = Yii::$app->user->identity;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100" data-bs-theme="light">
+<html lang="<?= Yii::$app->language ?>" class="h-100" data-theme="light">
 <head>
     <?php $this->head() ?>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-param" content="<?= Yii::$app->request->csrfParam ?>">
-    <meta name="csrf-token" content="<?= Yii::$app->request->csrfToken ?>">
     <title><?= Html::encode($this->title) ?></title>
+    <meta name="csrf-token" content="<?= Yii::$app->request->getCsrfToken() ?>">
 </head>
-<body class="kd-admin-body d-flex flex-column min-vh-100">
+<body class="kampu-admin-body" data-theme="light">
 <?php $this->beginBody() ?>
 
-<?= TopbarWidget::widget([
-    'portal' => 'admin',
-    'brand' => Yii::t('app', 'visal Delivery'),
-    'showSidebarToggle' => true,
-    'sidebarTarget' => '#adminOffcanvas',
-]) ?>
-
-<!-- =========================================================================
-     MAIN CONTENT AREA — Admin Shell: Sidebar + Workspace
-     ========================================================================= -->
-<main id="main" class="flex-grow-1 kd-admin-shell">
-
-    <!-- Desktop Left Sidebar (248px Dark Navy) — hidden when not logged in -->
-    <?php if (!Yii::$app->user->isGuest): ?>
-    <aside class="kd-sidebar d-none d-lg-flex">
-        <div class="px-2 pb-3 mb-2 border-bottom border-secondary border-opacity-25">
-            <div class="text-white fw-semibold small"><?= Yii::t('app', 'Phnom Penh Dispatch') ?></div>
-            <div class="text-secondary" style="font-size:0.75rem;">Yii2 RBAC · Super Admin</div>
-        </div>
-        <nav class="flex-grow-1" id="adminSidebarNav">
-            <?php foreach ($adminSections as $sectionKey => $section): ?>
-                <a href="<?= Url::toRoute($section['route']) ?>"
-                   class="kd-sidebar-link<?= $activeSection === $sectionKey ? ' active' : '' ?>">
-                    <i class="bi <?= $section['icon'] ?>"></i>
-                    <span data-i18n="side_<?= $sectionKey ?>"><?= Yii::t('app', $section['label']) ?></span>
+<div class="sr-admin-shell">
+    <aside class="sr-sidebar">
+        <a class="sr-brand" href="<?= Url::to(['site/index']) ?>">
+            <span class="sr-brand-mark">SR</span>
+            <span>SwiftRoute</span>
+        </a>
+        <div class="sr-nav-group">
+            <div class="sr-nav-label">Operations</div>
+            <?php foreach ($adminSections as $key => $sec): ?>
+                <?php $isActive = $sec['route'] && str_starts_with($sec['route'], $ctrlId . '/'); ?>
+                <a class="sr-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= $sec['route'] ? Url::to([$sec['route']]) : '#' ?>">
+                    <i class="bi <?= Html::encode($sec['icon']) ?>"></i>
+                    <span><?= Html::encode($sec['label']) ?></span>
                 </a>
             <?php endforeach; ?>
-        </nav>
-        <div class="p-2 rounded-3 mt-auto" style="background: var(--kd-navy-muted); font-size:0.78rem;">
-            <div class="d-flex align-items-center gap-2 text-white mb-1">
-                <span class="rounded-circle d-inline-block" style="width:8px;height:8px;background:var(--kd-green);"></span>
-                <?= Yii::t('app', 'WebSocket Live') ?>
-            </div>
-            <div class="text-secondary font-mono" style="font-size:0.72rem;">localhost:8080/admin</div>
+        </div>
+        <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span class="sr-dot"></span><span>WebSocket Live</span></div>
+            <div class="mono" style="font-size:11px;">localhost:8080/admin</div>
         </div>
     </aside>
-    <?php endif; ?>
 
-    <!-- Admin Main Workspace -->
-    <div class="flex-grow-1 p-3 p-lg-4" style="min-width: 0;">
-        <!-- Mobile Sidebar Trigger + Page Heading -->
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-            <div class="d-flex align-items-center gap-2">
-                <button class="btn kd-btn-outline btn-sm d-lg-none px-2 py-1" type="button"
-                        data-bs-toggle="offcanvas" data-bs-target="#adminOffcanvas">
-                    <i class="bi bi-list fs-5"></i>
+    <main class="sr-main" id="main-content">
+        <header class="sr-topbar">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <div style="font-size:13px;color:var(--text-muted);" class="d-none d-md-block">Phnom Penh Dispatch / <span style="color:var(--text-secondary);font-weight:500;"><?= Html::encode($pageTitle) ?></span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button type="button" class="sr-theme-btn" id="sr-theme-toggle" onclick="(function(){var h=document.documentElement,b=document.body,n=(h.getAttribute('data-theme')==='light'?'dark':'light');h.setAttribute('data-theme',n);b.setAttribute('data-theme',n);localStorage.setItem('sr-theme',n);var l=document.getElementById('sr-theme-label');if(l)l.textContent=n==='light'?'Dark Mode':'Light Mode';})();">
+                    <i class="bi bi-circle-half"></i> <span id="sr-theme-label">Dark Mode</span>
                 </button>
+                <span class="badge" style="background:var(--primary-50);color:var(--primary-700);">Super Admin</span>
                 <?php if (!Yii::$app->user->isGuest): ?>
-                <?php
-                // Per-page heading: use the view's $this->title when it is set
-                // (every admin view sets one); fall back to the dispatch default.
-                // The dispatch-specific subtitle is opt-in via a view param so it
-                // no longer bleeds onto every admin page.
-                $pageTitle = trim((string) $this->title) !== '' ? $this->title : Yii::t('app', 'Dispatch Operations Center');
-                $showPageSubtitle = !empty($this->params['showPageSubtitle']);
-                ?>
-                <div>
-                    <h1 class="h4 fw-bold mb-0" id="adminPageTitle">
-                        <?= Html::encode($pageTitle) ?>
-                    </h1>
-                    <?php if ($showPageSubtitle): ?>
-                    <p class="text-muted small mb-0" id="adminPageSubtitle">
-                        <?= Yii::t('app', 'Assign pending deliveries, monitor fleet status, and track COD reconciliation.') ?>
-                    </p>
-                    <?php endif; ?>
-                </div>
+                    <span style="font-size:13px;color:var(--text-secondary);" class="d-none d-md-inline"><?= Html::encode($user->username ?? 'Admin') ?></span>
+                    <?php $logoutForm = ActiveForm::begin(['action' => ['/site/logout'], 'method' => 'post', 'options' => ['class' => 'm-0']]); ?>
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+                    <?php ActiveForm::end(); ?>
                 <?php endif; ?>
             </div>
-            <?php if (!Yii::$app->user->isGuest && Yii::$app->user->can('manageOrders')): ?>
-                <button type="button" class="btn kd-btn-teal btn-sm px-3 py-2" onclick="kampuAdmin.switchPortal('customer')">
-                    <i class="bi bi-plus-lg me-1"></i>
-                    <span data-i18n="btn_new_order"><?= Yii::t('app', 'New order') ?></span>
-                </button>
-            <?php endif; ?>
-        </div>
+        </header>
 
-        <!-- Flash messages from admin actions (mark-paid, refund, generate-khqr, …) -->
-        <?php foreach (Yii::$app->session->getAllFlashes() as $flashKey => $flashMsgs): ?>
-            <?php foreach ((array) $flashMsgs as $flashMsg): ?>
-                <div class="alert alert-<?= $flashKey === 'error' ? 'danger' : $flashKey ?> alert-dismissible fade show" role="alert">
-                    <?= \yii\helpers\Html::encode($flashMsg) ?>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
+        <div class="sr-page">
+            <div class="sr-page-header">
+                <div>
+                    <h1 class="sr-page-title"><?= Html::encode($pageTitle) ?></h1>
+                    <p class="sr-page-subtitle"><?= Html::encode($pageSubtitle) ?></p>
                 </div>
-            <?php endforeach; ?>
-        <?php endforeach; ?>
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <button class="btn btn-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#newOrderModal">
+                        <i class="bi bi-plus-lg"></i><span>New order</span>
+                    </button>
+                </div>
+            </div>
+            <?= $content ?>
+        </div>
+    </main>
+</div>
 
-        <?= $content ?>
-
-    </div>
-</main>
-
-<?= $this->render('_footer') ?>
-
-<!-- =========================================================================
-     ADMIN MOBILE OFFCANVAS DRAWER (<lg)
-     ========================================================================= -->
-<?php if (!Yii::$app->user->isGuest): ?>
-<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminOffcanvas" style="width:260px;background:var(--kd-navy) !important;">
-    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
-        <h5 class="offcanvas-title fw-bold"><?= Yii::t('app', 'visal Delivery Admin') ?></h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column">
-        <?php foreach ($adminSections as $sectionKey => $section): ?>
-            <a href="<?= Url::toRoute($section['route']) ?>"
-               class="kd-sidebar-link<?= $activeSection === $sectionKey ? ' active' : '' ?>" data-bs-dismiss="offcanvas">
-                <i class="bi <?= $section['icon'] ?>"></i>
-                <?= Yii::t('app', $section['label']) ?>
-            </a>
-        <?php endforeach; ?>
+<!-- New Order Modal (SwiftRoute shell, keeps Yii form + CSRF) -->
+<div class="modal fade" id="newOrderModal" tabindex="-1" aria-labelledby="newOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:var(--radius-lg);border:1px solid var(--border-subtle);">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold" id="newOrderModalLabel">Create new order</h5>
+                    <p class="text-body-secondary small mb-0">Dispatch to the nearest available Phnom Penh driver.</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <?php $form = ActiveForm::begin([
+                'id' => $newOrderFormId,
+                'action' => $newOrderFormUrl,
+                'method' => 'post',
+                'enableClientValidation' => false,
+            ]); ?>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label" for="<?= Html::encode($newOrderFormId) ?>-customer">Customer name</label>
+                    <input id="<?= Html::encode($newOrderFormId) ?>-customer" name="OrderForm[customerName]" type="text" class="form-control" placeholder="e.g. Sopheak Chan" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="<?= Html::encode($newOrderFormId) ?>-phone">Phone number</label>
+                    <input id="<?= Html::encode($newOrderFormId) ?>-phone" name="OrderForm[phone]" type="tel" class="form-control" placeholder="+855 12 345 678" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="<?= Html::encode($newOrderFormId) ?>-pickup">Pickup address</label>
+                    <input id="<?= Html::encode($newOrderFormId) ?>-pickup" name="OrderForm[pickup]" type="text" class="form-control" placeholder="Warehouse or pickup point" required>
+                </div>
+                <div class="mb-0">
+                    <label class="form-label" for="<?= Html::encode($newOrderFormId) ?>-dropoff">Drop-off address</label>
+                    <input id="<?= Html::encode($newOrderFormId) ?>-dropoff" name="OrderForm[dropoff]" type="text" class="form-control" placeholder="Delivery destination" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create order</button>
+            </div>
+            <?php ActiveForm::end(); ?>
+        </div>
     </div>
 </div>
-<?php endif; ?>
 
 <?php $this->endBody() ?>
 </body>

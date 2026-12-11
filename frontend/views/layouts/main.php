@@ -19,9 +19,13 @@ $this->registerLinkTag([
 ]);
 $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css']);
 ?>
+<?php
+$this->registerJs("try{if(window.lucide)lucide.createIcons();}catch(e){}(function(){var t=localStorage.getItem('sr-theme')||'light';document.documentElement.setAttribute('data-theme',t);document.body&&document.body.setAttribute('data-theme',t);})();", \yii\web\View::POS_END);
+$this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
+?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100" data-bs-theme="light">
+<html lang="<?= Yii::$app->language ?>" class="h-100" data-theme="light">
 <head>
     <?php $this->head() ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +33,7 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
     <meta name="csrf-token" content="<?= Yii::$app->request->csrfToken ?>">
     <title><?= \yii\helpers\Html::encode($this->title) ?></title>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100" data-theme="light" style="background:var(--bg-canvas);">
 <?php $this->beginBody() ?>
 
 <?= TopbarWidget::widget(['portal' => 'customer', 'brand' => Yii::t('app', 'visal Delivery')]) ?>
