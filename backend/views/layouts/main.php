@@ -149,6 +149,16 @@ $this->registerLinkTag(['rel' => 'stylesheet', 'href' => 'https://cdn.jsdelivr.n
             <?php endif; ?>
         </div>
 
+        <!-- Flash messages from admin actions (mark-paid, refund, generate-khqr, …) -->
+        <?php foreach (Yii::$app->session->getAllFlashes() as $flashKey => $flashMsgs): ?>
+            <?php foreach ((array) $flashMsgs as $flashMsg): ?>
+                <div class="alert alert-<?= $flashKey === 'error' ? 'danger' : $flashKey ?> alert-dismissible fade show" role="alert">
+                    <?= \yii\helpers\Html::encode($flashMsg) ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<?= Yii::t('app', 'Close') ?>"></button>
+                </div>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+
         <?= $content ?>
 
     </div>

@@ -135,6 +135,22 @@ class Payment extends ActiveRecord
         ];
     }
 
+    /** @inheritdoc */
+    public function afterFind()
+    {
+        // MySQL returns numeric columns as strings; normalize so strict
+        // comparisons against the int STATUS_* constants work everywhere
+        // (admin views gate their action buttons on `$payment->status ===
+        // Payment::STATUS_PAID`, the service guards duplicate creation, …).
+        $this->status = (int) $this->status;
+        $this->delivery_id = (int) $this->delivery_id;
+        $this->amount = (float) $this->amount;
+        $this->payment_link_used = (int) $this->payment_link_used;
+        $this->created_by = (int) $this->created_by;
+        $this->refunded_amount = (float) $this->refunded_amount;
+        parent::afterFind();
+    }
+
 
     /**
      * Relation: delivery

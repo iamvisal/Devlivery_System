@@ -184,7 +184,8 @@ class PaymentService extends Component
         $payment->khqr_string = $khqr;
         $payment->khqr_md5 = md5($khqr);
         $payment->aba_deeplink = $this->qr->abaDeeplink($khqr);
-        $payment->qr_expires_at = date('Y-m-d H:i:s', time() + $qrTtl * 60);
+        // UTC — the schema and findExpiredPendingPayments() compare in UTC.
+        $payment->qr_expires_at = gmdate('Y-m-d H:i:s', time() + $qrTtl * 60);
         $payment->save(false);
     }
 
@@ -197,6 +198,36 @@ class PaymentService extends Component
         $payment->payment_link_used = 1;
         $payment->save(false);
         // link is $result['link']; tran id already persisted by the gateway service.
+    }
+
+    /**
+     * (Re)generate the Bakong KHQR string + ABA deeplink + expiry for a
+     * pending KHQR payment. Admin-triggered (payment/generate-khqr) so a
+     * payment created before the QR was available — or an expired one —
+     * gets a fresh scannable payload.
+     *
+     * @throws InvalidCallException when the payment is not a pending
+     *         bakong_khqr payment
+     */
+    public function generateKhqr(Payment $payment): void
+    {
+        if ($payment->payment_method !== self::METHOD_BAKONG_KHQR) {
+            throw new InvalidCallException('KHQR generation is only available for bakong_khqr payments.');
+        }
+        if ($payment->status !== self::STATUS_PENDING) {
+            throw new InvalidCallException('KHQR can only be generated for pending payments.');
+        }
+
+        $this->setupKhqr($payment, $payment->delivery);
+        $this->recordTransaction(
+            $payment,
+            'khqr_generate',
+            (string) $payment->delivery->delivery_code,
+            self::STATUS_PENDING,
+            $payment->amount,
+            $payment->currency,
+            ['khqr_md5' => $payment->khqr_md5, 'qr_expires_at' => $payment->qr_expires_at]
+        );
     }
 
     // ------------------------------------------------------------------
@@ -428,12 +459,16 @@ class PaymentService extends Component
 
     /**
      * Record a raw channel event on the payment.
+     *
+     * $status accepts either a PaymentService int status (STATUS_*) or a
+     * PayWayGatewayService string status ('PAID'/'FAILED'/...) — callers in
+     * this strict_types file mix both, so the parameter is `int|string`.
      */
     private function recordTransaction(
         Payment $payment,
         string $txnType,
         string $reference,
-        string $status,
+        int|string $status,
         ?float $amount,
         ?string $currency,
         array $raw
@@ -443,8 +478,11 @@ class PaymentService extends Component
         $txn->txn_type = $txnType;
         $txn->channel = $payment->payment_method;
         $txn->reference = $reference;
-        $txn->status = $status === PayWayGatewayService::STATUS_PAID ? PaymentTransaction::STATUS_SUCCESS
-            : ($status === PayWayGatewayService::STATUS_FAILED ? PaymentTransaction::STATUS_FAILED : PaymentTransaction::STATUS_PENDING);
+        $txn->status = match (true) {
+            $status === self::STATUS_PAID || $status === PayWayGatewayService::STATUS_PAID => PaymentTransaction::STATUS_SUCCESS,
+            $status === self::STATUS_FAILED || $status === PayWayGatewayService::STATUS_FAILED => PaymentTransaction::STATUS_FAILED,
+            default => PaymentTransaction::STATUS_PENDING,
+        };
         $txn->amount = $amount;
         $txn->currency = $currency;
         $txn->raw_payload = $raw;

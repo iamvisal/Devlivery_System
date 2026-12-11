@@ -49,6 +49,11 @@ class PayWayQrService extends Component
     // Bakong GUID per EMVCo Tag 30 sub-TLV 00.
     private const BAKONG_GUID = 'A000000727';
 
+    // Dev fallback used only when `bakong_khqr_merchant_code` is not
+    // configured yet, so checkout never stalls on an unset setting.
+    // Configure the real merchant code on /admin/payway-setting.
+    public const FALLBACK_MERCHANT_CODE = 'A000000727';
+
     // Merchant category code: transportation / delivery.
     private const MCC = '5411';
 
@@ -57,8 +62,8 @@ class PayWayQrService extends Component
         self::CURRENCY_KHR => self::ISO_NUM_KHR,
     ];
 
-    /** @var string Bakong merchant code (from system_settings). */
-    public $merchantCode;
+    /** @var string Bakong merchant code override; empty = read system_settings. */
+    public $merchantCode = '';
     /** @var string Merchant name printed on the receipt. */
     public $merchantName = 'visal Delivery';
     /** @var string Merchant city (Phnom Penh). */
@@ -97,7 +102,6 @@ class PayWayQrService extends Component
      * @param string $deliveryCode bill number / delivery code (Tag 62 sub-TLV 01)
      * @param string $transactionCurrencyAmount amount (USD) for tag 54
      * @return string the complete KHQR payload ending with tag 63 CRC16
-     * @throws InvalidCallException when the merchant code is not configured
      */
     public function buildKhqrPayload(string $deliveryCode, string $transactionCurrencyAmount): string
     {
@@ -105,31 +109,37 @@ class PayWayQrService extends Component
             ? $this->merchantCode
             : $this->resolveSetting('bakong_khqr_merchant_code');
         if ($merchantCode === '') {
-            throw new InvalidCallException('Bakong merchant code is not configured (bakong_khqr_merchant_code).');
+            // Graceful degradation (same policy as the gateway service): never
+            // stall checkout on an unset setting. The QR is built with the
+            // fallback Bakong identifier; the real merchant code should be set
+            // on /admin/payway-setting (bakong_khqr_merchant_code).
+            Yii::warning('bakong_khqr_merchant_code is not configured; KHQR generated with fallback ' . self::FALLBACK_MERCHANT_CODE, 'payway');
+            $merchantCode = self::FALLBACK_MERCHANT_CODE;
         }
 
         $merchantName = $this->merchantName;
         $merchantCity = $this->merchantCity;
 
-        // Tag 30 Merchant Account Information: GUID + merchant account sub-payload.
-        // Sub-payload 01 = merchant account id (the Bakong merchant code).
-        $ma01 = $this->tlv('01', $merchantCode);
-        $tag30 = '30' . $this->length($this->tlv('00', self::BAKONG_GUID) . $ma01);
+        // Tag 30 Merchant Account Information: the *value* of tag 30 is the
+        // concatenation of its sub-TLVs — Bakong GUID (00) + merchant account
+        // id (01). The loop below adds the outer tag + length, so pass the
+        // raw sub-TLV content here (NOT a `30xx...`-prefixed string).
+        $sub30 = $this->tlv('00', self::BAKONG_GUID) . $this->tlv('01', $merchantCode);
 
         // Tag 62 Additional Data: sub-TLV 01 = bill number / delivery code.
-        $tag62 = '62' . $this->length($this->tlv('01', $deliveryCode));
+        $sub62 = $this->tlv('01', $this->clampAscii($deliveryCode, 25));
 
         $tlvs = [
             '00' => '01', // Payload Format Indicator
             '01' => '12', // Point of Initiation Method: dynamic (static QR)
-            '30' => $tag30,
+            '30' => $sub30,
             '52' => self::MCC,
             '53' => self::ISO_NUM_USD,
             '54' => $transactionCurrencyAmount,
             '58' => $this->countryCode,
-            '59' => $this->tlvLenStr('59', $merchantName, 25),
-            '60' => $this->tlvLenStr('60', $merchantCity, 15),
-            '62' => $tag62,
+            '59' => $this->clampAscii($merchantName, 25),
+            '60' => $this->clampAscii($merchantCity, 15),
+            '62' => $sub62,
             '99' => '1304', // CRC16 placeholder
         ];
 
@@ -192,18 +202,29 @@ class PayWayQrService extends Component
     }
 
     /**
-     * Tag + length + string value with explicit length bytes (ASCII).
+     * Clamp a UTF-8 string to `ASCII` content within `$maxLength` bytes.
+     *
+     * EMVCo tag values are byte-based; non-ASCII characters are transliterated
+     * to their nearest ASCII representation and the result is truncated to
+     * the tag's maximum length.
      */
-    private function tlvLenStr(string $tag, string $value, int $maxLength): string
+    private function clampAscii(string $value, int $maxLength): string
     {
         $encoded = mb_convert_encoding($value, 'ASCII', 'UTF-8');
         $bytes = strlen($encoded);
         if ($bytes > $maxLength) {
             $encoded = mb_substr($encoded, 0, $maxLength, 'UTF-8');
             $encoded = mb_convert_encoding($encoded, 'ASCII', 'UTF-8');
-            $bytes = strlen($encoded);
         }
-        return $this->tlv($tag, $encoded);
+        return $encoded;
+    }
+
+    /**
+     * Tag + length + string value with explicit length bytes (ASCII).
+     */
+    private function tlvLenStr(string $tag, string $value, int $maxLength): string
+    {
+        return $this->tlv($tag, $this->clampAscii($value, $maxLength));
     }
 
     /**

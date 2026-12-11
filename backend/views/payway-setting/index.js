@@ -46,6 +46,7 @@
         fetch(window.SATYA_PAYWAY_SETTING_UPDATE_URL, {
             method: 'POST',
             headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
                 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
                 'X-Requested-With': 'XMLHttpRequest',
             },

@@ -46,7 +46,19 @@ class PayWayGatewayService extends Component
     const MANUAL_REFUND_NEEDED = 'MANUAL_REFUND_NEEDED';
 
     // ---- Exclusive payment link ---------------------------------------------
+    // Built-in default; the effective link comes from the `payway_payment_link`
+    // system setting (entered by admin on /admin/payway-setting).
     public const PAYWAY_PAYMENT_LINK = 'https://link.payway.com.kh/ABAPAYbe572466w';
+
+    /**
+     * The effective PayWay payment link: the admin-entered `payway_payment_link`
+     * system setting, falling back to [[PAYWAY_PAYMENT_LINK]] when unset.
+     */
+    public function paymentLink(): string
+    {
+        $link = $this->resolveSetting('payway_payment_link');
+        return $link !== '' ? $link : self::PAYWAY_PAYMENT_LINK;
+    }
 
     /** @var string|null base URL resolved from system settings (lazy). */
     private ?string $baseUrl = null;
@@ -89,6 +101,7 @@ class PayWayGatewayService extends Component
         $apiKey = $this->resolveSetting('payway_gateway_api_key');
         $clientId = $this->resolveSetting('aba_payway_client_id');
         $deviceId = $this->resolveSetting('aba_payway_device_id');
+        $paymentLink = $this->paymentLink();
 
         $payload = [
             'amount' => number_format((float) $amount, 2, '.', ''),
@@ -96,7 +109,7 @@ class PayWayGatewayService extends Component
             'order_reference' => $orderReference,
             'client_id' => $clientId,
             'device_id' => $deviceId,
-            'payment_link' => self::PAYWAY_PAYMENT_LINK,
+            'payment_link' => $paymentLink,
             'description' => 'visal Delivery — ' . $orderReference,
         ];
 
@@ -114,7 +127,7 @@ class PayWayGatewayService extends Component
             }
 
             return [
-                'link' => $data['payment_link'] ?? self::PAYWAY_PAYMENT_LINK,
+                'link' => $data['payment_link'] ?? $paymentLink,
                 'tranId' => $tranId,
                 'raw' => $data,
             ];
@@ -125,7 +138,7 @@ class PayWayGatewayService extends Component
         $this->recordTransaction($payment, 'charge', $orderReference, self::STATUS_FAILED, $amount, 'USD', $response);
 
         return [
-            'link' => self::PAYWAY_PAYMENT_LINK,
+            'link' => $paymentLink,
             'tranId' => null,
             'raw' => [],
         ];

@@ -8,6 +8,8 @@ declare(strict_types=1);
  * @var yii\web\View $this
  * @var common\models\Payment $payment
  * @var yii\data\ActiveDataProvider $txnProvider
+ * @var string $paywayLink effective PayWay payment link (admin-configured)
+ * @var bool $merchantCodeConfigured is bakong_khqr_merchant_code set?
  */
 
 use common\models\Payment;
@@ -20,12 +22,19 @@ $this->title = 'Payment #' . $payment->id;
 $this->params['breadcrumbs'][] = ['label' => 'Payments', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 
+$paywayLink = (string) ($paywayLink ?? \common\services\PayWayGatewayService::PAYWAY_PAYMENT_LINK);
+$merchantCodeConfigured = (bool) ($merchantCodeConfigured ?? false);
+
 $isPaid = $payment->status === Payment::STATUS_PAID;
 $isPending = $payment->status === Payment::STATUS_PENDING;
 
 $statusLabel = Payment::STATUS_MAP[$payment->status] ?? $payment->status;
 $statusClasses = [10 => 'bg-warning text-dark', 20 => 'bg-success', 30 => 'bg-danger', 40 => 'bg-secondary', 50 => 'bg-dark'];
 $statusClass = $statusClasses[$payment->status] ?? 'bg-secondary';
+
+$csrfParam = Yii::$app->request->csrfParam;
+$csrfToken = Yii::$app->request->csrfToken;
+$settingsUrl = Url::toRoute(['payway-setting/index']);
 ?>
 
 <div class="card shadow-sm">
@@ -72,14 +81,82 @@ $statusClass = $statusClasses[$payment->status] ?? 'bg-secondary';
         <?php if ($payment->payment_method === 'bakong_khqr'): ?>
             <div class="row mb-4">
                 <div class="col-md-6">
-                    <p class="mb-1 text-muted small">KHQR md5</p>
+                    <p class="mb-1 text-muted small"><?= Yii::t('app', 'KHQR md5') ?></p>
                     <p class="mb-0 text-truncate" style="max-width: 300px"><?= Html::encode($payment->khqr_md5 ?? '—') ?></p>
                 </div>
                 <div class="col-md-6">
-                    <p class="mb-1 text-muted small">PayWay tran id</p>
+                    <p class="mb-1 text-muted small"><?= Yii::t('app', 'PayWay tran id') ?></p>
                     <p class="mb-0"><?= Html::encode($payment->payway_tran_id ?? '—') ?></p>
                 </div>
             </div>
+
+            <?php if (!$merchantCodeConfigured): ?>
+                <div class="alert alert-warning">
+                    <strong><?= Yii::t('app', 'Bakong merchant code not configured') ?></strong> —
+                    <?= Yii::t('app', 'KHQR strings are currently generated with a fallback merchant account. Enter the real merchant code, then press “Generate KHQR”.') ?>
+                    <a href="<?= $settingsUrl ?>"><?= Yii::t('app', 'PayWay settings') ?></a>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($payment->khqr_string !== null && $payment->khqr_string !== ''): ?>
+                <div class="card bg-light border mb-3">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <span class="small fw-semibold"><?= Yii::t('app', 'Bakong KHQR (EMVCo payload)') ?></span>
+                        <?php if ($isPending): ?>
+                            <form method="post" action="<?= Url::toRoute(['payment/generate-khqr', 'id' => $payment->id]) ?>" class="m-0">
+                                <?= Html::hiddenInput($csrfParam, $csrfToken) ?>
+                                <button type="submit" class="btn btn-sm btn-info text-dark"><?= Yii::t('app', 'Generate KHQR') ?></button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                    <div class="card-body">
+                        <label class="form-label small text-muted mb-1"><?= Yii::t('app', 'KHQR string (scan with ABA / Bakong app)') ?></label>
+                        <div class="d-flex gap-2">
+                            <code class="small bg-white border rounded px-2 py-1" style="word-break: break-all; min-width: 0; flex-grow: 1;"
+                                  id="khqr-string" data-copy-source="khqr-string"><?= Html::encode($payment->khqr_string) ?></code>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy="khqr-string" title="<?= Yii::t('app', 'Copy') ?>">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+
+                        <?php if ($payment->aba_deeplink): ?>
+                            <label class="form-label small text-muted mt-3 mb-1"><?= Yii::t('app', 'ABA Mobile deeplink') ?></label>
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-success btn-sm flex-grow-1" href="<?= Html::encode($payment->aba_deeplink) ?>"
+                                   style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;">
+                                    <?= Yii::t('app', 'Open in ABA Mobile') ?>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="<?= Html::encode($payment->aba_deeplink) ?>" title="<?= Yii::t('app', 'Copy') ?>">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>
+                        <?php endif; ?>
+
+                        <label class="form-label small text-muted mt-3 mb-1"><?= Yii::t('app', 'PayWay payment link (exclusive)') ?></label>
+                        <div class="d-flex gap-2">
+                            <code class="small bg-white border rounded px-2 py-1" style="word-break: break-all; min-width: 0; flex-grow: 1;"
+                                  data-copy-source="payway-link"><?= Html::encode($paywayLink) ?></code>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy="payway-link" title="<?= Yii::t('app', 'Copy') ?>">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                        <div class="form-text"><?= Yii::t('app', 'This link is the configured payway_payment_link setting — change it on the PayWay settings page.') ?></div>
+
+                        <?php if ($payment->qr_expires_at): ?>
+                            <div class="form-text mt-2"><?= Yii::t('app', 'QR / link valid until') ?>: <?= Html::encode($payment->qr_expires_at) ?> (UTC)</div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php elseif ($isPending): ?>
+                <div class="alert alert-info">
+                    <strong><?= Yii::t('app', 'KHQR not generated yet') ?></strong> —
+                    <?= Yii::t('app', 'Press “Generate KHQR” to build the scan payload and ABA deeplink for this payment.') ?>
+                    <form method="post" action="<?= Url::toRoute(['payment/generate-khqr', 'id' => $payment->id]) ?>" class="d-inline ms-1">
+                        <?= Html::hiddenInput($csrfParam, $csrfToken) ?>
+                        <button type="submit" class="btn btn-sm btn-info text-dark"><?= Yii::t('app', 'Generate KHQR') ?></button>
+                    </form>
+                </div>
+            <?php endif; ?>
         <?php endif; ?>
 
         <?php if ($payment->refund_status !== Payment::REFUND_NONE): ?>
@@ -90,19 +167,28 @@ $statusClass = $statusClasses[$payment->status] ?? 'bg-secondary';
             </div>
         <?php endif; ?>
 
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
+        <div class="d-flex flex-wrap gap-2 justify-content-md-end mb-3">
             <?php if ($isPending): ?>
-                <a class="btn btn-success" href="<?= Url::toRoute(['payment/mark-paid', 'id' => $payment->id]) ?>"
-                   data-confirm="Mark this payment as paid?">Mark paid</a>
-                <a class="btn btn-danger" href="<?= Url::toRoute(['payment/mark-failed', 'id' => $payment->id]) ?>"
-                   data-confirm="Mark this payment as failed?">Mark failed</a>
+                <form method="post" action="<?= Url::toRoute(['payment/mark-paid', 'id' => $payment->id]) ?>" class="m-0"
+                      onsubmit="return confirm('<?= addslashes(Yii::t('app', 'Mark this payment as paid?')) ?>');">
+                    <?= Html::hiddenInput($csrfParam, $csrfToken) ?>
+                    <button type="submit" class="btn btn-success"><?= Yii::t('app', 'Mark paid') ?></button>
+                </form>
+                <form method="post" action="<?= Url::toRoute(['payment/mark-failed', 'id' => $payment->id]) ?>" class="m-0"
+                      onsubmit="return confirm('<?= addslashes(Yii::t('app', 'Mark this payment as failed?')) ?>');">
+                    <?= Html::hiddenInput($csrfParam, $csrfToken) ?>
+                    <button type="submit" class="btn btn-danger"><?= Yii::t('app', 'Mark failed') ?></button>
+                </form>
             <?php elseif ($isPaid): ?>
-                <a class="btn btn-outline-warning" href="<?= Url::toRoute(['payment/refund', 'id' => $payment->id]) ?>"
-                   data-confirm="Refund this payment?">Refund</a>
+                <form method="post" action="<?= Url::toRoute(['payment/refund', 'id' => $payment->id]) ?>" class="m-0"
+                      onsubmit="return confirm('<?= addslashes(Yii::t('app', 'Refund this payment?')) ?>');">
+                    <?= Html::hiddenInput($csrfParam, $csrfToken) ?>
+                    <button type="submit" class="btn btn-outline-warning"><?= Yii::t('app', 'Refund') ?></button>
+                </form>
             <?php endif; ?>
             <a class="btn btn-outline-primary"
                href="<?= Url::toRoute(['payment/verify', 'id' => $payment->id]) ?>"
-               data-ajax-verify data-payment-id="<?= $payment->id ?>">Verify (multi-layer)</a>
+               data-ajax-verify data-payment-id="<?= $payment->id ?>"><?= Yii::t('app', 'Verify (multi-layer)') ?></a>
             <span id="verify-status-<?= $payment->id ?>" class="ms-2 small text-muted"></span>
         </div>
     </div>

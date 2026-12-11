@@ -114,7 +114,7 @@ class PaywayController extends Controller
             'currency' => $currency,
             'orderReference' => $orderReference,
             'deliveryId' => $deliveryId,
-            'paymentLink' => PayWayGatewayService::PAYWAY_PAYMENT_LINK,
+            'paymentLink' => Yii::createObject(PayWayGatewayService::class)->paymentLink(),
         ];
     }
 
@@ -247,8 +247,8 @@ class PaywayController extends Controller
      */
     private function payWayApiKey(): string
     {
-        return (string) \common\models\SystemSetting::find()
-            ->where(['setting_key' => 'payway_gateway_api_key'])
-            ->scalar();
+        // getValue() reads `setting_value`; a raw Query::scalar() would return
+        // the row's `id` (first column) and silently "configure" a fake key.
+        return (string) (\common\models\SystemSetting::getValue('payway_gateway_api_key') ?? '');
     }
 }

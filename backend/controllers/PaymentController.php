@@ -57,6 +57,7 @@ class PaymentController extends Controller
                     'mark-failed' => ['post'],
                     'refund' => ['post'],
                     'verify' => ['post'],
+                    'generate-khqr' => ['post'],
                 ],
             ],
         ];
@@ -110,10 +111,35 @@ class PaymentController extends Controller
             'pagination' => ['pageSize' => 20],
         ]);
 
+        $gateway = Yii::createObject(\common\services\PayWayGatewayService::class);
+        // Note: use the model's own helper — a raw Query::scalar() returns the
+        // first table column (`id`), not `setting_value`.
+        $merchantCode = (string) (\common\models\SystemSetting::getValue('bakong_khqr_merchant_code') ?? '');
+
         return $this->render('view', [
             'payment' => $payment,
             'txnProvider' => $txnProvider,
+            'paywayLink' => $gateway->paymentLink(),
+            'merchantCodeConfigured' => $merchantCode !== '',
         ]);
+    }
+
+    /**
+     * (Re)generate the Bakong KHQR string + ABA deeplink for a pending KHQR
+     * payment (admin action — the QR may have been missed at creation time,
+     * e.g. the merchant code was configured afterwards).
+     */
+    public function actionGenerateKhqr(int $id)
+    {
+        $payment = $this->findModel($id);
+        try {
+            $this->paymentService->generateKhqr($payment);
+            Yii::$app->session->setFlash('success', 'KHQR generated for payment #' . $payment->id . ' — ABA deeplink ready to share.');
+        } catch (\Throwable $e) {
+            Yii::$app->session->setFlash('error', 'KHQR generation failed: ' . $e->getMessage());
+        }
+
+        return $this->redirect(['view', 'id' => $id]);
     }
 
     /**

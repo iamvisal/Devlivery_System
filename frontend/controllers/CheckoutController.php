@@ -108,6 +108,7 @@ class CheckoutController extends Controller
         }
 
         return $this->render('pay', [
+            'delivery' => $delivery,
             'order' => $order,
             'driver' => $driver,
             'payment' => $payment,

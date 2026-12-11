@@ -181,6 +181,13 @@ $amountKhqr = $amountUsd; // KHQR tag 54 is always USD (840)
                     </div>
                 </div>
             </div>
+        <?php elseif ($isKhqr): ?>
+            <div class="alert alert-warning">
+                <strong>KHQR not generated yet.</strong>
+                This pending Bakong KHQR payment has no QR payload (created before the QR was
+                available). The dispatcher can generate it on the admin payment page
+                (Payments → payment → “Generate KHQR”); the page will refresh with the QR here.
+            </div>
         <?php endif; ?>
 
         <?php if ($payment === null && $canPay): ?>
