@@ -1,0 +1,453 @@
+2026-12-11 01:51:58 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:721
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(721): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(636): yii\db\Connection->createPdoInstance()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#9 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#19 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#20 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('Noch')
+#21 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), 'Sreynoch@2026')
+#23 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#24 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#25 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#26 [internal function]: frontend\controllers\SiteController->actionLogin()
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#30 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#31 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#32 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#33 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:647
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#7 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#17 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#18 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('Noch')
+#19 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#20 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), 'Sreynoch@2026')
+#21 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#23 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#24 [internal function]: frontend\controllers\SiteController->actionLogin()
+#25 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#26 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#30 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#31 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 2002
+    [2] => No connection could be made because the target machine actively refused it
+)
+
+2026-12-11 01:51:52 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][info][application] $_GET = []
+
+$_POST = [
+    '_csrf-frontend' => 'rVVatAwETX6bQ4NFtaJyCDWGmbaEw0_7ghumsHfRePzaMDjzXEIOJ9EsyhCD5xN7eNXvh-jwGKHOUtzgMJA7hg=='
+    'LoginForm' => [
+        'username' => 'Noch'
+        'password' => 'Sreynoch@2026'
+        'rememberMe' => '1'
+    ]
+]
+
+$_FILES = []
+
+$_COOKIE = [
+    '__clerk_db_jwt_iu4mQvud' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__clerk_db_jwt' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__session' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__session_iu4mQvud' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__client_uat_iu4mQvud' => '1778644019'
+    '__client_uat' => '1778644019'
+    '_AspNetCore_Culture' => 'c=en-US|uic=en'
+    'lang' => 'km'
+    'g_state' => '{\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}'
+    '_identity-backend' => '7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a:2:{i:0;s:17:\"_identity-backend\";i:1;s:78:\"[6,\"UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6\",2592000]\";}'
+    'deliveryDriver' => 'll1qqsldkmjeuk9sc97b6pt8b3'
+    '_csrf-frontend' => '348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"webGPFCYJoIU6EasMSv1l3WZLIzPGACz\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__returnUrl' => 'http://localhost:8081/'
+]
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web'
+    'REMOTE_ADDR' => '::1'
+    'REMOTE_PORT' => '49810'
+    'SERVER_SOFTWARE' => 'PHP/8.3.36 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_PORT' => '8081'
+    'REQUEST_URI' => '/site/login'
+    'REQUEST_METHOD' => 'POST'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web\\index.php'
+    'PATH_INFO' => '/site/login'
+    'PHP_SELF' => '/index.php/site/login'
+    'HTTP_HOST' => 'localhost:8081'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'CONTENT_LENGTH' => '232'
+    'HTTP_CONTENT_LENGTH' => '232'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_SEC_CH_UA' => '\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"'
+    'HTTP_SEC_CH_UA_MOBILE' => '?0'
+    'HTTP_SEC_CH_UA_PLATFORM' => '\"Windows\"'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+    'HTTP_ORIGIN' => 'http://localhost:8081'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'
+    'HTTP_SEC_FETCH_SITE' => 'same-origin'
+    'HTTP_SEC_FETCH_MODE' => 'navigate'
+    'HTTP_SEC_FETCH_USER' => '?1'
+    'HTTP_SEC_FETCH_DEST' => 'document'
+    'HTTP_REFERER' => 'http://localhost:8081/site/login'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd'
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,km-KH;q=0.8,km;q=0.7'
+    'HTTP_COOKIE' => '__clerk_db_jwt_iu4mQvud=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __clerk_db_jwt=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __session=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __session_iu4mQvud=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __client_uat_iu4mQvud=1778644019; __client_uat=1778644019; .AspNetCore.Culture=c%3Den-US%7Cuic%3Den; lang=km; g_state={\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}; _identity-backend=7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a%3A2%3A%7Bi%3A0%3Bs%3A17%3A%22_identity-backend%22%3Bi%3A1%3Bs%3A78%3A%22%5B6%2C%22UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6%22%2C2592000%5D%22%3B%7D; deliveryDriver=ll1qqsldkmjeuk9sc97b6pt8b3; _csrf-frontend=348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22webGPFCYJoIU6EasMSv1l3WZLIzPGACz%22%3B%7D'
+    'REQUEST_TIME_FLOAT' => 1796953912.7838
+    'REQUEST_TIME' => 1796953912
+]
+2026-12-11 01:52:53 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:721
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(721): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(636): yii\db\Connection->createPdoInstance()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#9 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#19 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#20 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('admin')
+#21 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), 'Admin@12345')
+#23 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#24 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#25 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#26 [internal function]: frontend\controllers\SiteController->actionLogin()
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#30 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#31 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#32 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#33 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:647
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#7 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#17 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#18 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('admin')
+#19 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#20 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), 'Admin@12345')
+#21 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#23 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#24 [internal function]: frontend\controllers\SiteController->actionLogin()
+#25 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#26 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#30 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#31 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 2002
+    [2] => No connection could be made because the target machine actively refused it
+)
+
+2026-12-11 01:52:49 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][info][application] $_GET = []
+
+$_POST = [
+    '_csrf-frontend' => '5_bHlMiK4H2HUxTth2XGkFnF1-5qx1lwZdfA9UzfvH2Qk6XTmMyjJM08XbixIKfjFJah3wb0DiopnrqlC57_Bw=='
+    'LoginForm' => [
+        'username' => 'admin'
+        'password' => 'Admin@12345'
+        'rememberMe' => '1'
+    ]
+]
+
+$_FILES = []
+
+$_COOKIE = [
+    '__clerk_db_jwt_iu4mQvud' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__clerk_db_jwt' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__session' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__session_iu4mQvud' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__client_uat_iu4mQvud' => '1778644019'
+    '__client_uat' => '1778644019'
+    '_AspNetCore_Culture' => 'c=en-US|uic=en'
+    'lang' => 'km'
+    'g_state' => '{\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}'
+    '_identity-backend' => '7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a:2:{i:0;s:17:\"_identity-backend\";i:1;s:78:\"[6,\"UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6\",2592000]\";}'
+    'deliveryDriver' => 'll1qqsldkmjeuk9sc97b6pt8b3'
+    '_csrf-frontend' => '348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"webGPFCYJoIU6EasMSv1l3WZLIzPGACz\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__returnUrl' => 'http://localhost:8081/'
+]
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web'
+    'REMOTE_ADDR' => '::1'
+    'REMOTE_PORT' => '56572'
+    'SERVER_SOFTWARE' => 'PHP/8.3.36 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_PORT' => '8081'
+    'REQUEST_URI' => '/site/login'
+    'REQUEST_METHOD' => 'POST'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web\\index.php'
+    'PATH_INFO' => '/site/login'
+    'PHP_SELF' => '/index.php/site/login'
+    'HTTP_HOST' => 'localhost:8081'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'CONTENT_LENGTH' => '231'
+    'HTTP_CONTENT_LENGTH' => '231'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_SEC_CH_UA' => '\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"'
+    'HTTP_SEC_CH_UA_MOBILE' => '?0'
+    'HTTP_SEC_CH_UA_PLATFORM' => '\"Windows\"'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+    'HTTP_ORIGIN' => 'http://localhost:8081'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'
+    'HTTP_SEC_FETCH_SITE' => 'same-origin'
+    'HTTP_SEC_FETCH_MODE' => 'navigate'
+    'HTTP_SEC_FETCH_USER' => '?1'
+    'HTTP_SEC_FETCH_DEST' => 'document'
+    'HTTP_REFERER' => 'http://localhost:8081/site/login'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd'
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,km-KH;q=0.8,km;q=0.7'
+    'HTTP_COOKIE' => '__clerk_db_jwt_iu4mQvud=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __clerk_db_jwt=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __session=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __session_iu4mQvud=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __client_uat_iu4mQvud=1778644019; __client_uat=1778644019; .AspNetCore.Culture=c%3Den-US%7Cuic%3Den; lang=km; g_state={\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}; _identity-backend=7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a%3A2%3A%7Bi%3A0%3Bs%3A17%3A%22_identity-backend%22%3Bi%3A1%3Bs%3A78%3A%22%5B6%2C%22UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6%22%2C2592000%5D%22%3B%7D; deliveryDriver=ll1qqsldkmjeuk9sc97b6pt8b3; _csrf-frontend=348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22webGPFCYJoIU6EasMSv1l3WZLIzPGACz%22%3B%7D'
+    'REQUEST_TIME_FLOAT' => 1796953969.1214
+    'REQUEST_TIME' => 1796953969
+]
+2026-12-11 01:53:13 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:721
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(721): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(636): yii\db\Connection->createPdoInstance()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#9 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#19 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#20 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('driver1')
+#21 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), '\tDriver@12345')
+#23 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#24 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#25 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#26 [internal function]: frontend\controllers\SiteController->actionLogin()
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#30 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#31 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#32 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#33 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:647
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(401): yii\db\Connection->getSlavePdo(true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(425): yii\db\mysql\QueryBuilder->supportsFractionalSeconds()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\QueryBuilder.php(58): yii\db\mysql\QueryBuilder->defaultTimeTypeMap()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(109): yii\db\mysql\QueryBuilder->init()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\QueryBuilder.php(118): yii\base\BaseObject->__construct(Array)
+#7 [internal function]: yii\db\QueryBuilder->__construct(Object(common\components\DbConnection), Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(418): ReflectionClass->newInstanceArgs(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\mysql\\Qu...', Array, Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(350): yii\di\Container->get('yii\\db\\mysql\\Qu...', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(265): yii\BaseYii::createObject('yii\\db\\mysql\\Qu...', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(248): yii\db\mysql\Schema->createQueryBuilder()
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(883): yii\db\Schema->getQueryBuilder()
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(337): yii\db\Connection->getQueryBuilder()
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Query.php(287): yii\db\ActiveQuery->createCommand(Object(common\components\DbConnection))
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\ActiveQuery.php(313): yii\db\Query->one(NULL)
+#17 D:\Xampp\htdocs\delivery-system\common\models\User.php(56): yii\db\ActiveQuery->one()
+#18 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(69): common\models\User::findByUsername('driver1')
+#19 D:\Xampp\htdocs\delivery-system\common\models\LoginForm.php(48): common\models\LoginForm->getUser()
+#20 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\InlineValidator.php(77): common\models\LoginForm->validatePassword('password', NULL, Object(yii\validators\InlineValidator), '\tDriver@12345')
+#21 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\Validator.php(260): yii\validators\InlineValidator->validateAttribute(Object(common\models\LoginForm), 'password')
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Model.php(384): yii\validators\Validator->validateAttributes(Object(common\models\LoginForm), Array)
+#23 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(38): yii\base\Model->validate()
+#24 [internal function]: frontend\controllers\SiteController->actionLogin()
+#25 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#26 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#27 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#28 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#29 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#30 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#31 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 2002
+    [2] => No connection could be made because the target machine actively refused it
+)
+
+2026-12-11 01:53:09 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][info][application] $_GET = []
+
+$_POST = [
+    '_csrf-frontend' => 'AnePGrI42TuVOUURY8g8KRSrU6UfGeorKl_CjSg7mBl1Eu1d4n6aYt9WDERVjV1aWfgllHMqvXFmFrjdb3rbYw=='
+    'LoginForm' => [
+        'username' => 'driver1'
+        'password' => '	Driver@12345'
+        'rememberMe' => '1'
+    ]
+]
+
+$_FILES = []
+
+$_COOKIE = [
+    '__clerk_db_jwt_iu4mQvud' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__clerk_db_jwt' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__session' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__session_iu4mQvud' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__client_uat_iu4mQvud' => '1778644019'
+    '__client_uat' => '1778644019'
+    '_AspNetCore_Culture' => 'c=en-US|uic=en'
+    'lang' => 'km'
+    'g_state' => '{\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}'
+    '_identity-backend' => '7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a:2:{i:0;s:17:\"_identity-backend\";i:1;s:78:\"[6,\"UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6\",2592000]\";}'
+    'deliveryDriver' => 'll1qqsldkmjeuk9sc97b6pt8b3'
+    '_csrf-frontend' => '348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"webGPFCYJoIU6EasMSv1l3WZLIzPGACz\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__returnUrl' => 'http://localhost:8081/'
+]
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web'
+    'REMOTE_ADDR' => '::1'
+    'REMOTE_PORT' => '58501'
+    'SERVER_SOFTWARE' => 'PHP/8.3.36 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_PORT' => '8081'
+    'REQUEST_URI' => '/site/login'
+    'REQUEST_METHOD' => 'POST'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web\\index.php'
+    'PATH_INFO' => '/site/login'
+    'PHP_SELF' => '/index.php/site/login'
+    'HTTP_HOST' => 'localhost:8081'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'CONTENT_LENGTH' => '237'
+    'HTTP_CONTENT_LENGTH' => '237'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_SEC_CH_UA' => '\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"'
+    'HTTP_SEC_CH_UA_MOBILE' => '?0'
+    'HTTP_SEC_CH_UA_PLATFORM' => '\"Windows\"'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+    'HTTP_ORIGIN' => 'http://localhost:8081'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'
+    'HTTP_SEC_FETCH_SITE' => 'same-origin'
+    'HTTP_SEC_FETCH_MODE' => 'navigate'
+    'HTTP_SEC_FETCH_USER' => '?1'
+    'HTTP_SEC_FETCH_DEST' => 'document'
+    'HTTP_REFERER' => 'http://localhost:8081/site/login'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd'
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,km-KH;q=0.8,km;q=0.7'
+    'HTTP_COOKIE' => '__clerk_db_jwt_iu4mQvud=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __clerk_db_jwt=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __session=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __session_iu4mQvud=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __client_uat_iu4mQvud=1778644019; __client_uat=1778644019; .AspNetCore.Culture=c%3Den-US%7Cuic%3Den; lang=km; g_state={\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}; _identity-backend=7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a%3A2%3A%7Bi%3A0%3Bs%3A17%3A%22_identity-backend%22%3Bi%3A1%3Bs%3A78%3A%22%5B6%2C%22UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6%22%2C2592000%5D%22%3B%7D; deliveryDriver=ll1qqsldkmjeuk9sc97b6pt8b3; _csrf-frontend=348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22webGPFCYJoIU6EasMSv1l3WZLIzPGACz%22%3B%7D'
+    'REQUEST_TIME_FLOAT' => 1796953989.674
+    'REQUEST_TIME' => 1796953989
+]

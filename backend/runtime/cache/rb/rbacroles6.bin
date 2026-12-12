@@ -1,0 +1,1 @@
+a:2:{i:0;a:1:{s:11:"super_admin";O:13:"yii\rbac\Role":7:{s:4:"type";i:1;s:4:"name";s:11:"super_admin";s:11:"description";s:11:"Super Admin";s:8:"ruleName";N;s:4:"data";N;s:9:"createdAt";i:1796875599;s:9:"updatedAt";i:1796875599;}}i:1;N;}

@@ -1,0 +1,643 @@
+2026-12-10 04:29:01 [::1][-][-][error][yii\base\InvalidArgumentException] yii\base\InvalidArgumentException: The file or directory to be published does not exist: D:\Xampp\htdocs\delivery-system\frontend\vendor/bower-asset/jquery/dist in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\AssetManager.php:485
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\AssetBundle.php(188): yii\web\AssetManager->publish('D:\\Xampp\\htdocs...', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\AssetManager.php(303): yii\web\AssetBundle->publish(Object(yii\web\AssetManager))
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\AssetManager.php(274): yii\web\AssetManager->loadBundle('yii\\web\\JqueryA...', Array, true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\View.php(318): yii\web\AssetManager->getBundle('yii\\web\\JqueryA...')
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\View.php(323): yii\web\View->registerAssetBundle('yii\\web\\JqueryA...', NULL)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\View.php(323): yii\web\View->registerAssetBundle('yii\\web\\YiiAsse...', NULL)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\AssetBundle.php(130): yii\web\View->registerAssetBundle('yii\\validators\\...')
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\validators\RequiredValidator.php(94): yii\web\AssetBundle::register(Object(yii\web\View))
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\widgets\ActiveField.php(835): yii\validators\RequiredValidator->clientValidateAttribute(Object(common\models\LoginForm), 'username', Object(yii\web\View))
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\widgets\ActiveField.php(235): yii\widgets\ActiveField->getClientOptions()
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\widgets\ActiveField.php(225): yii\widgets\ActiveField->begin()
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2-bootstrap5\src\ActiveField.php(267): yii\widgets\ActiveField->render('<label class="f...')
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\widgets\ActiveField.php(176): yii\bootstrap5\ActiveField->render()
+#13 D:\Xampp\htdocs\delivery-system\frontend\views\site\login.php(25): yii\widgets\ActiveField->__toString()
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\View.php(345): require('D:\\Xampp\\htdocs...')
+#15 [internal function]: yii\base\View->yii\base\{closure}('D:\\Xampp\\htdocs...', Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\View.php(350): call_user_func_array(Object(Closure), Array)
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\View.php(257): yii\base\View->renderPhpFile('D:\\Xampp\\htdocs...', Array)
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\View.php(156): yii\base\View->renderFile('D:\\Xampp\\htdocs...', Array, Object(frontend\controllers\SiteController))
+#19 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(423): yii\base\View->render('login', Array, Object(frontend\controllers\SiteController))
+#20 D:\Xampp\htdocs\delivery-system\frontend\controllers\SiteController.php(60): yii\base\Controller->render('login', Array)
+#21 [internal function]: frontend\controllers\SiteController->actionLogin()
+#22 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#23 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#24 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('login', Array)
+#25 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('site/login', Array)
+#26 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#27 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#28 {main}
+2026-12-10 04:29:01 [::1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_USER_AGENT' => 'curl/8.22.0'
+    'HTTP_ACCEPT' => '*/*'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '56797'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/site/login'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/delivery-system/frontend/web/site/login'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796876941.0803
+    'REQUEST_TIME' => 1796876941
+]
+2026-12-10 07:29:15 [::1][7][mjre8930r5ou6f671g76mle5p8][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(62): frontend\controllers\BaseController->findOwnDelivery(3)
+#1 [internal function]: frontend\controllers\DeliveryController->actionView(3)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('view', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/view', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:29:15 [::1][7][mjre8930r5ou6f671g76mle5p8][info][application] $_GET = [
+    'id' => '3'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    '_csrf-frontend' => '9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy\";}'
+    'deliveryDriver' => 'mjre8930r5ou6f671g76mle5p8'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; _csrf-frontend=9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy%22%3B%7D; deliveryDriver=mjre8930r5ou6f671g76mle5p8'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '58722'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/view'
+    'REDIRECT_QUERY_STRING' => 'id=3'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'id=3'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/view?id=3'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887755.4195
+    'REQUEST_TIME' => 1796887755
+]
+2026-12-10 07:29:15 [::1][7][mjre8930r5ou6f671g76mle5p8][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(96): frontend\controllers\BaseController->findOwnDelivery(3, true)
+#1 [internal function]: frontend\controllers\DeliveryController->actionStatus(3)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('status', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/status', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:29:15 [::1][7][mjre8930r5ou6f671g76mle5p8][info][application] $_GET = [
+    'id' => '3'
+]
+
+$_POST = [
+    '_csrf-frontend' => 'Ny_aaMkpWpmBqoWPzH3IZrZOKrLiN-gQW0YlMugELqxher5Fg0UszsTg8duWJ_8P4yxg96FyjUkyaxcfpEJk1Q=='
+    'new_status' => 'picked_up'
+]
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    'deliveryDriver' => 'mjre8930r5ou6f671g76mle5p8'
+    '_csrf-frontend' => '9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; deliveryDriver=mjre8930r5ou6f671g76mle5p8; _csrf-frontend=9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy%22%3B%7D'
+    'CONTENT_LENGTH' => '128'
+    'CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '58724'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/status'
+    'REDIRECT_QUERY_STRING' => 'id=3'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'POST'
+    'QUERY_STRING' => 'id=3'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/status?id=3'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887755.5632
+    'REQUEST_TIME' => 1796887755
+]
+2026-12-10 07:29:20 [::1][7][mjre8930r5ou6f671g76mle5p8][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(185): frontend\controllers\BaseController->findOwnDelivery(3)
+#1 [internal function]: frontend\controllers\DeliveryController->actionDownloadProof(2)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('download-proof', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/downlo...', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:29:20 [::1][7][mjre8930r5ou6f671g76mle5p8][info][application] $_GET = [
+    'id' => '2'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    'deliveryBackend' => 'ddcql8oqo01csss7nhh0hej193'
+    '_csrf-frontend' => '9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy\";}'
+    'deliveryDriver' => 'mjre8930r5ou6f671g76mle5p8'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; deliveryBackend=ddcql8oqo01csss7nhh0hej193; _csrf-frontend=9ffbe2cb50e6df5f033f6a226c7d4ad44820f469c3e7dbf8825f0a9be615e496a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22VUd-JlvWEJtTZZ7iUbJECEeYi-2-LFJy%22%3B%7D; deliveryDriver=mjre8930r5ou6f671g76mle5p8'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '58776'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/download-proof'
+    'REDIRECT_QUERY_STRING' => 'id=2'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'id=2'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/download-proof?id=2'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887760.6364
+    'REQUEST_TIME' => 1796887760
+]
+2026-12-10 07:30:01 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(62): frontend\controllers\BaseController->findOwnDelivery(4)
+#1 [internal function]: frontend\controllers\DeliveryController->actionView(4)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('view', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/view', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:30:01 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][info][application] $_GET = [
+    'id' => '4'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    '_csrf-frontend' => '8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"AvGE6WcuzVOaz6SwePunZGz2J1YyggAp\";}'
+    'deliveryDriver' => '0bu7bd8haeccmqa53be8sq9k3v'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; _csrf-frontend=8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22AvGE6WcuzVOaz6SwePunZGz2J1YyggAp%22%3B%7D; deliveryDriver=0bu7bd8haeccmqa53be8sq9k3v'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '61822'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/view'
+    'REDIRECT_QUERY_STRING' => 'id=4'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'id=4'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/view?id=4'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887801.6407
+    'REQUEST_TIME' => 1796887801
+]
+2026-12-10 07:30:01 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(96): frontend\controllers\BaseController->findOwnDelivery(4, true)
+#1 [internal function]: frontend\controllers\DeliveryController->actionStatus(4)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('status', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/status', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:30:01 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][info][application] $_GET = [
+    'id' => '4'
+]
+
+$_POST = [
+    '_csrf-frontend' => 'ZS-Rb5Ib1d6i9gzP2fkfHS_O6SZcYy_dUONviLF5mKgkWdYqpEy2q9igQ66jz0xqSp6cSAYkVe8a0jbx1h7Z2A=='
+    'new_status' => 'picked_up'
+]
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    'deliveryDriver' => '0bu7bd8haeccmqa53be8sq9k3v'
+    '_csrf-frontend' => '8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"AvGE6WcuzVOaz6SwePunZGz2J1YyggAp\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; deliveryDriver=0bu7bd8haeccmqa53be8sq9k3v; _csrf-frontend=8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22AvGE6WcuzVOaz6SwePunZGz2J1YyggAp%22%3B%7D'
+    'CONTENT_LENGTH' => '128'
+    'CONTENT_TYPE' => 'application/x-www-form-urlencoded'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '61824'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/status'
+    'REDIRECT_QUERY_STRING' => 'id=4'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'POST'
+    'QUERY_STRING' => 'id=4'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/status?id=4'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887801.7297
+    'REQUEST_TIME' => 1796887801
+]
+2026-12-10 07:30:07 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][error][yii\web\HttpException:404] yii\web\NotFoundHttpException: Delivery not found, or it is not assigned to you. in D:\Xampp\htdocs\delivery-system\frontend\controllers\BaseController.php:101
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\frontend\controllers\DeliveryController.php(185): frontend\controllers\BaseController->findOwnDelivery(4)
+#1 [internal function]: frontend\controllers\DeliveryController->actionDownloadProof(3)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\base\Controller->runAction('download-proof', Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery/downlo...', Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#7 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#8 {main}
+2026-12-10 07:30:07 [::1][7][0bu7bd8haeccmqa53be8sq9k3v][info][application] $_GET = [
+    'id' => '3'
+]
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '_identity-frontend' => 'df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a:2:{i:0;s:18:\"_identity-frontend\";i:1;s:78:\"[7,\"owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV\",2592000]\";}'
+    'deliveryBackend' => 'vc4r99rf7dm0bhbeq9otplnqjc'
+    '_csrf-frontend' => '8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"AvGE6WcuzVOaz6SwePunZGz2J1YyggAp\";}'
+    'deliveryDriver' => '0bu7bd8haeccmqa53be8sq9k3v'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__id' => 7
+    '__authKey' => 'owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV'
+]
+
+$_SERVER = [
+    'REDIRECT_MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'REDIRECT_MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'REDIRECT_OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'REDIRECT_PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'REDIRECT_PHPRC' => '\\xampp\\php'
+    'REDIRECT_TMP' => '\\xampp\\tmp'
+    'REDIRECT_STATUS' => '200'
+    'MIBDIRS' => 'D:/Xampp/php/extras/mibs'
+    'MYSQL_HOME' => '\\xampp\\mysql\\bin'
+    'OPENSSL_CONF' => 'D:/Xampp/apache/bin/openssl.cnf'
+    'PHP_PEAR_SYSCONF_DIR' => '\\xampp\\php'
+    'PHPRC' => '\\xampp\\php'
+    'TMP' => '\\xampp\\tmp'
+    'HTTP_HOST' => 'localhost'
+    'HTTP_ACCEPT' => '*/*'
+    'HTTP_COOKIE' => '_identity-frontend=df25212c1344aa9a672b49d5f3e417c43540686f85e67d075f977cffc79f7989a%3A2%3A%7Bi%3A0%3Bs%3A18%3A%22_identity-frontend%22%3Bi%3A1%3Bs%3A78%3A%22%5B7%2C%22owq9qXVQLoyiLcIGTAB8A7NX7AzGa3FJcQi7gzsmdgeYJ2-mGjNt3oJ3wsdfzzQV%22%2C2592000%5D%22%3B%7D; deliveryBackend=vc4r99rf7dm0bhbeq9otplnqjc; _csrf-frontend=8397ec5471ce3fe858cb3f7d1daf81d83282ea67fe2aa55b0750ac6ce73a48e9a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22AvGE6WcuzVOaz6SwePunZGz2J1YyggAp%22%3B%7D; deliveryDriver=0bu7bd8haeccmqa53be8sq9k3v'
+    'PATH' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36 Server at localhost Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.65 (Win64) OpenSSL/3.5.1 PHP/8.3.36'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_ADDR' => '::1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '::1'
+    'DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/Xampp/htdocs'
+    'SERVER_ADMIN' => 'postmaster@localhost'
+    'SCRIPT_FILENAME' => 'D:/Xampp/htdocs/delivery-system/frontend/web/index.php'
+    'REMOTE_PORT' => '61876'
+    'REDIRECT_URL' => '/delivery-system/frontend/web/delivery/download-proof'
+    'REDIRECT_QUERY_STRING' => 'id=3'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => 'id=3'
+    'REQUEST_URI' => '/delivery-system/frontend/web/delivery/download-proof?id=3'
+    'SCRIPT_NAME' => '/delivery-system/frontend/web/index.php'
+    'PHP_SELF' => '/delivery-system/frontend/web/index.php'
+    'REQUEST_TIME_FLOAT' => 1796887807.0463
+    'REQUEST_TIME' => 1796887807
+]
+2026-12-11 01:50:46 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "delivery-system/backend/web/". in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php:556
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php(105): yii\base\Module->runAction('delivery-system...', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: Page not found. in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\web\Application.php:117
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\Xampp\htdocs\delivery-system\frontend\web\index.php(19): yii\base\Application->run()
+#2 {main}
+2026-12-11 01:50:46 [::1][-][ll1qqsldkmjeuk9sc97b6pt8b3][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = [
+    '__clerk_db_jwt_iu4mQvud' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__clerk_db_jwt' => 'dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q'
+    '__session' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__session_iu4mQvud' => 'eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA'
+    '__client_uat_iu4mQvud' => '1778644019'
+    '__client_uat' => '1778644019'
+    '_AspNetCore_Culture' => 'c=en-US|uic=en'
+    'lang' => 'km'
+    'g_state' => '{\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}'
+    '_identity-backend' => '7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a:2:{i:0;s:17:\"_identity-backend\";i:1;s:78:\"[6,\"UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6\",2592000]\";}'
+    'deliveryDriver' => 'll1qqsldkmjeuk9sc97b6pt8b3'
+    '_csrf-frontend' => '348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a:2:{i:0;s:14:\"_csrf-frontend\";i:1;s:32:\"webGPFCYJoIU6EasMSv1l3WZLIzPGACz\";}'
+]
+
+$_SESSION = [
+    '__flash' => []
+    '__returnUrl' => 'http://localhost:8081/'
+]
+
+$_SERVER = [
+    'DOCUMENT_ROOT' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web'
+    'REMOTE_ADDR' => '::1'
+    'REMOTE_PORT' => '53500'
+    'SERVER_SOFTWARE' => 'PHP/8.3.36 (Development Server)'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'SERVER_NAME' => 'localhost'
+    'SERVER_PORT' => '8081'
+    'REQUEST_URI' => '/delivery-system/backend/web/'
+    'REQUEST_METHOD' => 'GET'
+    'SCRIPT_NAME' => '/index.php'
+    'SCRIPT_FILENAME' => 'D:\\Xampp\\htdocs\\delivery-system\\frontend\\web\\index.php'
+    'PATH_INFO' => '/delivery-system/backend/web/'
+    'PHP_SELF' => '/index.php/delivery-system/backend/web/'
+    'HTTP_HOST' => 'localhost:8081'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_SEC_CH_UA' => '\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"'
+    'HTTP_SEC_CH_UA_MOBILE' => '?0'
+    'HTTP_SEC_CH_UA_PLATFORM' => '\"Windows\"'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7'
+    'HTTP_SEC_FETCH_SITE' => 'same-origin'
+    'HTTP_SEC_FETCH_MODE' => 'navigate'
+    'HTTP_SEC_FETCH_USER' => '?1'
+    'HTTP_SEC_FETCH_DEST' => 'document'
+    'HTTP_REFERER' => 'http://localhost:8081/site/login'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd'
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,km-KH;q=0.8,km;q=0.7'
+    'HTTP_COOKIE' => '__clerk_db_jwt_iu4mQvud=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __clerk_db_jwt=dvb_3DZ12bhXBdqMzblKGfG75KzJ54Q; __session=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __session_iu4mQvud=eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18zRFdMam5rZjF4ekUxaTdWNVBnOUdXcW04OEwiLCJvaWF0IjoxNzc4NjQ3MjA1LCJ0eXAiOiJKV1QifQ.eyJhenAiOiJodHRwOi8vbG9jYWxob3N0OjUxNzMiLCJleHAiOjE3Nzg2NDcyNjUsImZ2YSI6WzUzLC0xXSwiaWF0IjoxNzc4NjQ3MjA1LCJpc3MiOiJodHRwczovL3dpbGxpbmctdGFoci03My5jbGVyay5hY2NvdW50cy5kZXYiLCJuYmYiOjE3Nzg2NDcxOTUsInNpZCI6InNlc3NfM0RlWVVpRjF3YmZsTXFWQzU5M0JDckdGUDBvIiwic3RzIjoiYWN0aXZlIiwic3ViIjoidXNlcl8zRGVZVWczSXJKYVl5YkVqa2h0dnFrc0c4TE8iLCJ2IjoyfQ.je2GydLoeM0M89C0iYzmK2zyoyVjLSPflgKYS9ZSshv94ZbhVqYg82NmiBxVydR4BKBfd-FE4Zbw8_235RJFsV5LFHX46HeQZTmwOcozKrSAYGUEwW0Se94xuhom7bGCoY3CypmNy-os1yQUJEgxeYL4uZTOVxXaWnB8B-iaWM-jQoru0tIprwvUm2eOR-OP7crC7zPSa3SgwyQnKAw3j8-4yI8pR-KOnakR0bWaboEOpjtvAdYlYirKAay0I80loIchPh8JylRj_Fgu4wFkMG51uyWcUI-sOhNP_Ea-c4CJyCzV-h2eHLrXU4xv2t9ujqNIlHjcOh1VuEBAWJJ9BA; __client_uat_iu4mQvud=1778644019; __client_uat=1778644019; .AspNetCore.Culture=c%3Den-US%7Cuic%3Den; lang=km; g_state={\"i_l\":0,\"i_ll\":1795075753750,\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795075753750}; _identity-backend=7696c0c91a8d8919d7f8176ae7d3ee89fca4240bcce047eadf0b6eb5994ecbc9a%3A2%3A%7Bi%3A0%3Bs%3A17%3A%22_identity-backend%22%3Bi%3A1%3Bs%3A78%3A%22%5B6%2C%22UtqE8dcHnJo7GDC3VCrGlXUl1bntfYhgIKNoZZHG_Rv9pdCK1vOj9z-4I-py10U6%22%2C2592000%5D%22%3B%7D; deliveryDriver=ll1qqsldkmjeuk9sc97b6pt8b3; _csrf-frontend=348a22ae360fc48dfb2bd002fa26d9795fc6041bbb2e8eb8a032b97d7665ca55a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22webGPFCYJoIU6EasMSv1l3WZLIzPGACz%22%3B%7D'
+    'REQUEST_TIME_FLOAT' => 1796953846.0469
+    'REQUEST_TIME' => 1796953846
+]

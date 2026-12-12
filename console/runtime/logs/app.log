@@ -1,0 +1,1508 @@
+2026-12-10 03:55:31 [-][-][-][error][yii\base\UnknownPropertyException] yii\base\UnknownPropertyException: Setting unknown property: yii\db\Connection::initSQLs in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Component.php:224
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(562): yii\base\Component->__set('initSQLs', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(107): yii\BaseYii::configure(Object(yii\db\Connection), Array)
+#2 [internal function]: yii\base\BaseObject->__construct(Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(426): ReflectionClass->newInstanceArgs(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\Connecti...', Array, Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(370): yii\di\Container->get('yii\\db\\Connecti...', Array, Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\ServiceLocator.php(137): yii\BaseYii::createObject(Array)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(773): yii\di\ServiceLocator->get('db', true)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Instance.php(181): yii\base\Module->get('db')
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Instance.php(153): yii\di\Instance->get(NULL)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(190): yii\di\Instance::ensure(Object(yii\di\Instance), 'yii\\db\\Connecti...')
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(180): yii\console\controllers\MigrateController->beforeAction(Object(yii\base\InlineAction))
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#17 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#18 {main}
+2026-12-10 03:55:31 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874931.7173
+    'REQUEST_TIME' => 1796874931
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate/history'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 03:55:31 [-][-][-][error][yii\base\UnknownPropertyException] yii\base\UnknownPropertyException: Setting unknown property: yii\db\Connection::initSQLs in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Component.php:224
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(562): yii\base\Component->__set('initSQLs', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\BaseObject.php(107): yii\BaseYii::configure(Object(yii\db\Connection), Array)
+#2 [internal function]: yii\base\BaseObject->__construct(Array)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(426): ReflectionClass->newInstanceArgs(Array)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Container.php(174): yii\di\Container->build('yii\\db\\Connecti...', Array, Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\BaseYii.php(370): yii\di\Container->get('yii\\db\\Connecti...', Array, Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\ServiceLocator.php(137): yii\BaseYii::createObject(Array)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(773): yii\di\ServiceLocator->get('db', true)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Instance.php(181): yii\base\Module->get('db')
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\di\Instance.php(153): yii\di\Instance->get(NULL)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(190): yii\di\Instance::ensure(Object(yii\di\Instance), 'yii\\db\\Connecti...')
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(180): yii\console\controllers\MigrateController->beforeAction(Object(yii\base\InlineAction))
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#17 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#18 {main}
+2026-12-10 03:55:31 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874931.7173
+    'REQUEST_TIME' => 1796874931
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate/history'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 03:56:05 [-][-][-][error][yii\base\UnknownMethodException] yii\base\UnknownMethodException: Calling unknown method: common\components\DbConnection::tableExists() in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Component.php:315
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(20): yii\base\Component->__call('tableExists', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#3 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#11 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#12 {main}
+2026-12-10 03:56:01 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874961.0348
+    'REQUEST_TIME' => 1796874961
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 03:56:05 [-][-][-][error][yii\base\UnknownMethodException] yii\base\UnknownMethodException: Calling unknown method: common\components\DbConnection::tableExists() in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Component.php:315
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(20): yii\base\Component->__call('tableExists', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#3 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#11 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#12 {main}
+2026-12-10 03:56:01 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874961.0348
+    'REQUEST_TIME' => 1796874961
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 03:56:17 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000]: General error: 1833 Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item' in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE aut...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Migration.php(219): yii\db\Command->execute()
+#3 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(30): yii\db\Migration->execute('ALTER TABLE aut...')
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000]: General error: 1833 Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item'
+The SQL being executed was: ALTER TABLE auth_rule CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'ALTER TABLE aut...')
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE aut...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Migration.php(219): yii\db\Command->execute()
+#3 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(30): yii\db\Migration->execute('ALTER TABLE aut...')
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 1833
+    [2] => Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item'
+)
+
+2026-12-10 03:56:16 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874976.4707
+    'REQUEST_TIME' => 1796874976
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 03:56:17 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000]: General error: 1833 Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item' in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE aut...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Migration.php(219): yii\db\Command->execute()
+#3 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(30): yii\db\Migration->execute('ALTER TABLE aut...')
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#15 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000]: General error: 1833 Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item'
+The SQL being executed was: ALTER TABLE auth_rule CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'ALTER TABLE aut...')
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1120): yii\db\Command->internalExecute('ALTER TABLE aut...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Migration.php(219): yii\db\Command->execute()
+#3 D:\Xampp\htdocs\delivery-system\console\migrations\m261210_000003_align_rbac_assignment.php(30): yii\db\Migration->execute('ALTER TABLE aut...')
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(765): m261210_000003_align_rbac_assignment->up()
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(223): yii\console\controllers\BaseMigrateController->migrateUp('m261210_000003_...')
+#6 [internal function]: yii\console\controllers\BaseMigrateController->actionUp(0)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('', Array)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('', Array)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate', Array)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate', Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#14 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#15 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 1833
+    [2] => Cannot change column 'name': used in a foreign key constraint 'auth_item_ibfk_1' of table 'delivery_management.auth_item'
+)
+
+2026-12-10 03:56:16 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGENT' => '1'
+    'AI_AGENT' => 'opencode'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1972_MXCGJBDXPLYBXDHL'
+    'COLORTERM' => 'truecolor'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LANG' => 'en_US.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NO_PROXY' => '127.0.0.1,localhost,::1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OPENCODE' => '1'
+    'OPENCODE_SESSION_ID' => 'ses_da2116a6cffe6KFe55gB7fRNrk'
+    'OPENCODE_TERMINAL' => '1'
+    'OS' => 'Windows_NT'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PROMPT' => '$P$G'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'xterm-256color'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'windir' => 'C:\\WINDOWS'
+    'WSLENV' => 'WT_SESSION:WT_PROFILE_ID:'
+    'WT_PROFILE_ID' => '{61c54bbd-c2c6-5271-96e7-009a87ff44bf}'
+    'WT_SESSION' => '40976d0d-c8c2-43d7-9f1f-2558dc6e183d'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796874976.4707
+    'REQUEST_TIME' => 1796874976
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate'
+        2 => '--interactive=0'
+    ]
+    'argc' => 3
+]
+2026-12-10 07:06:30 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [2002] An attempt was made to access a socket in a way forbidden by its access permissions in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:721
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(721): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(636): yii\db\Connection->createPdoInstance()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('migration', 'schema', true)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('migration', true)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(560): yii\console\controllers\MigrateController->getMigrationHistory(10)
+#13 [internal function]: yii\console\controllers\BaseMigrateController->actionHistory(10)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#19 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#20 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#21 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#22 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [2002] An attempt was made to access a socket in a way forbidden by its access permissions in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:647
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('migration', 'schema', true)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('migration', true)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(560): yii\console\controllers\MigrateController->getMigrationHistory(10)
+#11 [internal function]: yii\console\controllers\BaseMigrateController->actionHistory(10)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#19 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#20 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 2002
+    [2] => An attempt was made to access a socket in a way forbidden by its access permissions
+)
+
+2026-12-10 07:06:29 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGY_ENABLE_HUB' => '1'
+    'AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP' => '1'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANTIGRAVITY_AGENT' => '1'
+    'ANTIGRAVITY_AGENTAPI_EXE' => 'C:\\Users\\GF63 THIN\\.gemini\\bin\\agy.exe'
+    'ANTIGRAVITY_APP_DATA_DIR' => 'C:/Users/GF63 THIN/.gemini/antigravity'
+    'ANTIGRAVITY_AUTH_SUCCESS_APP' => 'vscode'
+    'ANTIGRAVITY_CONVERSATION_ID' => '4ca50df4-36e9-48a7-bc20-1611c639039b'
+    'ANTIGRAVITY_CSRF_TOKEN' => '961f5613-2586-43f9-be42-dac0830fe9be'
+    'ANTIGRAVITY_LS_ADDRESS' => 'localhost:53714'
+    'ANTIGRAVITY_LS_VERSION' => 'cli-2.39.0'
+    'ANTIGRAVITY_PROJECT_ID' => '7bc19e8d-0a94-4260-8beb-256230163622'
+    'ANTIGRAVITY_SOURCE_METADATA' => '{\"tool\":{\"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":21, \"toolCall\":{\"id\":\"call_14343168360995437651\", \"name\":\"run_command\", \"argumentsJson\":\"{\\\"CommandLine\\\":\\\"php -v; Write-Output \\\\\\\"--- YII MIGRATE HISTORY ---\\\\\\\"; php yii migrate/history; Write-Output \\\\\\\"--- COMPOSER VALIDATE ---\\\\\\\"; composer validate --no-check-publish\\\",\\\"WaitMsBeforeAsync\\\":10000,\\\"toolSummary\\\":\\\"Check PHP, migrations, and Composer\\\"}\"}}, \"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":21, \"rootConversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"contentKind\":\"CONTENT_KIND_CONVERSATION\"}'
+    'ANTIGRAVITY_TRAJECTORY_ID' => '17b40e54-ca3c-4181-9ef0-f79da9309b8d'
+    'ANTIGRAVITY_VSCODE_HOST' => '1'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'APPLICATION_INSIGHTS_NO_STATSBEAT' => 'true'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_OTEL_FILE_EXPORTER_PATH' => '\\\\.\\nul'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'ELECTRON_RUN_AS_NODE' => '1'
+    'GIT_EDITOR' => 'false'
+    'GIT_PAGER' => 'cat'
+    'HOME' => 'C:\\Users\\GF63 THIN'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NODE_USE_SYSTEM_CA' => '1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OS' => 'Windows_NT'
+    'PAGER' => 'cat'
+    'PATH' => 'C:/Users/GF63 THIN/.gemini/antigravity/bin;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSExecutionPolicyPreference' => 'RemoteSigned'
+    'PSModulePath' => 'WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PYTHONPATH' => 'C:\\Users\\GF63 THIN\\.gemini\\sandbox\\python'
+    'PYTHONUTF8' => '1'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'dumb'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_CODE_CACHE_PATH' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\CachedData\\b26542a094470aaf60ce086474e7ff20588b3d0f'
+    'VSCODE_CRASH_REPORTER_PROCESS_TYPE' => 'extensionHost'
+    'VSCODE_CWD' => 'D:\\Xampp\\htdocs\\delivery-system'
+    'VSCODE_DOTNET_INSTALL_TOOL_ORIGINAL_HOME' => 'undefined'
+    'VSCODE_ESM_ENTRYPOINT' => 'vs/workbench/api/node/extensionHostProcess'
+    'VSCODE_HANDLES_UNCAUGHT_ERRORS' => 'true'
+    'VSCODE_IPC_HOOK' => '\\\\.\\pipe\\929dc83e-1.149.1-main-sock'
+    'VSCODE_NLS_CONFIG' => '{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"C:\\\\Users\\\\GF63 THIN\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\b26542a094\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{},\"regionalLocale\":\"en-us\"}'
+    'VSCODE_NODE_COMPILE_CACHE_KIND' => 'extension-host'
+    'VSCODE_NODE_COMPILE_CACHE_ROOT' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\resources\\app\\node-compile-cache'
+    'VSCODE_PID' => '1860'
+    'WALLABY_PRODUCTION' => 'true'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    '_LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    '_TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    '_TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796886389.0446
+    'REQUEST_TIME' => 1796886389
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate/history'
+    ]
+    'argc' => 2
+]
+2026-12-10 07:06:30 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[HY000] [2002] An attempt was made to access a socket in a way forbidden by its access permissions in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:721
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(721): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), NULL)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(636): yii\db\Connection->createPdoInstance()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('migration', 'schema', true)
+#11 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('migration', true)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(560): yii\console\controllers\MigrateController->getMigrationHistory(10)
+#13 [internal function]: yii\console\controllers\BaseMigrateController->actionHistory(10)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#19 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#20 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#21 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#22 {main}
+
+Next yii\db\Exception: SQLSTATE[HY000] [2002] An attempt was made to access a socket in a way forbidden by its access permissions in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php:647
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1066): yii\db\Connection->open()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Connection.php(1053): yii\db\Connection->getMasterPdo()
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(261): yii\db\Connection->getSlavePdo(true)
+#3 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1181): yii\db\Command->prepare(true)
+#4 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#5 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(370): yii\db\Command->queryAll()
+#6 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\mysql\Schema.php(138): yii\db\mysql\Schema->findColumns(Object(yii\db\TableSchema))
+#7 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(757): yii\db\mysql\Schema->loadTableSchema('migration')
+#8 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php(193): yii\db\Schema->getTableMetadata('migration', 'schema', true)
+#9 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\MigrateController.php(218): yii\db\Schema->getTableSchema('migration', true)
+#10 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\controllers\BaseMigrateController.php(560): yii\console\controllers\MigrateController->getMigrationHistory(10)
+#11 [internal function]: yii\console\controllers\BaseMigrateController->actionHistory(10)
+#12 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\InlineAction.php(60): call_user_func_array(Array, Array)
+#13 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#14 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Controller.php(187): yii\base\Controller->runAction('history', Array)
+#15 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php(547): yii\console\Controller->runAction('history', Array)
+#16 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('migrate/history', Array)
+#17 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('migrate/history', Array)
+#18 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#19 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#20 {main}
+Additional Information:
+Array
+(
+    [0] => HY000
+    [1] => 2002
+    [2] => An attempt was made to access a socket in a way forbidden by its access permissions
+)
+
+2026-12-10 07:06:29 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGY_ENABLE_HUB' => '1'
+    'AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP' => '1'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANTIGRAVITY_AGENT' => '1'
+    'ANTIGRAVITY_AGENTAPI_EXE' => 'C:\\Users\\GF63 THIN\\.gemini\\bin\\agy.exe'
+    'ANTIGRAVITY_APP_DATA_DIR' => 'C:/Users/GF63 THIN/.gemini/antigravity'
+    'ANTIGRAVITY_AUTH_SUCCESS_APP' => 'vscode'
+    'ANTIGRAVITY_CONVERSATION_ID' => '4ca50df4-36e9-48a7-bc20-1611c639039b'
+    'ANTIGRAVITY_CSRF_TOKEN' => '961f5613-2586-43f9-be42-dac0830fe9be'
+    'ANTIGRAVITY_LS_ADDRESS' => 'localhost:53714'
+    'ANTIGRAVITY_LS_VERSION' => 'cli-2.39.0'
+    'ANTIGRAVITY_PROJECT_ID' => '7bc19e8d-0a94-4260-8beb-256230163622'
+    'ANTIGRAVITY_SOURCE_METADATA' => '{\"tool\":{\"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":21, \"toolCall\":{\"id\":\"call_14343168360995437651\", \"name\":\"run_command\", \"argumentsJson\":\"{\\\"CommandLine\\\":\\\"php -v; Write-Output \\\\\\\"--- YII MIGRATE HISTORY ---\\\\\\\"; php yii migrate/history; Write-Output \\\\\\\"--- COMPOSER VALIDATE ---\\\\\\\"; composer validate --no-check-publish\\\",\\\"WaitMsBeforeAsync\\\":10000,\\\"toolSummary\\\":\\\"Check PHP, migrations, and Composer\\\"}\"}}, \"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":21, \"rootConversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"contentKind\":\"CONTENT_KIND_CONVERSATION\"}'
+    'ANTIGRAVITY_TRAJECTORY_ID' => '17b40e54-ca3c-4181-9ef0-f79da9309b8d'
+    'ANTIGRAVITY_VSCODE_HOST' => '1'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'APPLICATION_INSIGHTS_NO_STATSBEAT' => 'true'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_OTEL_FILE_EXPORTER_PATH' => '\\\\.\\nul'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'ELECTRON_RUN_AS_NODE' => '1'
+    'GIT_EDITOR' => 'false'
+    'GIT_PAGER' => 'cat'
+    'HOME' => 'C:\\Users\\GF63 THIN'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NODE_USE_SYSTEM_CA' => '1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OS' => 'Windows_NT'
+    'PAGER' => 'cat'
+    'PATH' => 'C:/Users/GF63 THIN/.gemini/antigravity/bin;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSExecutionPolicyPreference' => 'RemoteSigned'
+    'PSModulePath' => 'WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PYTHONPATH' => 'C:\\Users\\GF63 THIN\\.gemini\\sandbox\\python'
+    'PYTHONUTF8' => '1'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'dumb'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_CODE_CACHE_PATH' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\CachedData\\b26542a094470aaf60ce086474e7ff20588b3d0f'
+    'VSCODE_CRASH_REPORTER_PROCESS_TYPE' => 'extensionHost'
+    'VSCODE_CWD' => 'D:\\Xampp\\htdocs\\delivery-system'
+    'VSCODE_DOTNET_INSTALL_TOOL_ORIGINAL_HOME' => 'undefined'
+    'VSCODE_ESM_ENTRYPOINT' => 'vs/workbench/api/node/extensionHostProcess'
+    'VSCODE_HANDLES_UNCAUGHT_ERRORS' => 'true'
+    'VSCODE_IPC_HOOK' => '\\\\.\\pipe\\929dc83e-1.149.1-main-sock'
+    'VSCODE_NLS_CONFIG' => '{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"C:\\\\Users\\\\GF63 THIN\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\b26542a094\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{},\"regionalLocale\":\"en-us\"}'
+    'VSCODE_NODE_COMPILE_CACHE_KIND' => 'extension-host'
+    'VSCODE_NODE_COMPILE_CACHE_ROOT' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\resources\\app\\node-compile-cache'
+    'VSCODE_PID' => '1860'
+    'WALLABY_PRODUCTION' => 'true'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    '_LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    '_TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    '_TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796886389.0446
+    'REQUEST_TIME' => 1796886389
+    'argv' => [
+        0 => 'yii'
+        1 => 'migrate/history'
+    ]
+    'argc' => 2
+]
+2026-12-10 07:07:40 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'current_driver_id' in 'SELECT' in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1186): yii\db\Command->internalExecute('SELECT id, orde...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#3 C:\Users\GF63 THIN\.gemini\antigravity\brain\4ca50df4-36e9-48a7-bc20-1611c639039b\scratch\inspect_db.php(35): yii\db\Command->queryAll()
+#4 {main}
+
+Next yii\db\Exception: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'current_driver_id' in 'SELECT'
+The SQL being executed was: SELECT id, order_id, delivery_number, status, current_driver_id, current_vehicle_id FROM deliveries in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'SELECT id, orde...')
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1186): yii\db\Command->internalExecute('SELECT id, orde...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#3 C:\Users\GF63 THIN\.gemini\antigravity\brain\4ca50df4-36e9-48a7-bc20-1611c639039b\scratch\inspect_db.php(35): yii\db\Command->queryAll()
+#4 {main}
+Additional Information:
+Array
+(
+    [0] => 42S22
+    [1] => 1054
+    [2] => Unknown column 'current_driver_id' in 'SELECT'
+)
+
+2026-12-10 07:07:40 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGY_ENABLE_HUB' => '1'
+    'AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP' => '1'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANTIGRAVITY_AGENT' => '1'
+    'ANTIGRAVITY_AGENTAPI_EXE' => 'C:\\Users\\GF63 THIN\\.gemini\\bin\\agy.exe'
+    'ANTIGRAVITY_APP_DATA_DIR' => 'C:/Users/GF63 THIN/.gemini/antigravity'
+    'ANTIGRAVITY_AUTH_SUCCESS_APP' => 'vscode'
+    'ANTIGRAVITY_CONVERSATION_ID' => '4ca50df4-36e9-48a7-bc20-1611c639039b'
+    'ANTIGRAVITY_CSRF_TOKEN' => '961f5613-2586-43f9-be42-dac0830fe9be'
+    'ANTIGRAVITY_LS_ADDRESS' => 'localhost:53714'
+    'ANTIGRAVITY_LS_VERSION' => 'cli-2.39.0'
+    'ANTIGRAVITY_PROJECT_ID' => '7bc19e8d-0a94-4260-8beb-256230163622'
+    'ANTIGRAVITY_SOURCE_METADATA' => '{\"tool\":{\"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":41, \"toolCall\":{\"id\":\"call_5616078583820889541\", \"name\":\"run_command\", \"argumentsJson\":\"{\\\"BypassSandbox\\\":true,\\\"CommandLine\\\":\\\"php \\\\\\\"C:\\\\\\\\Users\\\\\\\\GF63 THIN\\\\\\\\.gemini\\\\\\\\antigravity\\\\\\\\brain\\\\\\\\4ca50df4-36e9-48a7-bc20-1611c639039b\\\\\\\\scratch\\\\\\\\inspect_db.php\\\\\\\"\\\",\\\"WaitMsBeforeAsync\\\":5000,\\\"toolSummary\\\":\\\"Inspect database schema and records\\\"}\"}}, \"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":41, \"rootConversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"contentKind\":\"CONTENT_KIND_CONVERSATION\"}'
+    'ANTIGRAVITY_TRAJECTORY_ID' => '17b40e54-ca3c-4181-9ef0-f79da9309b8d'
+    'ANTIGRAVITY_VSCODE_HOST' => '1'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'APPLICATION_INSIGHTS_NO_STATSBEAT' => 'true'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_OTEL_FILE_EXPORTER_PATH' => '\\\\.\\nul'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'ELECTRON_RUN_AS_NODE' => '1'
+    'GIT_EDITOR' => 'false'
+    'GIT_PAGER' => 'cat'
+    'HOME' => 'C:\\Users\\GF63 THIN'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NODE_USE_SYSTEM_CA' => '1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OS' => 'Windows_NT'
+    'PAGER' => 'cat'
+    'PATH' => 'C:/Users/GF63 THIN/.gemini/antigravity/bin;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PYTHONUTF8' => '1'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'dumb'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_CODE_CACHE_PATH' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\CachedData\\b26542a094470aaf60ce086474e7ff20588b3d0f'
+    'VSCODE_CRASH_REPORTER_PROCESS_TYPE' => 'extensionHost'
+    'VSCODE_CWD' => 'D:\\Xampp\\htdocs\\delivery-system'
+    'VSCODE_DOTNET_INSTALL_TOOL_ORIGINAL_HOME' => 'undefined'
+    'VSCODE_ESM_ENTRYPOINT' => 'vs/workbench/api/node/extensionHostProcess'
+    'VSCODE_HANDLES_UNCAUGHT_ERRORS' => 'true'
+    'VSCODE_IPC_HOOK' => '\\\\.\\pipe\\929dc83e-1.149.1-main-sock'
+    'VSCODE_NLS_CONFIG' => '{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"C:\\\\Users\\\\GF63 THIN\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\b26542a094\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{},\"regionalLocale\":\"en-us\"}'
+    'VSCODE_NODE_COMPILE_CACHE_KIND' => 'extension-host'
+    'VSCODE_NODE_COMPILE_CACHE_ROOT' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\resources\\app\\node-compile-cache'
+    'VSCODE_PID' => '1860'
+    'WALLABY_PRODUCTION' => 'true'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'SCRIPT_NAME' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'SCRIPT_FILENAME' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'PATH_TRANSLATED' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796886460.4068
+    'REQUEST_TIME' => 1796886460
+    'argv' => [
+        0 => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 07:07:40 [-][-][-][error][yii\db\Exception] PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'current_driver_id' in 'SELECT' in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php:1320
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1320): PDOStatement->execute()
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1186): yii\db\Command->internalExecute('SELECT id, orde...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#3 C:\Users\GF63 THIN\.gemini\antigravity\brain\4ca50df4-36e9-48a7-bc20-1611c639039b\scratch\inspect_db.php(35): yii\db\Command->queryAll()
+#4 {main}
+
+Next yii\db\Exception: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'current_driver_id' in 'SELECT'
+The SQL being executed was: SELECT id, order_id, delivery_number, status, current_driver_id, current_vehicle_id FROM deliveries in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Schema.php:677
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1325): yii\db\Schema->convertException(Object(PDOException), 'SELECT id, orde...')
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(1186): yii\db\Command->internalExecute('SELECT id, orde...')
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\db\Command.php(417): yii\db\Command->queryInternal('fetchAll', NULL)
+#3 C:\Users\GF63 THIN\.gemini\antigravity\brain\4ca50df4-36e9-48a7-bc20-1611c639039b\scratch\inspect_db.php(35): yii\db\Command->queryAll()
+#4 {main}
+Additional Information:
+Array
+(
+    [0] => 42S22
+    [1] => 1054
+    [2] => Unknown column 'current_driver_id' in 'SELECT'
+)
+
+2026-12-10 07:07:40 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'AGY_ENABLE_HUB' => '1'
+    'AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP' => '1'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'ANTIGRAVITY_AGENT' => '1'
+    'ANTIGRAVITY_AGENTAPI_EXE' => 'C:\\Users\\GF63 THIN\\.gemini\\bin\\agy.exe'
+    'ANTIGRAVITY_APP_DATA_DIR' => 'C:/Users/GF63 THIN/.gemini/antigravity'
+    'ANTIGRAVITY_AUTH_SUCCESS_APP' => 'vscode'
+    'ANTIGRAVITY_CONVERSATION_ID' => '4ca50df4-36e9-48a7-bc20-1611c639039b'
+    'ANTIGRAVITY_CSRF_TOKEN' => '961f5613-2586-43f9-be42-dac0830fe9be'
+    'ANTIGRAVITY_LS_ADDRESS' => 'localhost:53714'
+    'ANTIGRAVITY_LS_VERSION' => 'cli-2.39.0'
+    'ANTIGRAVITY_PROJECT_ID' => '7bc19e8d-0a94-4260-8beb-256230163622'
+    'ANTIGRAVITY_SOURCE_METADATA' => '{\"tool\":{\"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":41, \"toolCall\":{\"id\":\"call_5616078583820889541\", \"name\":\"run_command\", \"argumentsJson\":\"{\\\"BypassSandbox\\\":true,\\\"CommandLine\\\":\\\"php \\\\\\\"C:\\\\\\\\Users\\\\\\\\GF63 THIN\\\\\\\\.gemini\\\\\\\\antigravity\\\\\\\\brain\\\\\\\\4ca50df4-36e9-48a7-bc20-1611c639039b\\\\\\\\scratch\\\\\\\\inspect_db.php\\\\\\\"\\\",\\\"WaitMsBeforeAsync\\\":5000,\\\"toolSummary\\\":\\\"Inspect database schema and records\\\"}\"}}, \"conversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"stepIndex\":41, \"rootConversationId\":\"4ca50df4-36e9-48a7-bc20-1611c639039b\", \"contentKind\":\"CONTENT_KIND_CONVERSATION\"}'
+    'ANTIGRAVITY_TRAJECTORY_ID' => '17b40e54-ca3c-4181-9ef0-f79da9309b8d'
+    'ANTIGRAVITY_VSCODE_HOST' => '1'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'APPLICATION_INSIGHTS_NO_STATSBEAT' => 'true'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'VISAL'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'COPILOT_OTEL_FILE_EXPORTER_PATH' => '\\\\.\\nul'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'ELECTRON_RUN_AS_NODE' => '1'
+    'GIT_EDITOR' => 'false'
+    'GIT_PAGER' => 'cat'
+    'HOME' => 'C:\\Users\\GF63 THIN'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NODE_USE_SYSTEM_CA' => '1'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OS' => 'Windows_NT'
+    'PAGER' => 'cat'
+    'PATH' => 'C:/Users/GF63 THIN/.gemini/antigravity/bin;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PYTHONUTF8' => '1'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TERM' => 'dumb'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_CODE_CACHE_PATH' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\CachedData\\b26542a094470aaf60ce086474e7ff20588b3d0f'
+    'VSCODE_CRASH_REPORTER_PROCESS_TYPE' => 'extensionHost'
+    'VSCODE_CWD' => 'D:\\Xampp\\htdocs\\delivery-system'
+    'VSCODE_DOTNET_INSTALL_TOOL_ORIGINAL_HOME' => 'undefined'
+    'VSCODE_ESM_ENTRYPOINT' => 'vs/workbench/api/node/extensionHostProcess'
+    'VSCODE_HANDLES_UNCAUGHT_ERRORS' => 'true'
+    'VSCODE_IPC_HOOK' => '\\\\.\\pipe\\929dc83e-1.149.1-main-sock'
+    'VSCODE_NLS_CONFIG' => '{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"C:\\\\Users\\\\GF63 THIN\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\b26542a094\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{},\"regionalLocale\":\"en-us\"}'
+    'VSCODE_NODE_COMPILE_CACHE_KIND' => 'extension-host'
+    'VSCODE_NODE_COMPILE_CACHE_ROOT' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\resources\\app\\node-compile-cache'
+    'VSCODE_PID' => '1860'
+    'WALLABY_PRODUCTION' => 'true'
+    'windir' => 'C:\\WINDOWS'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'PHP_SELF' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'SCRIPT_NAME' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'SCRIPT_FILENAME' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'PATH_TRANSLATED' => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796886460.4068
+    'REQUEST_TIME' => 1796886460
+    'argv' => [
+        0 => 'C:\\Users\\GF63 THIN\\.gemini\\antigravity\\brain\\4ca50df4-36e9-48a7-bc20-1611c639039b\\scratch\\inspect_db.php'
+    ]
+    'argc' => 1
+]
+2026-12-10 07:57:49 [-][-][-][error][yii\console\UnknownCommandException] yii\base\InvalidRouteException: Unable to resolve the request "seave". in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php:556
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('seave', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('seave', Array)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#3 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#4 {main}
+
+Next yii\console\UnknownCommandException: Unknown command "seave". in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php:183
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('seave', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#2 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#3 {main}
+2026-12-10 07:57:49 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'COMPUTERNAME' => 'VISAL'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'windir' => 'C:\\WINDOWS'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'LANG' => 'en_US.UTF-8'
+    'COLORTERM' => 'truecolor'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796889469.4553
+    'REQUEST_TIME' => 1796889469
+    'argv' => [
+        0 => 'yii'
+        1 => 'seave'
+    ]
+    'argc' => 2
+]
+2026-12-10 07:57:49 [-][-][-][error][yii\console\UnknownCommandException] yii\base\InvalidRouteException: Unable to resolve the request "seave". in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Module.php:556
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('seave', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('seave', Array)
+#2 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#3 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#4 {main}
+
+Next yii\console\UnknownCommandException: Unknown command "seave". in D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php:183
+Stack trace:
+#0 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('seave', Array)
+#1 D:\Xampp\htdocs\delivery-system\vendor\yiisoft\yii2\base\Application.php(382): yii\console\Application->handleRequest(Object(yii\console\Request))
+#2 D:\Xampp\htdocs\delivery-system\yii(21): yii\base\Application->run()
+#3 {main}
+2026-12-10 07:57:49 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Roaming'
+    'CHROME_CRASHPAD_PIPE_NAME' => '\\\\.\\pipe\\crashpad_1860_XUWAGBXBASEZQCOO'
+    'COMPUTERNAME' => 'VISAL'
+    'ChocolateyInstall' => 'C:\\ProgramData\\chocolatey'
+    'ChocolateyLastPathUpdate' => '134305419678773807'
+    'ComSpec' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EFC_5568_1592913036' => '1'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\GF63 THIN'
+    'INTEL_DEV_REDIST' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\'
+    'JAVA_HOME' => 'C:\\Program Files\\Java\\jdk-21'
+    'LOCALAPPDATA' => 'C:\\Users\\GF63 THIN\\AppData\\Local'
+    'LOGONSERVER' => '\\\\VISAL'
+    'MIC_LD_LIBRARY_PATH' => 'C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\compiler\\lib\\mic'
+    'NUMBER_OF_PROCESSORS' => '16'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'OneDriveConsumer' => 'C:\\Users\\GF63 THIN\\OneDrive'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9a03'
+    'PSModulePath' => 'C:\\Users\\GF63 THIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\PowerShell\\Modules\\'
+    'PT8HOME' => 'D:\\Cisco Packet Tracer 9.0.0'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'Path' => 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Common Files\\Intel\\Shared Libraries\\redist\\intel64\\compiler;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\dotnet\\;C:\\Users\\GF63 THIN\\Downloads\\flutter_windows_3.38.1-stable\\flutter\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files (x86)\\cloudflared\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn\\;C:\\Program Files\\WSL\\;C:\\Program Files\\nodejs\\;D:\\Xampp\\php;D:\\composer;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\\\.nodejs;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\GF63 THIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\GF63 THIN\\.dotnet\\tools;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\GF63 THIN\\AppData\\Roaming\\Composer\\vendor\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2025.2.3\\bin;C:\\Users\\GF63 THIN\\AppData\\Local\\Author Software\\nvm\\installs\\v22.23.2;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\nodejs;C:\\Users\\GF63 THIN\\AppData\\Roaming\\npm;c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SESSIONNAME' => 'Console'
+    'SystemDrive' => 'C:'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'TMP' => 'C:\\Users\\GF63TH~1\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'VISAL'
+    'USERDOMAIN_ROAMINGPROFILE' => 'VISAL'
+    'USERNAME' => 'GF63 THIN'
+    'USERPROFILE' => 'C:\\Users\\GF63 THIN'
+    'VSCODE_PYTHON_AUTOACTIVATE_GUARD' => '1'
+    'ZES_ENABLE_SYSMAN' => '1'
+    'configsetroot' => 'C:\\WINDOWS\\ConfigSetRoot'
+    'windir' => 'C:\\WINDOWS'
+    'TERM_PROGRAM' => 'vscode'
+    'TERM_PROGRAM_VERSION' => '1.149.1'
+    'LANG' => 'en_US.UTF-8'
+    'COLORTERM' => 'truecolor'
+    'COPILOT_DEBUG_NONCE' => '1c9742778d017df3b03b86558468540c'
+    'GIT_ASKPASS' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass.sh'
+    'VSCODE_GIT_ASKPASS_NODE' => 'C:\\Users\\GF63 THIN\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe'
+    'VSCODE_GIT_ASKPASS_EXTRA_ARGS' => ''
+    'VSCODE_GIT_ASKPASS_MAIN' => 'c:\\Users\\GF63 THIN\\AppData\\Roaming\\Code\\User\\globalStorage\\vscode.git\\askpass\\70789581cae28aa7\\askpass-main.js'
+    'VSCODE_GIT_IPC_HANDLE' => '\\\\.\\pipe\\vscode-git-909d102ed9-sock'
+    'VSCODE_INJECTION' => '1'
+    'PHP_SELF' => 'yii'
+    'SCRIPT_NAME' => 'yii'
+    'SCRIPT_FILENAME' => 'yii'
+    'PATH_TRANSLATED' => 'yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1796889469.4553
+    'REQUEST_TIME' => 1796889469
+    'argv' => [
+        0 => 'yii'
+        1 => 'seave'
+    ]
+    'argc' => 2
+]
