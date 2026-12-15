@@ -8,47 +8,65 @@
 
 :root {
   /* Canvas & surfaces */
-  --kd-canvas: #F5F7F9;
-  --kd-bg: #F7F8FA;
+  --kd-canvas: #F8FAFC;
+  --kd-bg: #F8FAFC;
   --kd-panel: #FFFFFF;
   --kd-surface: #FFFFFF;
   /* Ink */
-  --kd-ink: #0F1C2E;
+  --kd-ink: #0F172A;
   --kd-text: #0F172A;
-  --kd-muted: #52637A;
-  --kd-text-muted: #64748B;
+  --kd-muted: #475569;
+  --kd-text-muted: #475569;
   /* Borders */
   --kd-border: #E2E8F0;
-  --kd-border-strong: #C4CED8;
-  --kd-slate-soft: #EEF2F6;
-  /* Brand — cobalt (dispatch) + teal (delivery) */
-  --kd-cobalt: #005B96;
-  --kd-cobalt-hover: #004775;
-  --kd-cobalt-soft: #EBF4FA;
-  --kd-teal: #0D9488;
-  --kd-teal-hover: #0F766E;
-  --kd-teal-soft: #F0FDFA;
-  /* Navy (admin shell) */
+  --kd-border-strong: #CBD5E1;
+  --kd-slate-soft: #F1F5F9;
+  /* Brand */
   --kd-navy: #0F172A;
   --kd-navy-muted: #1E293B;
-  /* Status palette */
-  --kd-emerald: #0E8A5F;
-  --kd-emerald-soft: #E7F6F0;
-  --kd-green: #16A34A;
-  --kd-green-soft: #F0FDF4;
-  --kd-amber: #D97706;
+  --kd-cobalt: #0F172A;
+  --kd-cobalt-hover: #1E293B;
+  --kd-cobalt-soft: #E2E8F0;
+  --kd-teal: #0D9488;
+  --kd-teal-hover: #0F766E;
+  --kd-teal-soft: #ECFDF5;
+  --kd-accent: #0D9488;
+  --kd-accent-strong: #10B981;
+  --kd-amber: #F59E0B;
   --kd-amber-soft: #FEF3C7;
-  --kd-crimson: #C81E3A;
-  --kd-crimson-soft: #FDE8EC;
+  /* Status palette */
+  --kd-emerald: #10B981;
+  --kd-emerald-soft: #ECFDF5;
+  --kd-green: #10B981;
+  --kd-green-soft: #ECFDF5;
+  --kd-crimson: #DC2626;
+  --kd-crimson-soft: #FEF2F2;
   --kd-red: #DC2626;
   --kd-red-soft: #FEF2F2;
   /* Shape & type */
   --kd-radius: 12px;
-  --kd-radius-sm: 6px;
-  --kd-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --kd-radius-sm: 8px;
+  --kd-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
   --kd-topbar-h: 64px;
   --kd-font-sans: 'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
   --kd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Bootstrap 5 theme overrides */
+  --bs-primary: #0F172A;
+  --bs-primary-rgb: 15, 23, 42;
+  --bs-secondary: #475569;
+  --bs-secondary-rgb: 71, 85, 105;
+  --bs-success: #10B981;
+  --bs-success-rgb: 16, 185, 129;
+  --bs-warning: #F59E0B;
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: #DC2626;
+  --bs-danger-rgb: 220, 38, 38;
+  --bs-body-bg: #F8FAFC;
+  --bs-body-color: #0F172A;
+  --bs-border-color: #E2E8F0;
+  --bs-link-color: #0D9488;
+  --bs-link-hover-color: #0F766E;
 }
 
 body {
@@ -62,6 +80,27 @@ body {
 body.lang-km {
   font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
 }
+
+/* Brand normalization (overrides Bootstrap defaults) */
+body { background: var(--kd-canvas); color: var(--kd-text); }
+a { color: var(--kd-teal); }
+a:hover { color: var(--kd-teal-hover); }
+.bg-primary, .text-bg-primary { background-color: var(--kd-navy) !important; color: #fff !important; }
+.text-primary { color: var(--kd-navy) !important; }
+.btn-primary { background-color: var(--kd-navy) !important; border-color: var(--kd-navy) !important; color: #fff !important; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: var(--kd-navy-muted) !important; border-color: var(--kd-navy-muted) !important; color: #fff !important; }
+.btn-outline-primary { color: var(--kd-navy) !important; border-color: var(--kd-navy) !important; }
+.btn-outline-primary:hover, .btn-outline-primary:focus { background-color: var(--kd-navy) !important; color: #fff !important; }
+.badge.text-bg-primary { background-color: var(--kd-navy) !important; }
+.navbar-light .navbar-brand, .navbar-light .navbar-nav .nav-link { color: var(--kd-text); }
+.navbar-light .navbar-nav .nav-link:hover { color: var(--kd-teal); }
+.card { background: #fff; border-color: var(--kd-border); }
+.form-control:focus, .form-select:focus { border-color: #0D9488; box-shadow: 0 0 0 .2rem rgba(13,148,136,.15); }
+.page-link { color: var(--kd-navy); }
+.page-item.active .page-link { background-color: var(--kd-navy); border-color: var(--kd-navy); }
+.text-muted { color: #475569 !important; }
+.sr-public-body { background: var(--kd-canvas); }
+
 
 .font-mono,
 .font-mono-tabular {

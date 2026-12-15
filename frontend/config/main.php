@@ -34,6 +34,10 @@ $config = [
                 // Guest tracking verification (no auth: tracking + sender + recipient phone).
                 'track/guest-verify' => 'track/guest-verify',
                 // Customer dashboard/orders (CustomerController).
+                'customer/order/<id:\\d+>' => 'customer/view',
+                'checkout/pay' => 'checkout/pay',
+        'checkout/pay-order' => 'checkout/pay',
+        'checkout/pay-delivery' => 'checkout/pay',
                 'customer' => 'customer/dashboard',
                 'customer/orders' => 'customer/orders',
                 'customer/view/<id:\d+>' => 'customer/view',
@@ -75,3 +79,5 @@ return \yii\helpers\ArrayHelper::merge(
     require dirname(__DIR__, 2) . '/common/config/main-local.php',
     $config
 );
+
+

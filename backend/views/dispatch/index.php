@@ -151,7 +151,7 @@ $this->params['showPageSubtitle'] = true;
                         <tr>
                             <th class="text-center" style="width: 30px;"><input type="checkbox" id="bulkSelectAll"></th>
                             <th data-i18n="col_waybill"><?= Yii::t('app', 'Waybill') ?></th>
-                            <th data-i18n="col_route"><?= Yii::t('app', 'Pickup → Dropoff') ?></th>
+                            <th data-i18n="col_route"><?= Yii::t('app', 'Pickup Î“Ã¥Ã† Dropoff') ?></th>
                             <th data-i18n="col_items"><?= Yii::t('app', 'Items') ?></th>
                             <th data-i18n="col_fee"><?= Yii::t('app', 'Fee & Payment') ?></th>
                             <th data-i18n="col_driver"><?= Yii::t('app', 'Driver') ?></th>
@@ -175,11 +175,11 @@ $this->params['showPageSubtitle'] = true;
                             <td class="text-center"><input type="checkbox" class="bulkSelect" name="delivery_ids[]" value="<?= (int) $row['id'] ?>"></td>
                             <td>
                                 <div class="font-mono-tabular fw-semibold text-dark"><?= Html::encode($row['delivery_code'] ?? '') ?></div>
-                                <div class="small text-muted"><?= Html::encode($o['customer_name'] ?? '—') ?></div>
+                                <div class="small text-muted"><?= Html::encode($o['customer_name'] ?? 'Î“Ã‡Ã¶') ?></div>
                             </td>
                             <td>
-                                <div class="small fw-medium"><?= Html::encode($o['order_number'] ?? '—') ?></div>
-                                <div class="small text-muted"><i class="bi bi-arrow-return-right me-1"></i><?= Html::encode($o['customer_name'] ?? '—') ?></div>
+                                <div class="small fw-medium"><?= Html::encode($o['order_number'] ?? 'Î“Ã‡Ã¶') ?></div>
+                                <div class="small text-muted"><i class="bi bi-arrow-return-right me-1"></i><?= Html::encode($o['customer_name'] ?? 'Î“Ã‡Ã¶') ?></div>
                                 <?php if (!empty($row['items'])): ?>
                                     <div class="small text-muted mt-1">
                                         <?= Html::encode($row['item_count'] ?? 0) ?> item<?= (int) ($row['item_count'] ?? 0) !== 1 ? 's' : '' ?>
@@ -196,7 +196,7 @@ $this->params['showPageSubtitle'] = true;
                             </td>
                             <td>
                                 <?php if ($driver): ?>
-                                    <div class="small fw-medium"><?= Html::encode($driver['full_name'] ?? $driver['driver_code'] ?? '—') ?></div>
+                                    <div class="small fw-medium"><?= Html::encode($driver['full_name'] ?? $driver['driver_code'] ?? 'Î“Ã‡Ã¶') ?></div>
                                     <div class="font-mono-tabular text-muted" style="font-size: 0.74rem;">
                                         <?= Html::encode($driver['license_number'] ?? '') ?>
                                     </div>
@@ -247,7 +247,7 @@ $this->params['showPageSubtitle'] = true;
                     <?php foreach ($drivers as $d): ?>
                         <option value="<?= (int) $d['driver_id'] ?>">
                             <?= Html::encode($d['driver_code'] ?? '') ?> - <?= Html::encode($d['full_name'] ?? '') ?>
-                            (<?= Driver::getVehicleTypeOptions()[$d['vehicle_type'] ?? ''] ?? $d['vehicle_type'] ?? '—' ?>)
+                            (<?= Driver::getVehicleTypeOptions()[$d['vehicle_type'] ?? ''] ?? $d['vehicle_type'] ?? 'Î“Ã‡Ã¶' ?>)
                             <span class="text-muted small">[<?= (int) $d['active_load'] ?? 0 ?> / <?= (int) $d['capacity'] ?? 0 ?>]</span>
                         </option>
                     <?php endforeach; ?>
@@ -278,13 +278,13 @@ $this->params['showPageSubtitle'] = true;
                                         Driver::AVAILABILITY_ON_DELIVERY => 'kd-dot-busy',
                                         default => 'kd-dot-offline',
                                     } ?>"></span>
-                                <span class="fw-semibold small"><?= Html::encode($d['full_name'] ?? $d['driver_code'] ?? '—') ?></span>
+                                <span class="fw-semibold small"><?= Html::encode($d['full_name'] ?? $d['driver_code'] ?? 'Î“Ã‡Ã¶') ?></span>
                                 <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">
                                     <?= Html::encode($d['license_number'] ?? '') ?>
                                 </span>
                             </div>
                             <div class="small text-muted font-mono-tabular" style="font-size: 0.74rem;">
-                                <?= Html::encode($d['license_number'] ?? '') ?> · <?= Html::encode($d['delivery_code'] ?? '—') ?>
+                                <?= Html::encode($d['license_number'] ?? '') ?> â”¬â•– <?= Html::encode($d['delivery_code'] ?? 'Î“Ã‡Ã¶') ?>
                             </div>
                         </div>
                         <div class="text-end">
@@ -402,7 +402,7 @@ function kampuFormatMoneyAdmin(float $usd): string
 </div>
 
 <script>
-/* Admin dispatch page JS — delegates to unified kampuDeliveryAdmin module (kampudelivery-admin.js). */
+/* Admin dispatch page JS Î“Ã‡Ã¶ delegates to unified kampuDeliveryAdmin module (kampudelivery-admin.js). */
 document.addEventListener('DOMContentLoaded', () => {
     // Inject controller data into the unified state.
     kampuDeliveryAdmin.driversRaw = <?= json_encode(array_values($drivers ?? [])) ?>;
@@ -416,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Wire filter pills (status group — single active).
+    // Wire filter pills (status group Î“Ã‡Ã¶ single active).
     document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(p => {
         p.addEventListener('click', function () {
             document.querySelectorAll('#statusFilterBar .kd-filter-pill').forEach(x => x.classList.remove('active'));
@@ -467,3 +467,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </div>
+

@@ -94,10 +94,10 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
                     <div id="accountSavedBar" class="d-none p-3 rounded-3 mb-4" style="background: #F8FAFC; border: 1px solid var(--kd-border);">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                             <div class="d-flex align-items-center gap-2">
-                                <span class="badge text-bg-dark"><?= Yii::t('app', 'Demo Account') ?></span>
-                                <span class="fw-semibold" style="font-size:0.88rem;"><?= Yii::t('app', 'Sreyneath Chan') ?></span>
+                                <span class="badge text-bg-dark"><?= Yii::t('app', 'Saved account') ?></span>
+                                <span class="fw-semibold" style="font-size:0.88rem;"><?= Yii::$app->user->isGuest ? Yii::t('app', 'Customer') : Html::encode(Yii::$app->user->identity->username ?? Yii::t('app', 'Customer')) ?></span>
                             </div>
-                            <span class="text-muted" style="font-size:0.78rem;" data-i18n="saved_addr_hint"><?= Yii::t('app', 'Quick-fill saved Phnom Penh address:') ?></span>
+                            <span class="text-muted" style="font-size:0.78rem;" data-i18n="saved_addr_hint"><?= Yii::t('app', 'Quick-fill a Phnom Penh address:') ?></span>
                         </div>
                         <div class="d-flex flex-wrap gap-2">
                             <button type="button" class="btn btn-sm kd-btn-outline" onclick="kampu.applySavedAddress('BKK1', 'St. 302, No. 18')"><?= Yii::t('app', 'BKK1 Office') ?></button>
@@ -121,7 +121,7 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
                     <!-- Sender & Pickup -->
                     <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
-                        <span class="badge rounded-pill" style="background:var(--kd-navy);">1</span>
+                        <span class="badge rounded-pill" style="background:var(--kd-teal);">1</span>
                         <span data-i18n="sec_pickup"><?= Yii::t('app', 'Pickup details') ?></span>
                     </h2>
                     <div class="row g-3 mb-4">
@@ -211,7 +211,7 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
                     <!-- Package Size & Delivery Speed -->
                     <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
-                        <span class="badge rounded-pill" style="background:var(--kd-navy);">3</span>
+                        <span class="badge rounded-pill" style="background:var(--kd-teal);">3</span>
                         <span data-i18n="sec_package"><?= Yii::t('app', 'Package & speed') ?></span>
                     </h2>
                     <div class="row g-3 mb-4">
@@ -309,13 +309,13 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
                     <!-- Search Input -->
                     <div class="input-group mb-2">
-                        <input type="text" class="form-control font-mono" id="trackSearchInput" placeholder="KMP-2026-8401" value="KMP-2026-8401">
+                        <input type="text" class="form-control font-mono" id="trackSearchInput" placeholder="<?= Yii::t('app', 'Enter tracking number') ?>" value="<?= Html::encode($trackingChips[0]['code'] ?? '') ?>">
                         <button class="btn kd-btn-teal px-3" type="button" onclick="kampu.searchTracking()">
                             <i class="bi bi-search"></i>
                         </button>
                     </div>
 
-                    <!-- Quick Demo Tracking Chips -->
+                    <!-- Recent tracking chips -->
                     <div class="d-flex flex-wrap gap-1 mb-3" id="demoTrackingChips"></div>
 
                     <!-- Dynamic Tracking Details Container -->
@@ -327,12 +327,8 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
     </div>
 </section>
 
-<!-- Bakong KHQR / ABA PayWay Payment Modal (shared PaywayModalWidget) -->
-<?= \common\widgets\PaywayModalWidget::widget([
-    'amountUsd' => '$2.25',
-    'orderCode' => 'KMP-2026-XXXX',
-    'confirmLabel' => Yii::t('app', 'Simulate Payment Paid'),
-]) ?>
+<!-- Digital payments (Bakong KHQR / ABA PayWay) now go through the real
+     /checkout/pay page instead of a fake on-page "Simulate Payment Paid" modal. -->
 
 <!-- Toast Container -->
 <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1090;"></div>
@@ -349,7 +345,7 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
         currency: 'USD',
         customerMode: 'guest',
         selectedPayment: 'bakong_khqr',
-        activeTrackCode: 'KMP-2026-8401',
+        activeTrackCode: <?= json_encode($trackingChips[0]['code'] ?? '') ?>,
         pendingPayOrderId: null,
     };
 
@@ -361,7 +357,7 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
             'mode_account': '<?= Yii::t('app', 'Customer Account') ?>',
             'guest_notice_title': '<?= Yii::t('app', 'No account required') ?>',
             'guest_notice_desc': '<?= Yii::t('app', 'You will receive a tracking number and a secure guest access token immediately after booking.') ?>',
-            'saved_addr_hint': '<?= Yii::t('app', 'Quick-fill saved Phnom Penh address:') ?>',
+            'saved_addr_hint': '<?= Yii::t('app', 'Quick-fill a Phnom Penh address:') ?>',
             'sec_pickup': '<?= Yii::t('app', 'Pickup details') ?>',
             'sec_dropoff': '<?= Yii::t('app', 'Drop-off details') ?>',
             'sec_package': '<?= Yii::t('app', 'Package & speed') ?>',
@@ -384,7 +380,6 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
             'pay_aba_payway': '<?= Yii::t('app', 'ABA PayWay') ?>',
             'pay_cod': '<?= Yii::t('app', 'COD') ?>',
             'pay_cash': '<?= Yii::t('app', 'Cash') ?>',
-            'btn_simulate_paid': '<?= Yii::t('app', 'Simulate Payment Paid') ?>',
         };
         return map[key] || key;
     }
@@ -494,13 +489,16 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
 
     kampu.handleCreateBooking = async function (e) {
         e.preventDefault();
+        e.stopImmediatePropagation();
 
         const form = e.target;
         const feeUsd = kampu.calculateFeeUsd();
         const paymentMethod = kampu.selectedPayment;
 
-        // Build form payload
-        const formData = new FormData(form);
+        // Build form payload.
+        // NOTE: send urlencoded (not multipart FormData) — Yii2 does not parse
+        // multipart bodies into $_POST, so CSRF validation would fail with 400.
+        const params = new URLSearchParams(new FormData(form));
 
         // Show booking in progress
         const submitBtn = form.querySelector('button[type="submit"]');
@@ -511,10 +509,12 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
         try {
             const response = await fetch(form.getAttribute('action'), {
                 method: 'POST',
-                body: formData,
+                body: params.toString(),
                 headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
                     'X-Requested-With': 'XMLHttpRequest',
                     'Accept': 'application/json',
+                    '<?= Yii::$app->request->csrfParam ?>': '<?= Yii::$app->request->getCsrfToken() ?>',
                 },
             });
 
@@ -528,18 +528,15 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
             kampu.activeTrackCode = data.tracking;
             document.getElementById('trackSearchInput').value = data.tracking;
 
-            if (paymentMethod === 'bakong_khqr' || paymentMethod === 'aba_payway') {
-                // Show payment modal with real order details
-                kampu.pendingPayOrderId = data.order_id;
-                const isAba = paymentMethod === 'aba_payway';
-                document.getElementById('payModalHeader').style.background = isAba ? '#005A8D' : 'var(--kd-red)';
-                document.getElementById('payModalTitle').textContent = isAba ? '<?= Yii::t('app', 'ABA PayWay Checkout') ?>' : '<?= Yii::t('app', 'Bakong KHQR Payment') ?>';
-                document.getElementById('payModalAmount').textContent = formatMoney(feeUsd);
-                document.getElementById('payModalOrderCode').textContent = data.tracking;
-                new bootstrap.Modal(document.getElementById('paymentModal')).show();
-            } else {
-                kampu.showToast('<?= Yii::t('app', 'Order booked!') ?> Tracking: ' + data.tracking + ' · <?= Yii::t('app', 'Go to Admin to assign a driver.') ?>');
-            }
+            // For guest bookings, the server authorizes this browser session for the created order.
+            // Send the user to real checkout so payment is created/verified by backend (no fake modal confirmation).
+            const checkoutUrl = '<?= Url::toRoute(['checkout/pay']) ?>' + '?order_id=' + encodeURIComponent(data.order_id);
+            const trackUrl = '<?= Url::toRoute(['/track']) ?>' + '?t=' + encodeURIComponent(data.tracking);
+            kampu.showToast('<?= Yii::t('app', 'Order booked!') ?> Tracking: ' + data.tracking);
+            window.location.href = checkoutUrl;
+            return false;
+
+
 
             form.reset();
             kampu.updateFeeEstimate();
@@ -552,11 +549,6 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
         }
 
         return false;
-    };
-
-    kampu.confirmDigitalPayment = function () {
-        bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
-        kampu.showToast('Payment confirmed for order ' + kampu.activeTrackCode + '!');
     };
 
     kampu.searchTracking = function () {
@@ -692,6 +684,17 @@ if (isset($recentDeliveries) && is_array($recentDeliveries)) {
     document.addEventListener('DOMContentLoaded', () => {
         kampu.updateFeeEstimate();
         renderTrackingPanel();
+
+        // Wire the AJAX booking handler (urlencoded fetch) in the CAPTURE phase.
+        // Attaching in capture lets the handler's e.preventDefault() reliably
+        // cancel the browser's implicit (native) form submission; a bubble-phase
+        // listener does not, which otherwise races a native document POST.
+        // The hidden CSRF input still makes the native POST a valid JS-disabled
+        // fallback.
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', kampu.handleCreateBooking, true);
+        }
     });
 })();
 </script>

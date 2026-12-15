@@ -25,7 +25,7 @@ $dataProvider = new ArrayDataProvider([
 ]);
 ?>
 <div class="kd-panel p-4 mb-4">
-    <div class="kd-panel-header d-flex justify-content-between align-items-center">
+    <div class="kd-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
         <h2 class="h5 fw-bold mb-0"><?= Yii::t('app', 'My orders') ?></h2>
         <a class="btn btn-outline-primary btn-sm" href="<?= Url::to(['/customer/dashboard']) ?>">
             <?= Yii::t('app', 'Back to dashboard') ?>
@@ -33,7 +33,7 @@ $dataProvider = new ArrayDataProvider([
     </div>
 
     <?php if ($customer === null): ?>
-        <div class="alert alert-info text-center">
+        <div class="alert alert-info text-center mb-0">
             <?= Yii::t('app', 'No customer record is linked to this account.') ?>
         </div>
     <?php elseif ($orders === []): ?>
@@ -49,7 +49,7 @@ $dataProvider = new ArrayDataProvider([
         <?= DataTableWidget::widget([
             'dataProvider' => $dataProvider,
             'tableId' => 'customerOrdersTable',
-            'searchPlaceholder' => Yii::t('app', 'Search orders …'),
+            'searchPlaceholder' => Yii::t('app', 'Search orders...'),
             'emptyMessage' => Yii::t('app', 'You have no orders yet.'),
             'emptyHint' => Yii::t('app', 'Log in to see all of your past orders.'),
             'emptyAction' => [
@@ -62,7 +62,7 @@ $dataProvider = new ArrayDataProvider([
                     'label' => Yii::t('app', 'Order'),
                     'format' => 'html',
                     'value' => function (Order $order) {
-                        return '<span class="font-mono-tabular fw-semibold small text-dark">' . Html::encode($order->order_number) . '</span>';
+                        return '<span class="font-mono-tabular fw-semibold small text-dark text-nowrap">' . Html::encode($order->order_number) . '</span>';
                     },
                 ],
                 [
@@ -70,7 +70,7 @@ $dataProvider = new ArrayDataProvider([
                     'label' => Yii::t('app', 'Tracking'),
                     'format' => 'html',
                     'value' => function (Order $order) {
-                        return '<span class="font-mono-tabular fw-semibold small text-dark">' . Html::encode($order->tracking_number) . '</span>';
+                        return '<span class="font-mono-tabular fw-semibold small text-dark text-nowrap">' . Html::encode($order->tracking_number) . '</span>';
                     },
                 ],
                 [
@@ -95,9 +95,16 @@ $dataProvider = new ArrayDataProvider([
                     'label' => Yii::t('app', 'Action'),
                     'format' => 'html',
                     'value' => function (Order $order) {
-                        return Html::a(Yii::t('app', 'View'), ['/customer/view', 'id' => $order->id], [
+                        $buttons = Html::a(Yii::t('app', 'View'), ['/customer/view', 'id' => $order->id], [
                             'class' => 'btn btn-outline-primary btn-sm',
                         ]);
+                        $delivery = $order->delivery;
+                        if ($delivery !== null) {
+                            $buttons .= ' ' . Html::a(Yii::t('app', 'Pay'), ['/checkout/pay', 'order_id' => $order->id], [
+                                'class' => 'btn btn-primary btn-sm',
+                            ]);
+                        }
+                        return '<div class="d-flex flex-wrap gap-2">' . $buttons . '</div>';
                     },
                 ],
             ],

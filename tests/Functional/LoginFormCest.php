@@ -4,61 +4,76 @@ declare(strict_types=1);
 
 namespace app\tests\Functional;
 
+use common\models\User;
+use Yii;
 use app\tests\Support\FunctionalTester;
 
+/**
+ * Frontend login flow (site/login).
+ *
+ * Exercises the real shared LoginForm (common\models\LoginForm) against the
+ * {{%users}} table. Each test creates its own user so the suite is
+ * independent of any seeded credentials.
+ */
 final class LoginFormCest
 {
-    public function _before(FunctionalTester $I)
+    private string $username;
+    private int $userId = 0;
+
+    public function _before(FunctionalTester $I): void
     {
         $I->amOnRoute('site/login');
+
+        $this->username = 'logintest_' . uniqid('', false);
+        $user = new User();
+        $user->username = $this->username;
+        $user->email = $this->username . '@example.com';
+        $user->setPassword('Passw0rd!');
+        $user->auth_key = Yii::$app->security->generateRandomString();
+        $user->status = User::STATUS_ACTIVE;
+        $user->save(false);
+        $this->userId = (int) $user->id;
     }
 
-    public function openLoginPage(FunctionalTester $I)
+    public function _after(FunctionalTester $I): void
     {
-        $I->see('Login', 'h1');
+        User::deleteAll(['id' => $this->userId]);
     }
 
-    // demonstrates `amLoggedInAs` method
-    public function internalLoginById(FunctionalTester $I)
+    public function openLoginPage(FunctionalTester $I): void
     {
-        $I->amLoggedInAs(100);
-        $I->amOnPage('/');
-        $I->see('Logout (admin)');
+        $I->see('Sign in', 'h1');
+        $I->seeElement('form#login-form');
+        $I->seeElement('input[name="LoginForm[username]"]');
+        $I->seeElement('input[name="LoginForm[password]"]');
     }
 
-    // demonstrates `amLoggedInAs` method
-    public function internalLoginByInstance(FunctionalTester $I)
-    {
-        $I->amLoggedInAs(\app\models\User::findByUsername('admin'));
-        $I->amOnPage('/');
-        $I->see('Logout (admin)');
-    }
-
-    public function loginWithEmptyCredentials(FunctionalTester $I)
+    public function loginWithEmptyCredentials(FunctionalTester $I): void
     {
         $I->submitForm('#login-form', []);
-        $I->expectTo('see validations errors');
-        $I->see('Username cannot be blank.');
+        $I->expectTo('see validation errors');
+        $I->see('Username or email cannot be blank.');
         $I->see('Password cannot be blank.');
     }
 
-    public function loginWithWrongCredentials(FunctionalTester $I)
+    public function loginWithWrongCredentials(FunctionalTester $I): void
     {
         $I->submitForm('#login-form', [
-            'LoginForm[username]' => 'admin',
-            'LoginForm[password]' => 'wrong',
+            'LoginForm[username]' => $this->username,
+            'LoginForm[password]' => 'definitely-wrong',
         ]);
-        $I->expectTo('see validations errors');
+        $I->expectTo('see a generic auth error (no enumeration), and remain anonymous');
         $I->see('Incorrect username or password.');
+        $I->assertSame(0, (int) Yii::$app->user->id, 'user must stay anonymous after a failed login');
     }
 
-    public function loginSuccessfully(FunctionalTester $I)
+    public function loginSuccessfully(FunctionalTester $I): void
     {
         $I->submitForm('#login-form', [
-            'LoginForm[username]' => 'admin',
-            'LoginForm[password]' => 'admin',
+            'LoginForm[username]' => $this->username,
+            'LoginForm[password]' => 'Passw0rd!',
         ]);
-        $I->see('Logout (admin)');
-        $I->dontSeeElement('form#login-form');
+        $I->expectTo('be authenticated as the user created in _before');
+        $I->assertSame($this->userId, (int) Yii::$app->user->id, 'login should authenticate the created user');
     }
 }

@@ -10,88 +10,76 @@ use common\widgets\SignaturePadWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = 'Proof of delivery — ' . $delivery->delivery_code;
+$this->title = Yii::t('app', 'Proof of delivery') . ' - ' . $delivery->delivery_code;
 ?>
-<style>
-    .driver-wrap { max-width: 540px; margin: 0 auto; }
-    .job-card { border: 1px solid var(--bs-border-color); border-radius: .9rem; margin-bottom: 1rem; }
-    /* Signature pad dimensions live in shared kampu-ui.css (.kd-signature-pad). */
-</style>
-<div class="driver-wrap">
-    <a class="small text-decoration-none" href="<?= Url::toRoute('driver/job', ['id' => $delivery->id]) ?>">&larr; Back to job</a>
-    <h1 class="h4 fw-bold my-2">Complete delivery &mdash; <?= Html::encode($delivery->delivery_code) ?></h1>
+<div class="driver-wrap mx-auto" style="max-width:540px;">
+    <a class="small text-decoration-none" href="<?= Url::toRoute(['driver/job', 'id' => $delivery->id]) ?>">&larr; <?= Yii::t('app', 'Back to job') ?></a>
+    <h1 class="h4 fw-bold my-2"><?= Yii::t('app', 'Complete delivery') ?> &mdash; <?= Html::encode($delivery->delivery_code) ?></h1>
 
     <?php $form = \yii\bootstrap5\ActiveForm::begin([
         'method' => 'post',
-        'action' => Url::toRoute('driver/proof', ['id' => $delivery->id]),
+        'action' => Url::toRoute(['driver/proof', 'id' => $delivery->id]),
         'options' => ['enctype' => 'multipart/form-data', 'class' => 'proof-form'],
     ]); ?>
 
-    <div class="job-card">
-        <div class="card-header p-3 fw-bold">Delivery photo <span class="text-danger">*</span></div>
-        <div class="card-body p-3">
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-transparent fw-bold"><?= Yii::t('app', 'Delivery photo') ?> <span class="text-danger">*</span></div>
+        <div class="card-body">
             <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment"
-                   class="form-control" required style="min-height: 56px">
-            <div class="small text-muted">Photo of the package with the customer / at the drop-off. Max 8 MB.</div>
+                   class="form-control" required style="min-height:56px">
+            <div class="small text-muted mt-2"><?= Yii::t('app', 'Photo of the package with the customer / at the drop-off. Max 8 MB.') ?></div>
         </div>
     </div>
 
-    <div class="job-card">
-        <div class="card-header p-3 fw-bold d-flex justify-content-between align-items-center">
-            <span>Customer signature</span>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="sig-clear">
-                <?= Yii::t('app', 'Clear') ?>
-            </button>
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-transparent fw-bold d-flex justify-content-between align-items-center gap-2">
+            <span><?= Yii::t('app', 'Customer signature') ?></span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="sig-clear"><?= Yii::t('app', 'Clear') ?></button>
         </div>
-        <div class="card-body p-3">
+        <div class="card-body">
             <?= SignaturePadWidget::widget([
                 'canvasId' => 'signatureCanvas',
                 'inputName' => 'signature',
                 'formSelector' => '.proof-form',
                 'clearButtonId' => 'sig-clear',
-                'width' => 400,
-                'height' => 165,
             ]) ?>
-            <div class="small text-muted"><?= Yii::t('app', 'Sign above with your finger or mouse. Optional but recommended.') ?></div>
+            <div class="small text-muted mt-2"><?= Yii::t('app', 'Sign above with your finger or mouse. Optional but recommended.') ?></div>
         </div>
     </div>
 
-    <div class="job-card">
-        <div class="card-body p-3">
-            <div class="row">
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-2">
                 <div class="col-6">
-                    <input type="number" step="any" name="proof[latitude]" class="form-control" style="min-height: 48px" placeholder="Latitude">
+                    <label class="form-label small text-muted" for="proof-lat"><?= Yii::t('app', 'Latitude') ?></label>
+                    <input id="proof-lat" type="number" step="any" name="proof[latitude]" class="form-control" style="min-height:48px" placeholder="<?= Yii::t('app', 'Latitude') ?>">
                 </div>
                 <div class="col-6">
-                    <input type="number" step="any" name="proof[longitude]" class="form-control" style="min-height: 48px" placeholder="Longitude">
+                    <label class="form-label small text-muted" for="proof-lng"><?= Yii::t('app', 'Longitude') ?></label>
+                    <input id="proof-lng" type="number" step="any" name="proof[longitude]" class="form-control" style="min-height:48px" placeholder="<?= Yii::t('app', 'Longitude') ?>">
                 </div>
             </div>
-            <div class="small text-muted"><?= Yii::t('app', 'Location fills automatically when available.') ?></div>
+            <div class="small text-muted mt-2"><?= Yii::t('app', 'Location fills automatically when available.') ?></div>
         </div>
     </div>
 
-    <button type="submit" class="btn btn-success w-100" style="min-height: 60px; font-size: 1.1rem">
-        &#10003; <?= Yii::t('app', 'Confirm delivery') ?>
+    <button type="submit" class="btn btn-success w-100" style="min-height:56px;font-size:1.05rem;">
+        <?= Yii::t('app', 'Confirm delivery') ?>
     </button>
 
     <?php \yii\bootstrap5\ActiveForm::end(); ?>
 </div>
 
-<script>
-/* Driver proof page JS — uses shared kampudispatch-shared.js signature pad. */
+<?php
+$this->registerJs(<<<'JS'
 (function () {
-    // Auto location for the proof.
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function (pos) {
-            var lat = document.querySelector('input[name="proof[latitude]"]');
-            var lng = document.querySelector('input[name="proof[longitude]"]');
-            if (lat) {
-                lat.value = pos.coords.latitude.toFixed(7);
-            }
-            if (lng) {
-                lng.value = pos.coords.longitude.toFixed(7);
-            }
-        }, function () {});
-    }
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = document.querySelector('input[name="proof[latitude]"]');
+        var lng = document.querySelector('input[name="proof[longitude]"]');
+        if (lat && !lat.value) lat.value = pos.coords.latitude.toFixed(7);
+        if (lng && !lng.value) lng.value = pos.coords.longitude.toFixed(7);
+    }, function () {});
 })();
-</script>
+JS);
+?>

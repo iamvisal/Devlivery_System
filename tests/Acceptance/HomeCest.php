@@ -7,16 +7,15 @@ namespace app\tests\Acceptance;
 use app\tests\Support\AcceptanceTester;
 use yii\helpers\Url;
 
+/**
+ * End-to-end: the public booking landing page renders its hero and brand.
+ */
 final class HomeCest
 {
-    public function ensureThatHomePageWorks(AcceptanceTester $I)
+    public function ensureThatHomePageWorks(AcceptanceTester $I): void
     {
         $I->amOnPage(Url::toRoute('/site/index'));
-        $I->see(\Yii::$app->name);
-
-        $I->seeLink('About');
-        $I->click('About');
-
-        $I->see('This is the About page.');
+        $I->see('Send a parcel across Phnom Penh', 'h1');
+        $I->see('visal Delivery');
     }
 }

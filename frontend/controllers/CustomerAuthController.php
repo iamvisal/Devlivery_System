@@ -21,10 +21,10 @@ use yii\web\Response;
  * Customer authentication for guest booking + optional customer login.
  *
  * Endpoints:
- *   GET/POST  /customer/login           — email/password login for registered customers.
- *   GET/POST  /customer/register        — register (claim) a guest customer account via phone OTP.
- *   GET/POST  /customer/verify-otp      — verify a phone OTP code.
- *   GET       /customer/logout          — logout the customer.
+ *   GET/POST  /customer/login           �?" email/password login for registered customers.
+ *   GET/POST  /customer/register        �?" register (claim) a guest customer account via phone OTP.
+ *   GET/POST  /customer/verify-otp      �?" verify a phone OTP code.
+ *   GET       /customer/logout          �?" logout the customer.
  *
  * A guest who places an order receives a guest access token. Redeeming it
  * (via /track/unlock) scopes the session to that order. The customer can then
@@ -58,19 +58,31 @@ class CustomerAuthController extends Controller
         ];
     }
 
+    private function goToRoleHome(): Response
+    {
+        $identity = Yii::$app->user->identity;
+        if ($identity instanceof User && $identity->hasRole('driver')) {
+            return $this->redirect(['/driver/dashboard']);
+        }
+        if ($identity instanceof User && ($identity->hasRole('super_admin') || $identity->hasRole('dispatcher') || $identity->hasRole('accountant'))) {
+            return $this->redirect(['/site/dashboard']);
+        }
+        return $this->redirect(['/customer/dashboard']);
+    }
+
     /**
      * Customer login (registered customers only).
      */
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(['/customer/dashboard']);
+            return $this->goToRoleHome();
         }
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             $user = $model->getUser();
-            if ($user === null || !$user->hasRole('customer') && !$user->hasRole('super_admin')) {
+            if ($user === null || !($user->hasRole('customer') || $user->hasRole('super_admin'))) {
                 Yii::$app->user->logout();
                 Yii::$app->session->setFlash('error', Yii::t('app', 'This account is not a customer account.'));
                 return $this->refresh();
@@ -78,7 +90,7 @@ class CustomerAuthController extends Controller
 
             // If the session holds a guest authorization for an order, keep it
             // linked (the guest order view remains accessible after login).
-            return $this->redirect(['/customer/dashboard']);
+            return $this->goToRoleHome();
         }
 
         $model->password = '';
@@ -94,7 +106,7 @@ class CustomerAuthController extends Controller
     public function actionRegister()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(['/customer/dashboard']);
+            return $this->goToRoleHome();
         }
 
         $request = Yii::$app->request;
@@ -106,7 +118,7 @@ class CustomerAuthController extends Controller
             $name = trim((string) ($post['name'] ?? ''));
             if ($phone === '' || $name === '') {
                 Yii::$app->session->setFlash('error', Yii::t('app', 'Please enter your name and phone number.'));
-                return $this->render('register', ['step' => 1]);
+                return $this->render('register', ['step' => 1, 'phone' => $phone, 'name' => $name, 'devCode' => null]);
             }
 
             // Find or create a guest customer for this phone.
@@ -122,7 +134,7 @@ class CustomerAuthController extends Controller
                 $customer->created_by = null;
                 if (!$customer->save(false)) {
                     Yii::$app->session->setFlash('error', Yii::t('app', 'Could not create customer record.'));
-                    return $this->render('register', ['step' => 1]);
+                    return $this->render('register', ['step' => 1, 'phone' => $phone, 'name' => $name, 'devCode' => null]);
                 }
             }
 
@@ -145,7 +157,7 @@ class CustomerAuthController extends Controller
             $otp->created_at = gmdate('Y-m-d H:i:s');
             if (!$otp->save(false)) {
                 Yii::$app->session->setFlash('error', Yii::t('app', 'Could not send verification code.'));
-                return $this->render('register', ['step' => 1]);
+                return $this->render('register', ['step' => 1, 'phone' => $phone, 'name' => $name, 'devCode' => null]);
             }
 
             // In a real deployment this would be sent via SMS. Here we stash it
@@ -158,11 +170,11 @@ class CustomerAuthController extends Controller
                 'step' => 2,
                 'phone' => $phone,
                 'name' => $name,
-                'devCode' => Yii::$app->params['env'] === 'dev' ? $code : null,
+                'devCode' => (YII_ENV_DEV || (Yii::$app->params['env'] ?? '') === 'dev') ? $code : null,
             ]);
         }
 
-        return $this->render('register', ['step' => 1]);
+        return $this->render('register', ['step' => 1, 'phone' => '', 'name' => '', 'devCode' => null]);
     }
 
     /**
@@ -171,7 +183,7 @@ class CustomerAuthController extends Controller
     public function actionVerifyOtp()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(['/customer/dashboard']);
+            return $this->goToRoleHome();
         }
 
         $request = Yii::$app->request;
@@ -184,13 +196,13 @@ class CustomerAuthController extends Controller
 
         if ($otpCode === '' || $phone === '' || $password === '' || $customerId <= 0) {
             Yii::$app->session->setFlash('error', Yii::t('app', 'Please complete all fields.'));
-            return $this->render('verify-otp', ['phone' => $phone]);
+            return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => Yii::$app->session->get('otp_dev_code')]);
         }
 
         $customer = Customer::findOne($customerId);
         if ($customer === null || $customer->phone !== $phone) {
             Yii::$app->session->setFlash('error', Yii::t('app', 'Invalid customer record.'));
-            return $this->render('verify-otp', ['phone' => $phone]);
+            return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => null]);
         }
 
         // Dev-mode bypass: allow the stashed dev code.
@@ -205,13 +217,13 @@ class CustomerAuthController extends Controller
                 ->one();
             if ($otp === null || !$otp->isValid()) {
                 Yii::$app->session->setFlash('error', Yii::t('app', 'Invalid or expired verification code.'));
-                return $this->render('verify-otp', ['phone' => $phone]);
+                return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => null]);
             }
             if (!hash_equals($otp->code_hash, hash('sha256', $otpCode))) {
                 $otp->attempts = (int) $otp->attempts + 1;
                 $otp->save(false);
                 Yii::$app->session->setFlash('error', Yii::t('app', 'Incorrect verification code.'));
-                return $this->render('verify-otp', ['phone' => $phone]);
+                return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => null]);
             }
             $otp->verified_at = gmdate('Y-m-d H:i:s');
             $otp->save(false);
@@ -220,7 +232,7 @@ class CustomerAuthController extends Controller
         // Create the user account.
         if (User::find()->where(['username' => $phone])->exists()) {
             Yii::$app->session->setFlash('error', Yii::t('app', 'An account with this phone already exists.'));
-            return $this->render('verify-otp', ['phone' => $phone]);
+            return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => null]);
         }
 
         $transaction = Yii::$app->db->beginTransaction();
@@ -248,14 +260,14 @@ class CustomerAuthController extends Controller
         } catch (\Throwable $e) {
             $transaction->rollBack();
             Yii::$app->session->setFlash('error', $e->getMessage());
-            return $this->render('verify-otp', ['phone' => $phone]);
+            return $this->render('verify-otp', ['step' => 2, 'phone' => $phone, 'name' => null, 'devCode' => null]);
         }
 
         // Clean up session OTP data.
         Yii::$app->session->remove('otp_dev_code');
         Yii::$app->session->remove('otp_customer_id');
 
-        Yii::$app->session->setFlash('success', Yii::t('app', 'Account created and linked to your orders. Welcome!'));
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Account created and linked to your orders. You can now sign in.'));
 
         // Auto-login.
         return $this->redirect(['/site/login']);

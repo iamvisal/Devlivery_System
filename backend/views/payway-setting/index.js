@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
 
     var modal = document.getElementById('setting-modal');
@@ -15,20 +15,20 @@
         btn.addEventListener('click', function () {
             var key = btn.getAttribute('data-key');
             var isSecret = btn.getAttribute('data-secret') === '1';
-            var current = btn.getAttribute('data-current');
+            var current = btn.getAttribute('data-current') || '';
 
             keyInput.value = key;
             labelView.textContent = key;
             valueInput.value = isSecret ? '' : current;
             valueInput.type = isSecret ? 'password' : 'text';
             valueInput.autocomplete = 'new-password';
-            valueInput.placeholder = isSecret ? 'Enter full value (masked on save)' : '';
-            valueLabel.textContent = isSecret ? 'New value (full)' : 'Value';
+            valueInput.placeholder = isSecret ? (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.enterFullSecret || 'Enter full value (masked on save)') : '';
+            valueLabel.textContent = isSecret ? (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.newValueFull || 'New value (full)') : (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.value || 'Value');
             hint.textContent = isSecret
-                ? 'Secret fields are masked on display. Type the full value; it will be stored in full.'
-                : 'Stored as-is.';
-            titleEl.textContent = 'Update ' + key;
-            saveBtn.textContent = isSecret ? 'Save secret' : 'Save';
+                ? (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.secretHint || 'Secret fields are masked on display. Type the full value; it will be stored in full.')
+                : (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.plainHint || 'Stored as-is.');
+            titleEl.textContent = (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.updatePrefix || 'Update ') + key;
+            saveBtn.textContent = isSecret ? (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.saveSecret || 'Save secret') : (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.save || 'Save');
 
             var bsModal = new bootstrap.Modal(modal);
             bsModal.show();
@@ -39,7 +39,7 @@
         e.preventDefault();
 
         saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving…';
+        saveBtn.textContent = (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.saving || 'Saving...');
 
         var fd = new FormData(form);
 
@@ -54,7 +54,7 @@
                 + '&Setting%5Bsetting_value%5D=' + encodeURIComponent(fd.get('Setting[setting_value]')),
         }).then(function (res) { return res.json(); }).then(function (data) {
             saveBtn.disabled = false;
-            saveBtn.textContent = 'Save';
+            saveBtn.textContent = (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.save || 'Save');
 
             var bsModal = bootstrap.Modal.getInstance(modal);
             if (bsModal) bsModal.hide();
@@ -62,12 +62,12 @@
             if (data.ok) {
                 location.reload();
             } else {
-                alert(data.error || 'Update failed.');
+                alert(data.error || (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.updateFailed || 'Update failed.'));
             }
         }).catch(function () {
             saveBtn.disabled = false;
-            saveBtn.textContent = 'Save';
-            alert('Request failed.');
+            saveBtn.textContent = (window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.save || 'Save');
+            alert(window.KAMPU_PAYWAY_I18N && window.KAMPU_PAYWAY_I18N.requestFailed || 'Request failed.');
         });
     });
 })();

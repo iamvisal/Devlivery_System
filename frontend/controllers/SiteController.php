@@ -6,21 +6,18 @@ namespace frontend\controllers;
 
 use common\models\Customer;
 use common\models\Delivery;
-use common\models\DeliveryZone;
 use common\models\LoginForm;
 use common\models\Order;
 use common\models\OrderAddress;
-use common\models\OrderItem;
-use common\models\PricingRule;
+use common\models\User;
 use common\services\GuestAccessService;
 use common\services\OrderService;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\web\Response;
-use yii\web\BadRequestHttpException;
-use yii\web\ForbiddenHttpException;
 use yii\helpers\Url;
 
 /**
@@ -28,9 +25,6 @@ use yii\helpers\Url;
  */
 class SiteController extends Controller
 {
-    /**
-     * {@inheritdoc}
-     */
     public function behaviors(): array
     {
         return [
@@ -55,10 +49,6 @@ class SiteController extends Controller
         ];
     }
 
-    /**
-     * Displays the public landing page (package tracking lands here in Step 4+).
-     * Passes recent deliveries to the tracking panel (real data, no mock array).
-     */
     public function actionIndex()
     {
         $recentDeliveries = [];
@@ -79,23 +69,15 @@ class SiteController extends Controller
         ]);
     }
 
-    /**
-     * Driver / customer login.
-     */
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(['index']);
+            return $this->goToRoleHome();
         }
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            $user = $model->getUser();
-            $role = $user !== null ? $user->getRoleName() : null;
-            if ($role === 'driver') {
-                return $this->redirect(['/driver/dashboard']);
-            }
-            return $this->redirect(['index']);
+            return $this->goToRoleHome();
         }
 
         $model->password = '';
@@ -103,22 +85,27 @@ class SiteController extends Controller
         return $this->render('login', ['model' => $model]);
     }
 
-    /**
-     * Driver dashboard (Step 4+ builds it out; placeholder for now).
-     */
     public function actionDashboard()
     {
-        return $this->redirect(['/driver/dashboard']);
+        return $this->goToRoleHome();
     }
 
-    /**
-     * Guest booking: create an order from the public booking form on /site/index.
-     *
-     * Creates (or reuses) a guest customer record from the submitted phone +
-     * name, then creates an order via [[OrderService]] with an idempotency key
-     * so a page refresh never duplicates the order. Returns a guest access
-     * token so the customer can view full order details on /track/{tracking}.
-     */
+    private function goToRoleHome(): Response
+    {
+        $user = Yii::$app->user->identity;
+        $role = $user !== null && method_exists($user, 'getRoleName') ? $user->getRoleName() : null;
+        if ($role === 'driver') {
+            return $this->redirect(['/driver/dashboard']);
+        }
+        if ($role === 'customer') {
+            return $this->redirect(['/customer/dashboard']);
+        }
+        if (in_array($role, ['super_admin', 'admin', 'dispatcher', 'accountant'], true)) {
+            return $this->redirect(['/site/index']);
+        }
+        return $this->redirect(['/site/index']);
+    }
+
     public function actionBook()
     {
         $request = Yii::$app->request;
@@ -135,9 +122,19 @@ class SiteController extends Controller
         $paymentMethod = trim((string) ($post['payment_method'] ?? 'cod'));
         $currency = trim((string) ($post['currency'] ?? 'USD'));
 
-        // Determine who pays the delivery fee from the chosen payment method.
-        // Prepaid methods (Bakong KHQR, ABA PayWay, cash upfront) = sender pays.
-        // COD = recipient pays on delivery.
+        // Recipient & street details (persisted into the delivery order_address so
+        // guest phone-verification tracks the real recipient, not the sender).
+        $recipientName = trim((string) ($post['recipient_name'] ?? ''));
+        $recipientPhone = trim((string) ($post['recipient_phone'] ?? ''));
+        $pickupStreet = trim((string) ($post['pickup_street'] ?? ''));
+        $dropoffStreet = trim((string) ($post['dropoff_street'] ?? ''));
+        if ($recipientName === '') {
+            $recipientName = $name;
+        }
+        if ($recipientPhone === '') {
+            $recipientPhone = $phone;
+        }
+
         if ($paymentMethod === 'cod') {
             $paymentResponsibility = Order::PAYMENT_RESPONSIBILITY_RECIPIENT;
         } else {
@@ -149,9 +146,7 @@ class SiteController extends Controller
             return $this->redirect(['/site/index']);
         }
 
-        // Resolve or create a guest customer for this phone.
         $customer = Customer::find()->where(['phone' => $phone])->one();
-        $isNewCustomer = false;
         if ($customer === null) {
             $customer = new Customer();
             $customer->customer_code = 'GST' . str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -160,25 +155,19 @@ class SiteController extends Controller
             $customer->phone = $phone;
             $customer->email = null;
             $customer->status = Customer::STATUS_ACTIVE;
-            $customer->created_by = 9; // admin system user for guest-created customers (FK to users.id)
+            $customer->created_by = $this->resolveSystemUserId();
             if (!$customer->save(false)) {
                 Yii::$app->session->setFlash('error', Yii::t('app', 'Could not create customer record.'));
                 return $this->redirect(['/site/index']);
             }
-            $isNewCustomer = true;
         } elseif ($customer->name !== $name) {
-            // Update name if it changed.
             $customer->name = $name;
             $customer->save(false);
         }
 
-        // Delivery fee estimate.
         $baseFee = 2.50;
         $perKm = 0.35;
         $totalAmount = $baseFee + max(0, $weight - 0.5) * 0.50 + 1.00;
-
-        // Idempotency key: deterministic from phone + district + weight so a
-        // retry (refresh) returns the same order instead of duplicating it.
         $idempotencyKey = hash('sha256', $phone . '|' . $pickupDistrict . '|' . $dropoffDistrict . '|' . $weight);
 
         $orderService = Yii::createObject(OrderService::class);
@@ -198,15 +187,17 @@ class SiteController extends Controller
                     [
                         'address_type' => OrderAddress::TYPE_PICKUP,
                         'recipient_name' => $name,
-                        'address_text' => 'Pickup: ' . $pickupDistrict,
+                        'address_text' => $this->composeAddressText('Pickup', $pickupDistrict, $pickupStreet),
                         'phone' => $phone,
+                        'district' => $pickupDistrict,
                         'address_notes' => null,
                     ],
                     [
                         'address_type' => OrderAddress::TYPE_DELIVERY,
-                        'recipient_name' => $name,
-                        'address_text' => 'Dropoff: ' . $dropoffDistrict,
-                        'phone' => $phone,
+                        'recipient_name' => $recipientName,
+                        'address_text' => $this->composeAddressText('Dropoff', $dropoffDistrict, $dropoffStreet),
+                        'phone' => $recipientPhone,
+                        'district' => $dropoffDistrict,
                         'address_notes' => null,
                     ],
                 ],
@@ -219,16 +210,15 @@ class SiteController extends Controller
                         'notes' => 'Guest booking',
                     ],
                 ],
-                9, // created_by: admin system user for guest bookings
+                $this->resolveSystemUserId(),
                 $idempotencyKey,
-                true // confirm -> creates Delivery ready for dispatch
+                true
             );
         } catch (\Throwable $e) {
             Yii::$app->session->setFlash('error', $e->getMessage());
             return $this->redirect(['/site/index']);
         }
 
-        // Issue a guest access token so the customer can see full details.
         $guestAccess = Yii::createObject(GuestAccessService::class);
         try {
             $tokenResult = $guestAccess->issueToken((int) $order->id);
@@ -239,13 +229,13 @@ class SiteController extends Controller
 
         Yii::$app->session->set('last_guest_order_id', (int) $order->id);
         Yii::$app->session->set('last_guest_token', $tokenResult['token'] ?? null);
+        // Authorize this browser session for guest checkout/tracking of this order.
+        Yii::$app->session->set('guest_order_id', (int) $order->id);
+        Yii::$app->session->set('guest_authorized_at', gmdate('Y-m-d H:i:s'));
         Yii::$app->session->setFlash('success', Yii::t('app', 'Order created! Tracking: {tracking}', [
             'tracking' => $order->tracking_number,
         ]));
 
-        // Respond JSON for AJAX (booking form POST), otherwise redirect.
-        // isAjax() can miss X-Requested-With behind PHP's built-in server,
-        // so check the raw $_SERVER header too.
         $accept = (string) $request->headers->get('Accept');
         $xRequestedWith = strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''));
         $isAjax = $request->getIsAjax()
@@ -264,31 +254,48 @@ class SiteController extends Controller
             ];
         }
 
-        return $this->redirect(['/track', 't' => $order->tracking_number]);
+        // JS-disabled fallback: native POST creates the order (session grant set
+        // above) and lands on the real checkout, matching the AJAX path.
+        return $this->redirect(Url::toRoute(['checkout/pay', 'order_id' => (int) $order->id]));
     }
 
     /**
-     * Logs out the current user.
+     * Resolve the user id used to attribute system-created records (guest bookings
+     * and their deliveries). Resolved by username so a recreated admin does not
+     * break the flow; falls back to the well-known admin id when it cannot be read.
      */
+    private function resolveSystemUserId(): int
+    {
+        $admin = User::find()->where(['username' => 'admin'])->one();
+        return $admin !== null ? (int) $admin->id : 9;
+    }
+
+    /**
+     * Compose a readable address line from a khan/district and a street.
+     * Falls back to the district alone when no street is supplied.
+     */
+    private function composeAddressText(string $label, string $district, string $street): string
+    {
+        if ($street === '') {
+            return $label . ': ' . $district;
+        }
+        return $label . ': ' . $district . ' - ' . $street;
+    }
+
     public function actionLogout()
     {
         Yii::$app->user->logout();
-
         return $this->redirect(['index']);
     }
 
-    /**
-     * Displays the error page.
-     */
     public function actionError()
     {
-        return $this->render(
-            'error',
-            [
-                'name' => Yii::$app->name,
-                'statusCode' => Yii::$app->response->getStatusCode(),
-                'exception' => Yii::$app->getErrorHandler()->exception,
-            ]
-        );
+        $exception = Yii::$app->getErrorHandler()->exception;
+        return $this->render('error', [
+            'name' => $exception ? $exception->getMessage() : Yii::t('app', 'Error'),
+            'message' => $exception ? $exception->getMessage() : Yii::t('app', 'An unexpected error occurred.'),
+            'statusCode' => Yii::$app->response->getStatusCode() ?: 500,
+            'exception' => $exception,
+        ]);
     }
 }

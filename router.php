@@ -75,10 +75,23 @@ function serveStaticFile(string $file): void
     $contentType = $mime[$ext] ?? 'application/octet-stream';
     $size = filesize($file);
 
+    // Revalidate css/js so stale browser copies never mask the current app;
+    // images and fonts keep a plain 1h cache.
+    if (in_array($ext, ['css', 'js', 'mjs'], true)) {
+        $mtime = filemtime($file);
+        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
+        header('Cache-Control: no-cache');
+        if (isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) && strtotime($_SERVER['HTTP_IF_MODIFIED_SINCE']) >= $mtime) {
+            http_response_code(304);
+            return;
+        }
+    } else {
+        header('Cache-Control: public, max-age=3600');
+    }
+
     http_response_code(200);
     header('Content-Type: ' . $contentType);
     header('Content-Length: ' . $size);
-    header('Cache-Control: public, max-age=3600');
 
     readfile($file);
 }

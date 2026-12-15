@@ -50,6 +50,7 @@ class DriverController extends Controller
                     [
                         'allow' => true,
                         'roles' => ['driver'],
+                        'denyCallback' => function () { Yii::$app->session->setFlash('error', Yii::t('app', 'Please sign in with a driver account to access this page.')); return Yii::$app->response->redirect(['/site/login']); },
                     ],
                 ],
             ],
@@ -59,7 +60,7 @@ class DriverController extends Controller
                     'accept' => ['post'],
                     'status' => ['post'],
                     'attempt' => ['post'],
-                    'proof' => ['post'],
+                    'proof' => ['get','post'],
                     'proof-submit' => ['post'],
                     'return' => ['post'],
                     'gps' => ['post'],
@@ -272,7 +273,7 @@ class DriverController extends Controller
                     isset($post['latitude']) && $post['latitude'] !== '' ? (float) $post['latitude'] : null,
                     isset($post['longitude']) && $post['longitude'] !== '' ? (float) $post['longitude'] : null
                 ),
-                'Delivery completed — thank you!'
+                'Delivery completed Ã¢â‚¬â€ thank you!'
             );
 
             return $this->redirect(['job', 'id' => $id]);
@@ -357,7 +358,7 @@ class DriverController extends Controller
                 $latitude,
                 $longitude
             );
-            return ['ok' => true, 'message' => 'Delivery completed — POD captured.'];
+            return ['ok' => true, 'message' => 'Delivery completed Ã¢â‚¬â€ POD captured.'];
         } catch (InvalidCallException | NotSupportedException $e) {
             $response->statusCode = 400;
             return ['ok' => false, 'error' => $e->getMessage()];
@@ -498,3 +499,5 @@ class DriverController extends Controller
         }
     }
 }
+
+

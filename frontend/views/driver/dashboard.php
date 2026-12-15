@@ -179,11 +179,12 @@ $statusColor = static function (int $status): string {
                             </div>
                         <?php endif; ?>
 
-                        <div class="d-flex gap-2">
+                        <div class="d-flex flex-column flex-sm-row gap-2">
                             <a href="tel:<?= Html::encode($customer?->phone ?? '') ?>"
-                               class="btn kd-btn-outline btn-sm px-3 py-2"
+                               class="btn kd-btn-outline btn-sm px-3 py-2 d-inline-flex align-items-center justify-content-center"
+                               style="min-height:44px;"
                                onclick="kampuDriver.showToast('Calling ...'); return false;">
-                                <i class="bi bi-telephone"></i>
+                                <i class="bi bi-telephone"></i><span class="ms-2 d-sm-none"><?= Yii::t('app', 'Call') ?></span>
                             </a>
                             <?php
                             $nextAction = [
@@ -194,7 +195,8 @@ $statusColor = static function (int $status): string {
                             ];
                             if (isset($nextAction[$status])): ?>
                                 <?php if ($nextAction[$status]['next'] === 'pod'): ?>
-                                    <button type="button" class="btn kd-btn-teal flex-grow-1 py-2"
+                                    <button type="button" class="btn kd-btn-teal flex-grow-1 py-2 w-100"
+                                            style="min-height:48px;"
                                             onclick="kampuDriver.openPodModal(<?= (int) $delivery->id ?>, '<?= Html::encode($delivery->delivery_code) ?>')">
                                         <i class="bi bi-pen me-1"></i>
                                         <?= Yii::t('app', 'Complete Delivery') ?>
@@ -203,16 +205,17 @@ $statusColor = static function (int $status): string {
                                     <?php ActiveForm::begin([
                                         'method' => 'post',
                                         'action' => Url::toRoute(['driver/status', 'id' => $delivery->id, 'to' => $nextAction[$status]['next']]),
-                                        'options' => ['class' => 'd-inline'],
+                                        'options' => ['class' => 'm-0 flex-grow-1'],
                                     ]); ?>
-                                    <button class="btn kd-btn-teal flex-grow-1 py-2" type="submit">
+                                    <button class="btn kd-btn-teal flex-grow-1 py-2 w-100" type="submit" style="min-height:48px;">
                                         <i class="bi <?= $nextAction[$status]['icon'] ?> me-1"></i>
                                         <?= Yii::t('app', $nextAction[$status]['label']) ?>
                                     </button>
                                     <?php ActiveForm::end(); ?>
                                 <?php endif; ?>
                             <?php elseif ($status === Delivery::STATUS_ARRIVED): ?>
-                                <a class="btn kd-btn-teal flex-grow-1 py-2"
+                                <a class="btn kd-btn-teal flex-grow-1 py-2 w-100 d-inline-flex align-items-center justify-content-center"
+                                   style="min-height:48px;"
                                    href="<?= Url::toRoute(['driver/proof', 'id' => $delivery->id]) ?>">
                                     <i class="bi bi-pen me-1"></i>
                                     <?= Yii::t('app', 'Complete delivery') ?>

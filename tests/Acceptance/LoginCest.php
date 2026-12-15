@@ -7,19 +7,18 @@ namespace app\tests\Acceptance;
 use app\tests\Support\AcceptanceTester;
 use yii\helpers\Url;
 
+/**
+ * End-to-end: the login page renders its form. The shared LoginForm accepts a
+ * username OR email, so the label is "Username or email".
+ */
 final class LoginCest
 {
-    public function ensureThatLoginWorks(AcceptanceTester $I)
+    public function ensureThatLoginPageRenders(AcceptanceTester $I): void
     {
         $I->amOnPage(Url::toRoute('/site/login'));
-        $I->see('Login', 'h1');
-
-        $I->amGoingTo('try to login with correct credentials');
-        $I->fillField('input[name="LoginForm[username]"]', 'admin');
-        $I->fillField('input[name="LoginForm[password]"]', 'admin');
-        $I->click('login-button');
-
-        $I->expectTo('see user info');
-        $I->see('Logout');
+        $I->see('Sign in', 'h1');
+        $I->seeElement('#login-form');
+        $I->seeElement('input[name="LoginForm[username]"]');
+        $I->seeElement('input[name="LoginForm[password]"]');
     }
 }

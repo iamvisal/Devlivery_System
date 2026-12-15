@@ -53,7 +53,7 @@ class TrackController extends Controller
     /** @inheritdoc */
     public function behaviors(): array
     {
-        return [
+return [
             'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [

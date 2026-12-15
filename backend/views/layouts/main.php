@@ -6,7 +6,6 @@ declare(strict_types=1);
 /** @var string $content */
 
 use backend\assets\AppAsset;
-use common\widgets\TopbarWidget;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 use yii\helpers\Url;
@@ -38,76 +37,111 @@ $pageSubtitle = $this->params['pageSubtitle'] ?? 'Real-time Phnom Penh delivery 
 $newOrderFormUrl = Url::to(['order/create']);
 $newOrderFormId = 'admin-new-order-form';
 $user = Yii::$app->user->identity;
+$isGuest = Yii::$app->user->isGuest;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
 <html lang="<?= Yii::$app->language ?>" class="h-100">
 <head>
     <?php $this->head() ?>
+    <meta charset="<?= Yii::$app->charset ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= Html::encode($this->title) ?></title>
     <meta name="csrf-token" content="<?= Yii::$app->request->getCsrfToken() ?>">
 </head>
-<body class="kampu-admin-body">
+<body class="kampu-admin-body d-flex flex-column min-vh-100">
 <?php $this->beginBody() ?>
 
-<div class="sr-admin-shell">
-    <aside class="sr-sidebar">
-        <a class="sr-brand" href="<?= Url::to(['site/index']) ?>">
-            <span class="sr-brand-mark">SR</span>
-            <span>SwiftRoute</span>
-        </a>
-        <div class="sr-nav-group">
-            <div class="sr-nav-label">Operations</div>
-            <?php foreach ($adminSections as $key => $sec): ?>
-                <?php $isActive = $sec['route'] && str_starts_with($sec['route'], $ctrlId . '/'); ?>
-                <a class="sr-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= $sec['route'] ? Url::to([$sec['route']]) : '#' ?>">
-                    <i class="bi <?= Html::encode($sec['icon']) ?>"></i>
-                    <span><?= Html::encode($sec['label']) ?></span>
-                </a>
-            <?php endforeach; ?>
+<div class="sr-admin-shell flex-grow-1<?= $isGuest ? ' is-guest' : '' ?>">
+    <?php if (!$isGuest): ?>
+    <aside class="sr-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="srSidebar" aria-labelledby="srSidebarLabel">
+        <div class="offcanvas-header d-lg-none border-bottom">
+            <a class="sr-brand text-decoration-none" id="srSidebarLabel" href="<?= Url::to(['site/index']) ?>">
+                <span class="sr-brand-mark">SR</span>
+                <span>SwiftRoute</span>
+            </a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#srSidebar" aria-label="Close"></button>
         </div>
-        <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span class="sr-dot"></span><span>WebSocket Live</span></div>
-            <div class="mono" style="font-size:11px;">localhost:8080/admin</div>
+        <div class="offcanvas-body d-flex flex-column p-0 p-lg-0">
+            <div class="d-none d-lg-flex align-items-center justify-content-between gap-2 px-0 mb-1">
+                <a class="sr-brand text-decoration-none" href="<?= Url::to(['site/index']) ?>">
+                    <span class="sr-brand-mark">SR</span>
+                    <span>SwiftRoute</span>
+                </a>
+            </div>
+            <div class="sr-nav-group px-3 px-lg-0 pt-3 pt-lg-0">
+                <div class="sr-nav-label">Operations</div>
+                <?php foreach ($adminSections as $key => $sec): ?>
+                    <?php $isActive = $sec['route'] && str_starts_with($sec['route'], $ctrlId . '/'); ?>
+                    <a class="sr-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= $sec['route'] ? Url::to([$sec['route']]) : '#' ?>">
+                        <i class="bi <?= Html::encode($sec['icon']) ?>"></i>
+                        <span><?= Html::encode($sec['label']) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <div class="sr-status-card mt-auto">
+                <div class="sr-status-row"><span class="sr-dot"></span><span>WebSocket Live</span></div>
+                <div class="sr-status-meta mono">localhost:8080/admin</div>
+            </div>
         </div>
     </aside>
+    <?php endif; ?>
 
-    <main class="sr-main" id="main-content">
+    <main class="sr-main d-flex flex-column min-w-0 flex-grow-1" id="main-content">
         <header class="sr-topbar">
             <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                <div style="font-size:13px;color:var(--text-muted);" class="d-none d-md-block">Phnom Penh Dispatch / <span style="color:var(--text-secondary);font-weight:500;"><?= Html::encode($pageTitle) ?></span></div>
+                <?php if (!$isGuest): ?>
+                <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#srSidebar" aria-controls="srSidebar" aria-label="<?= Yii::t('app', 'Open menu') ?>">
+                    <i class="bi bi-list"></i>
+                </button>
+                <?php endif; ?>
+                <div style="font-size:13px;color:var(--text-muted);min-width:0;" class="d-none d-sm-block text-truncate">Phnom Penh Dispatch / <span style="color:var(--text-secondary);font-weight:500;"><?= Html::encode($pageTitle) ?></span></div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-                <span class="badge" style="background:var(--primary-50);color:var(--primary-700);">Super Admin</span>
-                <?php if (!Yii::$app->user->isGuest): ?>
-                    <span style="font-size:13px;color:var(--text-secondary);" class="d-none d-md-inline"><?= Html::encode($user->username ?? 'Admin') ?></span>
-                    <?php $logoutForm = ActiveForm::begin(['action' => ['/site/logout'], 'method' => 'post', 'options' => ['class' => 'm-0']]); ?>
-                        <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+            <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end ms-auto">
+                <div class="kd-toggle-group" role="group" aria-label="<?= Yii::t('app', 'Language toggle') ?>" style="background:#F1F5F9;border-color:#E2E8F0;">
+                    <button type="button" class="kd-toggle-btn active font-mono" id="langEnBtn" onclick="kampu.setLanguage('en')">EN</button>
+                    <button type="button" class="kd-toggle-btn font-mono" id="langKmBtn" onclick="kampu.setLanguage('km')">ខ្មែរ</button>
+                </div>
+                <div class="kd-toggle-group" role="group" aria-label="<?= Yii::t('app', 'Currency toggle') ?>">
+                    <button type="button" class="kd-toggle-btn active font-mono" id="curUsdBtn" onclick="kampu.setCurrency('USD')">USD $</button>
+                    <button type="button" class="kd-toggle-btn font-mono" id="curKhrBtn" onclick="kampu.setCurrency('KHR')">KHR ៛</button>
+                </div>
+                <?php if (!$isGuest): ?>
+                <span class="sr-role-badge">Super Admin</span>
+                    <span class="sr-user-chip d-none d-md-inline" title="<?= Html::encode($user->username ?? 'Admin') ?>">
+                        <span class="sr-user-avatar" aria-hidden="true"><?= Html::encode(mb_strtoupper(mb_substr($user->username ?? 'A', 0, 1))) ?></span>
+                        <span class="text-truncate"><?= Html::encode($user->username ?? 'Admin') ?></span>
+                    </span>
+                    <?php ActiveForm::begin(['action' => ['/site/logout'], 'method' => 'post', 'options' => ['class' => 'm-0']]); ?>
+                        <button type="submit" class="btn btn-outline-secondary btn-sm"><?= Yii::t('app', 'Logout') ?></button>
                     <?php ActiveForm::end(); ?>
                 <?php endif; ?>
             </div>
         </header>
 
-        <div class="sr-page">
+        <div class="sr-page flex-grow-1">
             <div class="sr-page-header">
                 <div>
                     <h1 class="sr-page-title"><?= Html::encode($pageTitle) ?></h1>
                     <p class="sr-page-subtitle"><?= Html::encode($pageSubtitle) ?></p>
                 </div>
+                <?php if (!$isGuest): ?>
                 <div class="d-flex gap-2 flex-shrink-0">
                     <button class="btn btn-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#newOrderModal">
                         <i class="bi bi-plus-lg"></i><span>New order</span>
                     </button>
                 </div>
+                <?php endif; ?>
             </div>
-            <?= $content ?>
+            <div class="sr-content-wrap">
+                <?= $content ?>
+            </div>
         </div>
     </main>
 </div>
 
-<!-- New Order Modal (SwiftRoute shell, keeps Yii form + CSRF) -->
 <div class="modal fade" id="newOrderModal" tabindex="-1" aria-labelledby="newOrderModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
         <div class="modal-content" style="border-radius:var(--radius-lg);border:1px solid var(--border-subtle);">
             <div class="modal-header">
                 <div>

@@ -111,7 +111,11 @@ class GuestAccessService extends Component
         if ($row->revoked_at !== null) {
             throw new InvalidCallException('Guest token has been revoked.');
         }
-        if (strtotime($row->expires_at) <= time()) {
+        // expires_at is stored in UTC (see UTC_TIMESTAMP() at issuance). The
+        // app's display timezone is Asia/Phnom_Penh, so a naive strtotime()
+        // would read this UTC value 7h early and expire live tokens.
+        $expiresEpoch = (new \DateTime($row->expires_at, new \DateTimeZone('UTC')))->getTimestamp();
+        if ($expiresEpoch <= time()) {
             // Expire it in the DB too.
             $row->revoked_at = gmdate('Y-m-d H:i:s');
             $row->save(false);
@@ -176,7 +180,28 @@ class GuestAccessService extends Component
             return false;
         }
         // Session guest grant is short-lived: 30 minutes.
-        if (strtotime((string) $authorizedAt) + 1800 <= time()) {
+        // authorizedAt is stored as a UTC datetime string (gmdate). Parse it as
+        // UTC so the comparison is consistent regardless of server timezone.
+        $authorizedTs = null;
+        try {
+            $dt = new \DateTimeImmutable((string) $authorizedAt, new \DateTimeZone('UTC'));
+            $authorizedTs = $dt === null ? null : $dt->getTimestamp();
+        } catch (\Throwable $e) {
+            $authorizedTs = null;
+        }
+        if ($authorizedTs === null || $authorizedTs + 1800 <= time()) {
+            return false;
+        }
+        // The session grant only stays valid while a live guest token for this
+        // order exists in the DB. Once the token is revoked (e.g. on claim/POD)
+        // or expired, the session authorization must end too — otherwise a
+        // guest would keep full detail access after their access is withdrawn.
+        $live = GuestBookingAccess::find()
+            ->where(['order_id' => $orderId])
+            ->andWhere(['is', 'revoked_at', new \yii\db\Expression('NULL')])
+            ->andWhere(['>', 'expires_at', new \yii\db\Expression('UTC_TIMESTAMP()')])
+            ->exists();
+        if (!$live) {
             return false;
         }
         return true;

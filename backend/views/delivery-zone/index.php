@@ -20,6 +20,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <?= Html::a('Add Zone', ['create'], ['class' => 'btn btn-light btn-sm']) ?>
     </div>
     <div class="card-body">
+        <div class="table-responsive">
         <?= GridView::widget([
             'dataProvider' => $dataProvider,
             'filterModel' => null,
@@ -65,5 +66,6 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ],
         ]) ?>
+            </div>
     </div>
 </div>

@@ -6,6 +6,7 @@ namespace app\tests\Unit\Services;
 
 use common\models\Customer;
 use common\models\Order;
+use common\models\User;
 use common\services\GuestAccessService;
 use common\services\OrderService;
 use Yii;
@@ -24,14 +25,7 @@ final class GuestBookingServiceTest extends \Codeception\Test\Unit
 
         $customer = Customer::find()->where(['customer_type' => Customer::CUSTOMER_TYPE_GUEST])->one();
         if ($customer === null) {
-            $customer = new Customer();
-            $customer->customer_code = 'TEST' . str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-            $customer->customer_type = Customer::CUSTOMER_TYPE_GUEST;
-            $customer->name = 'Test Guest';
-            $customer->phone = '+855100000000';
-            $customer->status = Customer::STATUS_ACTIVE;
-            $customer->created_by = null;
-            $customer->save(false);
+            $customer = $this->createGuestCustomer('Test Guest', '+855100000000');
         }
 
         $key = 'test-idem-' . uniqid('', true);
@@ -44,17 +38,21 @@ final class GuestBookingServiceTest extends \Codeception\Test\Unit
             'notes' => 'Idempotency test',
         ];
         $addresses = [
-            ['address_type' => 'pickup', 'recipient_name' => 'Test', 'address_text' => 'Pickup addr'],
-            ['address_type' => 'delivery', 'recipient_name' => 'Test', 'address_text' => 'Dropoff addr'],
+            ['address_type' => 'pickup', 'recipient_name' => 'Test', 'phone' => '+855100000000', 'address_text' => 'Pickup addr'],
+            ['address_type' => 'delivery', 'recipient_name' => 'Test', 'phone' => '+855100000001', 'address_text' => 'Dropoff addr'],
         ];
         $items = [['product_name' => 'Test item', 'quantity' => 1, 'unit_price' => 7.50, 'line_total' => 7.50]];
 
-        $order1 = $service->createOrder($attrs, $addresses, $items, null, $key, false);
-        $order2 = $service->createOrder($attrs, $addresses, $items, null, $key, false);
+        // order_status_history.changed_by is NOT NULL in the schema, so a
+        // system user id must attribute the creation (exactly as production
+        // does for guest bookings via the admin/system user), never NULL.
+        $systemUserId = (int) $customer->created_by;
+        $order1 = $service->createOrder($attrs, $addresses, $items, $systemUserId, $key, false);
+        $order2 = $service->createOrder($attrs, $addresses, $items, $systemUserId, $key, false);
 
         verify($order1->id)->equals($order2->id);
         verify($order1->idempotency_key)->equals($key);
-        verify($order1->created_by)->null();
+        verify($order1->created_by)->equals($systemUserId);
     }
 
     public function testGuestAccessTokenIssueAndRedeem(): void
@@ -63,14 +61,7 @@ final class GuestBookingServiceTest extends \Codeception\Test\Unit
         if ($order === null) {
             $customer = Customer::find()->where(['customer_type' => Customer::CUSTOMER_TYPE_GUEST])->one();
             if ($customer === null) {
-                $customer = new Customer();
-                $customer->customer_code = 'TEST' . str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-                $customer->customer_type = Customer::CUSTOMER_TYPE_GUEST;
-                $customer->name = 'Test Guest 2';
-                $customer->phone = '+855100000001';
-                $customer->status = Customer::STATUS_ACTIVE;
-                $customer->created_by = null;
-                $customer->save(false);
+                $customer = $this->createGuestCustomer('Test Guest 2', '+855100000001');
             }
             $order = new Order();
             $order->order_number = 'TEST' . uniqid();
@@ -116,5 +107,34 @@ final class GuestBookingServiceTest extends \Codeception\Test\Unit
         verify(Customer::CUSTOMER_TYPE_REGISTERED)->equals('registered');
         verify(array_key_exists('guest', Customer::CUSTOMER_TYPE_MAP))->true();
         verify(array_key_exists('registered', Customer::CUSTOMER_TYPE_MAP))->true();
+    }
+
+    /**
+     * Create a guest customer attributed to a real system user.
+     *
+     * `customers.created_by` is NOT NULL in the schema, so a guest customer is
+     * attributed to a user id exactly as production does (guest bookings are
+     * created by the system/admin user), never NULL.
+     */
+    private function createGuestCustomer(string $name, string $phone): Customer
+    {
+        $user = new User();
+        $user->username = 'gbooking_' . substr(md5($phone), 0, 10);
+        $user->email = $user->username . '@example.com';
+        $user->setPassword('pass1234');
+        $user->auth_key = Yii::$app->security->generateRandomString();
+        $user->status = User::STATUS_ACTIVE;
+        $user->save(false);
+
+        $customer = new Customer();
+        $customer->customer_code = 'TEST' . str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $customer->customer_type = Customer::CUSTOMER_TYPE_GUEST;
+        $customer->name = $name;
+        $customer->phone = $phone;
+        $customer->status = Customer::STATUS_ACTIVE;
+        $customer->created_by = (int) $user->id;
+        $customer->save(false);
+
+        return $customer;
     }
 }

@@ -28,6 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <a class="btn btn-sm btn-light" href="<?= Url::toRoute(['report/payments', 'export' => 'csv']) ?>">Export CSV</a>
     </div>
     <div class="card-body">
+        <div class="table-responsive">
         <div class="row g-2 mb-3">
             <div class="col-md-3">
                 <label class="form-label visually-hidden">Method</label>

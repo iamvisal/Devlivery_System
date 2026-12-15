@@ -61,39 +61,39 @@ $dropoff = OrderAddress::find()->where(['order_id' => $delivery->order_id, 'addr
     <!-- Next action buttons -->
     <?php if ($status === Delivery::STATUS_ASSIGNED): ?>
         <?php ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute('driver/accept', ['id' => $delivery->id])]); ?>
-        <button class="btn btn-success job-btn w-100 mb-3" type="submit">&#10003; <?= Yii::t('app', 'Accept this job') ?> <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-success job-btn w-100 mb-3" style="min-height:48px;" type="submit">&#10003; <?= Yii::t('app', 'Accept this job') ?> <i class="bi bi-arrow-right ms-1"></i></button>
         <?php ActiveForm::end(); ?>
     <?php endif; ?>
 
     <?php if ($status === Delivery::STATUS_ACCEPTED): ?>
         <?php ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute('driver/status', ['id' => $delivery->id, 'to' => Delivery::STATUS_GOING_TO_PICKUP])]); ?>
-        <button class="btn btn-primary job-btn w-100 mb-3" type="submit">&#128708; <?= Yii::t('app', 'Heading to pickup') ?> <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-primary job-btn w-100 mb-3" style="min-height:48px;" type="submit">&#128708; <?= Yii::t('app', 'Heading to pickup') ?> <i class="bi bi-arrow-right ms-1"></i></button>
         <?php ActiveForm::end(); ?>
     <?php endif; ?>
 
     <?php if ($status === Delivery::STATUS_GOING_TO_PICKUP): ?>
         <?php ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute('driver/status', ['id' => $delivery->id, 'to' => Delivery::STATUS_PICKED_UP])]); ?>
-        <button class="btn btn-primary job-btn w-100 mb-3" type="submit">&#128230; <?= Yii::t('app', 'Mark picked up') ?> <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-primary job-btn w-100 mb-3" style="min-height:48px;" type="submit">&#128230; <?= Yii::t('app', 'Mark picked up') ?> <i class="bi bi-arrow-right ms-1"></i></button>
         <?php ActiveForm::end(); ?>
     <?php endif; ?>
 
     <?php if ($status === Delivery::STATUS_PICKED_UP): ?>
         <?php ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute('driver/status', ['id' => $delivery->id, 'to' => Delivery::STATUS_IN_TRANSIT])]); ?>
-        <button class="btn btn-primary job-btn w-100 mb-3" type="submit">&#128661; <?= Yii::t('app', 'Start transit') ?> <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-primary job-btn w-100 mb-3" style="min-height:48px;" type="submit">&#128661; <?= Yii::t('app', 'Start transit') ?> <i class="bi bi-arrow-right ms-1"></i></button>
         <?php ActiveForm::end(); ?>
     <?php endif; ?>
 
     <?php if ($status === Delivery::STATUS_IN_TRANSIT): ?>
         <?php ActiveForm::begin(['method' => 'post', 'action' => Url::toRoute('driver/status', ['id' => $delivery->id, 'to' => Delivery::STATUS_ARRIVED])]); ?>
-        <button class="btn btn-primary job-btn w-100 mb-3" type="submit">&#128205; <?= Yii::t('app', 'Arrived at customer') ?> <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-primary job-btn w-100 mb-3" style="min-height:48px;" type="submit">&#128205; <?= Yii::t('app', 'Arrived at customer') ?> <i class="bi bi-arrow-right ms-1"></i></button>
         <?php ActiveForm::end(); ?>
     <?php endif; ?>
 
     <?php if ($status === Delivery::STATUS_ARRIVED): ?>
-        <a class="btn btn-success job-btn w-100 mb-2" href="<?= Url::toRoute('driver/proof', ['id' => $delivery->id]) ?>">
+        <a class="btn btn-success job-btn w-100 mb-2 d-inline-flex align-items-center justify-content-center" style="min-height:48px;" href="<?= Url::toRoute('driver/proof', ['id' => $delivery->id]) ?>">
             &#128247; <?= Yii::t('app', 'Complete delivery') ?> (<?= Yii::t('app', 'Photo + Signature') ?>)
         </a>
-        <a class="btn btn-outline-danger job-btn w-100 mb-3" href="<?= Url::toRoute('driver/attempt', ['id' => $delivery->id]) ?>">
+        <a class="btn btn-outline-danger job-btn w-100 mb-3 d-inline-flex align-items-center justify-content-center" style="min-height:48px;" href="<?= Url::toRoute('driver/attempt', ['id' => $delivery->id]) ?>">
             <?= Yii::t('app', 'Record failed attempt') ?>
         </a>
     <?php endif; ?>

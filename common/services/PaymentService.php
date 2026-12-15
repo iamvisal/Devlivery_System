@@ -116,6 +116,45 @@ class PaymentService extends Component
         return $currency === self::CURRENCY_KHR ? '894' : '840';
     }
 
+    /**
+     * The authoritative amount a delivery is owed, expressed in $currency.
+     *
+     * This is derived entirely from server-side state (the order's computed
+     * total, falling back to the delivery fee) and never from user input, so a
+     * client cannot under- or over-charge by posting a tampered amount. If the
+     * order currency differs from $currency, the value is converted at the
+     * configured KHR/USD rate.
+     *
+     * @param Delivery $delivery the delivery whose order / fee defines the amount
+     * @param string   $currency PaymentService::CURRENCY_USD or CURRENCY_KHR
+     * @return float the amount owed in $currency, rounded to cents
+     */
+    public function canonicalAmount(Delivery $delivery, string $currency = self::CURRENCY_USD): float
+    {
+        $order = $delivery->order;
+        $baseAmount = $order !== null ? (float) $order->total_amount : (float) ($delivery->fee ?? 0);
+        if ($baseAmount <= 0) {
+            $baseAmount = (float) ($delivery->fee ?? 0);
+        }
+        $baseCurrency = $order !== null ? (string) $order->currency : self::CURRENCY_USD;
+
+        if ($currency === $baseCurrency) {
+            return round($baseAmount, 2);
+        }
+
+        $rate = (float) $this->resolveSetting('payment_khr_usd_rate', 4100);
+        if ($rate <= 0) {
+            return round($baseAmount, 2);
+        }
+
+        // Base currency is USD, requested KHR -> multiply.
+        if ($baseCurrency === self::CURRENCY_USD) {
+            return round($baseAmount * $rate, 2);
+        }
+        // Base currency is KHR, requested USD -> divide.
+        return round($baseAmount / $rate, 2);
+    }
+
     // ------------------------------------------------------------------
     // Payment creation
     // ------------------------------------------------------------------

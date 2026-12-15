@@ -72,6 +72,7 @@ $showLiveDriver = false;
     <?php if (Yii::$app->user->isGuest): ?>
         <!-- Guest Tracking form: tracking number + sender + recipient phone. -->
         <form id="guestTrackForm" class="row g-3 mt-3" novalidate>
+            <?= \yii\helpers\Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->getCsrfToken()) ?>
             <div class="col-md-4">
                 <label class="form-label small fw-semibold" data-i18n="lbl_tracking">
                     <?= Yii::t('app', 'Tracking number') ?>
@@ -568,16 +569,17 @@ $showLiveDriver = false;
         e.preventDefault();
         setLoading(true);
 
-        const formData = new FormData(form);
+        const params = new URLSearchParams(new FormData(form));
 
         fetch('<?= Url::to(['/track/guest-verify']) ?>', {
             method: 'POST',
             headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
                 'X-Requested-With': 'XMLHttpRequest',
                 'Accept': 'application/json',
                 '<?= Yii::$app->request->csrfParam ?>': '<?= Yii::$app->request->getCsrfToken() ?>',
             },
-            body: formData,
+            body: params.toString(),
         })
         .then(function (resp) {
             if (!resp.ok) {

@@ -68,6 +68,12 @@ class GuestBookingAccess extends ActiveRecord
                 'value' => static function () {
                     return gmdate('Y-m-d H:i:s');
                 },
+                // The guest_booking_access table has no updated_at column, so the
+                // default behavior (which stamps updated_at on save) would throw
+                // "unknown property". Stamp only created_at on insert.
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_at'],
+                ],
             ],
         ];
     }
